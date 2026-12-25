@@ -14,17 +14,27 @@ Design:
   at the top of the Settings page; switching rebuilds the UI immediately.
 - Default language: English. Choice persists in SharedPreferences.
 - Repoints the update checker at this fork and bumps version to
-  1.9.7-envi (versionCode 201).
+  1.9.8-envi (versionCode 202).
 - Replaces the donate QR resource with the fork owner's MoMo / VietQR
   image (tools/donate_qr.b64, sha256-verified) as
   res/drawable-nodpi/donate_qr_combined.jpg, removing the upstream
   WeChat/Alipay .webp.nomedia so aapt2 sees one resource.
-- Adds a "Clear captured packages" button + multi-choice dialog in the
-  official-assistant intercept card: captured (custom) voice/circle
-  packages can be deleted individually or all at once; built-in OEM
-  profile packages are never touched. The accessibility service re-reads
-  Prefs on every event, so deletion takes effect immediately. Captured
-  packages are marked "(captured)" in the package list text.
+- Adds a "Manage intercept packages" button + multi-choice dialog in
+  the official-assistant intercept card listing the whole effective
+  voice/circle package list tagged (default)/(captured). Built-in OEM
+  profile packages can be deleted too: deleted defaults are remembered
+  in Prefs (intercept_removed_default_pkgs / _circle_pkgs) and the
+  effective list everywhere is (profile defaults - removed defaults)
+  + captured, computed in OemProfile.allInterceptPackages /
+  allCircleInterceptPackages. "Reset default packages (keep captured)"
+  clears only the removed-default records. The accessibility service
+  re-reads Prefs on every event, so changes take effect immediately.
+  Captured packages are marked "(captured)" in the package list text.
+- Repository renamed to xcloudx12345/GVoice-Air-EN-VI: AppMeta
+  GITHUB_REPO, About credit/footer and README links point at the new
+  name; update checks parse tag en-vi-v1.9.8 (cleanVer 1.9.8) and the
+  fallback APK URL is GVoice-Air-1.9.8-envi.apk. The API asset picker
+  prefers the asset matching the release version.
 - Layout guards for longer EN/VI text: status pills are capped at 56% of
   screen width and wrap to 2 lines so row labels keep ~40%+; grid/icon/
   segment buttons wrap to 2 lines instead of ellipsizing on one line.
@@ -87,9 +97,21 @@ EXTRA_ENTRIES = {
         "en": "Upstream: ken-0819/GVoice-Air (Apache-2.0)",
         "vi": "Bản gốc (upstream): ken-0819/GVoice-Air (Apache-2.0)",
     },
-    "双语版：xcloudx12345/GVoice-Air（English / Tiếng Việt）": {
-        "en": "English/Tiếng Việt build: xcloudx12345/GVoice-Air",
-        "vi": "Bản English/Tiếng Việt: xcloudx12345/GVoice-Air",
+    "双语版：xcloudx12345/GVoice-Air-EN-VI（English / Tiếng Việt）": {
+        "en": "English/Tiếng Việt build: xcloudx12345/GVoice-Air-EN-VI",
+        "vi": "Bản English/Tiếng Việt: xcloudx12345/GVoice-Air-EN-VI",
+    },
+    "默认包名也可删除，带一键恢复": {
+        "en": "Built-in packages can now be deleted too, with one-tap reset",
+        "vi": "Giờ xóa được cả gói mặc định, kèm khôi phục một chạm",
+    },
+    "「管理拦截包名」可删除默认与已捕捉的语音拦截/圈选替换包名，删除立即生效；删错点「恢复默认包名」即可找回默认包名，已捕捉包名不会被清掉。": {
+        "en": "\"Manage intercept packages\" can delete built-in and captured voice/circle packages, effective immediately. Deleted one by mistake? \"Reset default packages\" brings the built-ins back without clearing your captured packages.",
+        "vi": "\"Quản lý gói chặn\" xóa được cả gói mặc định lẫn gói đã bắt (chặn giọng nói/thay khoanh vùng), hiệu lực ngay. Xóa nhầm thì bấm \"Khôi phục gói mặc định\" để đưa gói mặc định quay lại, gói đã bắt không bị xóa.",
+    },
+    "仓库已更名为 GVoice-Air-EN-VI，更新检查与下载链接已同步。": {
+        "en": "Repository renamed to GVoice-Air-EN-VI; update checks and download links updated to match.",
+        "vi": "Repo đã đổi tên thành GVoice-Air-EN-VI; kiểm tra cập nhật và link tải đã đồng bộ theo tên mới.",
     },
     "捐赠为 MoMo / VietQR，在上方「捐赠支持」中查看。": {
         "en": "Donations are via MoMo / VietQR — see Donate & support above.",
@@ -204,94 +226,270 @@ def write_donate_qr():
           % (os.path.relpath(dest, ROOT), len(data), digest))
 
 
-CLEAR_CAPTURED_BUTTON = """
-        TextView btnClearCaptured = makeGridActionButton("清除已捕捉包名", false);
-        LinearLayout.LayoutParams bccLp = new LinearLayout.LayoutParams(
+MANAGE_PACKAGES_BUTTON = """
+        TextView btnManagePkgs = makeGridActionButton("管理拦截包名", false);
+        LinearLayout.LayoutParams bmpLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, dp(40));
-        bccLp.topMargin = dp(8);
-        btnClearCaptured.setOnClickListener(v -> showClearCapturedPackagesDialog());
-        card.addView(btnClearCaptured, bccLp);
+        bmpLp.topMargin = dp(8);
+        btnManagePkgs.setOnClickListener(v -> showManageInterceptPackagesDialog());
+        card.addView(btnManagePkgs, bmpLp);
 """
 
-CLEAR_CAPTURED_METHOD = """
-    private void showClearCapturedPackagesDialog() {
-        final List<String> voiceCustom = new ArrayList<>(Prefs.getCustomInterceptPackages(this));
-        final List<String> circleCustom = new ArrayList<>(Prefs.getCustomCirclePackages(this));
-        if (voiceCustom.isEmpty() && circleCustom.isEmpty()) {
-            toast("没有已捕捉的自定义包名");
-            return;
-        }
+MANAGE_PACKAGES_METHOD = """
+    private void showManageInterceptPackagesDialog() {
+        final boolean hasRemovedDefaults =
+                !Prefs.getRemovedDefaultInterceptPackages(this).isEmpty()
+                        || !Prefs.getRemovedDefaultCirclePackages(this).isEmpty();
         final List<String> labels = new ArrayList<>();
         final List<Boolean> isCircle = new ArrayList<>();
         final List<String> pkgs = new ArrayList<>();
-        for (String p : voiceCustom) {
-            labels.add(com.gvoice.air.core.Lang.t("语音拦截：" + p));
+        for (String p : oemProfile.allInterceptPackages(this)) {
+            boolean isDefault = oemProfile.officialAssistantPkgs.contains(p);
+            labels.add(com.gvoice.air.core.Lang.t("语音拦截：" + p)
+                    + com.gvoice.air.core.Lang.t(isDefault ? "（默认）" : "（已捕捉）"));
             isCircle.add(false);
             pkgs.add(p);
         }
-        for (String p : circleCustom) {
-            labels.add(com.gvoice.air.core.Lang.t("圈选替换：" + p));
+        for (String p : oemProfile.allCircleInterceptPackages(this)) {
+            boolean isDefault = oemProfile.officialCirclePkgs.contains(p);
+            labels.add(com.gvoice.air.core.Lang.t("圈选替换：" + p)
+                    + com.gvoice.air.core.Lang.t(isDefault ? "（默认）" : "（已捕捉）"));
             isCircle.add(true);
             pkgs.add(p);
         }
-        final boolean[] checked = new boolean[labels.size()];
-        new AlertDialog.Builder(this)
-                .setTitle("选择要删除的已捕捉包名（默认包名不受影响）")
-                .setMultiChoiceItems(labels.toArray(new CharSequence[0]), checked,
-                        (dialog, which, isChecked) -> checked[which] = isChecked)
-                .setPositiveButton("删除所选", (dialog, which) -> {
+
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(20), dp(10), dp(20), 0);
+        TextView warn = new TextView(this);
+        warn.setText("删除默认包名可能导致官方助手拦截失效；「恢复默认」可找回默认包名，且不会删除已捕捉的包名。");
+        warn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
+        warn.setTextColor(theme.textSecondary);
+        box.addView(warn);
+
+        final android.widget.ListView list = new android.widget.ListView(this);
+        list.setChoiceMode(android.widget.ListView.CHOICE_MODE_MULTIPLE);
+        list.setAdapter(new android.widget.ArrayAdapter<>(this,
+                android.R.layout.simple_list_item_multiple_choice, labels));
+        LinearLayout.LayoutParams listLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                labels.isEmpty() ? ViewGroup.LayoutParams.WRAP_CONTENT : dp(300));
+        listLp.topMargin = dp(8);
+        box.addView(list, listLp);
+        if (labels.isEmpty()) {
+            TextView empty = new TextView(this);
+            empty.setText("当前拦截包名列表为空，可点下方「恢复默认」找回默认包名。");
+            empty.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
+            empty.setTextColor(theme.textPrimary);
+            box.addView(empty, topMarginLp(8));
+        }
+
+        android.widget.Button btnReset = new android.widget.Button(this);
+        btnReset.setText("恢复默认包名（保留已捕捉）");
+        btnReset.setAllCaps(false);
+        btnReset.setSingleLine(false);
+        LinearLayout.LayoutParams resetLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        resetLp.topMargin = dp(10);
+        box.addView(btnReset, resetLp);
+
+        final AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle("管理拦截包名")
+                .setView(box)
+                .setPositiveButton("删除所选", (d, which) -> {
                     boolean any = false;
                     for (int i = 0; i < pkgs.size(); i++) {
-                        if (!checked[i]) continue;
+                        if (!list.isItemChecked(i)) continue;
                         any = true;
+                        String p = pkgs.get(i);
                         if (isCircle.get(i)) {
-                            Set<String> cur = Prefs.getCustomCirclePackages(this);
-                            cur.remove(pkgs.get(i));
-                            Prefs.clearCustomCirclePackages(this);
-                            for (String p : cur) Prefs.addCustomCirclePackage(this, p);
+                            if (oemProfile.officialCirclePkgs.contains(p)) {
+                                Prefs.addRemovedDefaultCirclePackage(this, p);
+                            }
+                            Prefs.removeCustomCirclePackage(this, p);
                         } else {
-                            Set<String> cur = Prefs.getCustomInterceptPackages(this);
-                            cur.remove(pkgs.get(i));
-                            Prefs.clearCustomInterceptPackages(this);
-                            for (String p : cur) Prefs.addCustomInterceptPackage(this, p);
+                            if (oemProfile.officialAssistantPkgs.contains(p)) {
+                                Prefs.addRemovedDefaultInterceptPackage(this, p);
+                            }
+                            Prefs.removeCustomInterceptPackage(this, p);
                         }
                     }
-                    toast(any ? "已删除所选包名" : "未选择任何包名");
+                    toast(com.gvoice.air.core.Lang.t(any ? "已删除所选包名" : "未选择任何包名"));
                     refreshInterceptInfo();
                 })
-                .setNeutralButton("全部清除", (dialog, which) -> {
+                .setNeutralButton("全部清除", (d, which) -> {
+                    for (String p : oemProfile.officialAssistantPkgs) {
+                        Prefs.addRemovedDefaultInterceptPackage(this, p);
+                    }
+                    for (String p : oemProfile.officialCirclePkgs) {
+                        Prefs.addRemovedDefaultCirclePackage(this, p);
+                    }
                     Prefs.clearCustomInterceptPackages(this);
                     Prefs.clearCustomCirclePackages(this);
-                    toast("已清除全部已捕捉包名");
+                    toast(com.gvoice.air.core.Lang.t(
+                            "已清除全部拦截包名，可通过「恢复默认」找回默认包名"));
                     refreshInterceptInfo();
                 })
                 .setNegativeButton("取消", null)
-                .show();
+                .create();
+        btnReset.setOnClickListener(v -> {
+            if (!hasRemovedDefaults) {
+                toast(com.gvoice.air.core.Lang.t("已是默认包名，无需恢复"));
+                return;
+            }
+            Prefs.resetRemovedDefaultPackages(this);
+            toast(com.gvoice.air.core.Lang.t("已恢复默认包名（已捕捉包名保留）"));
+            refreshInterceptInfo();
+            dialog.dismiss();
+        });
+        dialog.show();
     }
 
 """
 
+PREFS_REMOVED_DEFAULTS = """
+    // --- 已删除的默认拦截包名（「恢复默认」= 清除这两组记录，已捕捉包名不受影响） ---
+    private static Set<String> getPackageSet(Context ctx, String key) {
+        Set<String> raw = sp(ctx).getStringSet(key, null);
+        Set<String> out = new LinkedHashSet<>();
+        if (raw != null) {
+            for (String s : raw) {
+                if (s != null && !s.trim().isEmpty()) out.add(s.trim());
+            }
+        }
+        return out;
+    }
 
-def apply_clear_captured_patches():
-    """Button + dialog to delete captured (custom) packages, and mark
-    captured packages in the intercept package list. Built-in OEM profile
-    packages are never listed in the dialog and cannot be deleted here."""
+    private static void putPackageSet(Context ctx, String key, Set<String> pkgs) {
+        sp(ctx).edit().putStringSet(key, new LinkedHashSet<>(pkgs)).apply();
+    }
+
+    public static Set<String> getRemovedDefaultInterceptPackages(Context ctx) {
+        return getPackageSet(ctx, "intercept_removed_default_pkgs");
+    }
+
+    public static void addRemovedDefaultInterceptPackage(Context ctx, String pkg) {
+        if (pkg == null || pkg.trim().isEmpty()) return;
+        Set<String> cur = getRemovedDefaultInterceptPackages(ctx);
+        cur.add(pkg.trim());
+        putPackageSet(ctx, "intercept_removed_default_pkgs", cur);
+    }
+
+    public static Set<String> getRemovedDefaultCirclePackages(Context ctx) {
+        return getPackageSet(ctx, "intercept_removed_default_circle_pkgs");
+    }
+
+    public static void addRemovedDefaultCirclePackage(Context ctx, String pkg) {
+        if (pkg == null || pkg.trim().isEmpty()) return;
+        Set<String> cur = getRemovedDefaultCirclePackages(ctx);
+        cur.add(pkg.trim());
+        putPackageSet(ctx, "intercept_removed_default_circle_pkgs", cur);
+    }
+
+    /** 恢复默认：只清除「已删除的默认包名」记录，已捕捉的自定义包名原样保留。 */
+    public static void resetRemovedDefaultPackages(Context ctx) {
+        sp(ctx).edit()
+                .remove("intercept_removed_default_pkgs")
+                .remove("intercept_removed_default_circle_pkgs")
+                .apply();
+    }
+
+    public static void removeCustomInterceptPackage(Context ctx, String pkg) {
+        if (pkg == null) return;
+        Set<String> cur = getCustomInterceptPackages(ctx);
+        if (cur.remove(pkg.trim())) {
+            putPackageSet(ctx, "intercept_custom_pkgs", cur);
+        }
+    }
+
+    public static void removeCustomCirclePackage(Context ctx, String pkg) {
+        if (pkg == null) return;
+        Set<String> cur = getCustomCirclePackages(ctx);
+        if (cur.remove(pkg.trim())) {
+            putPackageSet(ctx, "intercept_custom_circle_pkgs", cur);
+        }
+    }
+"""
+
+
+def apply_manage_packages_patches():
+    """Manage intercept packages: built-in (profile default) packages can
+    now be deleted too. Deleted defaults are remembered in Prefs
+    (intercept_removed_default_pkgs / _circle_pkgs); the effective list
+    everywhere is (profile defaults - removed defaults) + captured,
+    computed centrally in OemProfile.allInterceptPackages /
+    allCircleInterceptPackages, which is what the accessibility service
+    (voice + circle), the Settings package list and capture-add
+    visibility all read, re-reading Prefs on every event so changes take
+    effect immediately. "Reset defaults" clears only the removed-default
+    records and keeps captured packages. Captured packages are marked
+    "(captured)" in the package list text."""
+    # 1. Prefs: removed-defaults storage + single custom removal.
+    prefs_path = os.path.join(ROOT, "src/com/gvoice/air/core/Prefs.java")
+    txt = read(prefs_path)
+    if "getRemovedDefaultInterceptPackages" not in txt:
+        anchor = """    public static void clearCustomInterceptPackages(Context ctx) {
+        sp(ctx).edit().remove("intercept_custom_pkgs").apply();
+    }
+"""
+        if txt.count(anchor) != 1:
+            fail("prefs removed-defaults anchor matched %d times" % txt.count(anchor))
+        txt = txt.replace(anchor, anchor + PREFS_REMOVED_DEFAULTS, 1)
+        write(prefs_path, txt)
+        print("removed-defaults Prefs methods added")
+
+    # 2. OemProfile: effective list = (defaults - removed) + captured.
+    oem_path = os.path.join(ROOT, "src/com/gvoice/air/core/OemProfileRegistry.java")
+    txt = read(oem_path)
+    voice_old = """        public Set<String> allInterceptPackages(Context ctx) {
+            Set<String> all = new LinkedHashSet<>(officialAssistantPkgs);
+            all.addAll(Prefs.getCustomInterceptPackages(ctx));
+            return all;
+        }"""
+    voice_new = """        public Set<String> allInterceptPackages(Context ctx) {
+            Set<String> all = new LinkedHashSet<>(officialAssistantPkgs);
+            all.removeAll(Prefs.getRemovedDefaultInterceptPackages(ctx));
+            all.addAll(Prefs.getCustomInterceptPackages(ctx));
+            return all;
+        }"""
+    circle_old = """        public Set<String> allCircleInterceptPackages(Context ctx) {
+            Set<String> all = new LinkedHashSet<>(officialCirclePkgs);
+            all.addAll(Prefs.getCustomCirclePackages(ctx));
+            return all;
+        }"""
+    circle_new = """        public Set<String> allCircleInterceptPackages(Context ctx) {
+            Set<String> all = new LinkedHashSet<>(officialCirclePkgs);
+            all.removeAll(Prefs.getRemovedDefaultCirclePackages(ctx));
+            all.addAll(Prefs.getCustomCirclePackages(ctx));
+            return all;
+        }"""
+    for old, new, name in ((voice_old, voice_new, "voice"),
+                           (circle_old, circle_new, "circle")):
+        if new in txt:
+            continue
+        if txt.count(old) != 1:
+            fail("oem %s effective-list anchor matched %d times" % (name, txt.count(old)))
+        txt = txt.replace(old, new, 1)
+    write(oem_path, txt)
+    print("effective package lists now subtract removed defaults (voice + circle)")
+
+    # 3. MainActivity: manage button + dialog, captured marking in list.
     path = os.path.join(ROOT, "src/com/gvoice/air/MainActivity.java")
     txt = read(path)
-    if "showClearCapturedPackagesDialog" in txt:
-        print("clear-captured patches already present")
+    if "showManageInterceptPackagesDialog" in txt:
+        print("manage-packages patches already present")
         return
     anchor = """        capActionRow.addView(btnCaptureAddCircle, b3);
     }
 
     private void buildKeyBindingsCard(LinearLayout parent) {"""
     if txt.count(anchor) != 1:
-        fail("clear-captured button anchor matched %d times" % txt.count(anchor))
+        fail("manage-packages button anchor matched %d times" % txt.count(anchor))
     txt = txt.replace(anchor,
                       "        capActionRow.addView(btnCaptureAddCircle, b3);\n"
-                      + CLEAR_CAPTURED_BUTTON
+                      + MANAGE_PACKAGES_BUTTON
                       + "    }\n"
-                      + CLEAR_CAPTURED_METHOD
+                      + MANAGE_PACKAGES_METHOD
                       + "    private void buildKeyBindingsCard(LinearLayout parent) {", 1)
 
     voice_anchor = """        StringBuilder sb = new StringBuilder("语音拦截包（" + oemProfile.romName + "）：");
@@ -306,7 +504,8 @@ def apply_clear_captured_patches():
         for (String p : allVoice) {
             if (i++ > 0) sb.append(", ");
             sb.append(p);
-            if (customVoicePkgs.contains(p)) sb.append("（已捕捉）");
+            if (customVoicePkgs.contains(p)
+                    && !oemProfile.officialAssistantPkgs.contains(p)) sb.append("（已捕捉）");
         }"""
     if txt.count(voice_anchor) != 1:
         fail("voice package list anchor matched %d times" % txt.count(voice_anchor))
@@ -324,15 +523,15 @@ def apply_clear_captured_patches():
             for (String p : allCircle) {
                 if (j++ > 0) sb.append(", ");
                 sb.append(p);
-                if (customCirclePkgs.contains(p)) sb.append("（已捕捉）");
+                if (customCirclePkgs.contains(p)
+                        && !oemProfile.officialCirclePkgs.contains(p)) sb.append("（已捕捉）");
             }"""
     if txt.count(circle_anchor) != 1:
         fail("circle package list anchor matched %d times" % txt.count(circle_anchor))
     txt = txt.replace(circle_anchor, circle_new, 1)
 
     write(path, txt)
-    print("clear-captured patches applied in MainActivity.java")
-
+    print("manage-packages patches applied in MainActivity.java")
 
 
 SINKS_FIRST_ARG = [
@@ -726,6 +925,15 @@ LANGUAGE_CARD_METHOD = '''
 
 CHANGELOG_REPLACEMENT = '''    private static final List<Release> RELEASES = Arrays.asList(
             new Release(
+                    "v1.9.8-envi",
+                    "双语版",
+                    "默认包名也可删除，带一键恢复",
+                    Arrays.asList(
+                            "「管理拦截包名」可删除默认与已捕捉的语音拦截/圈选替换包名，删除立即生效；删错点「恢复默认包名」即可找回默认包名，已捕捉包名不会被清掉。",
+                            "仓库已更名为 GVoice-Air-EN-VI，更新检查与下载链接已同步。"
+                    )
+            ),
+            new Release(
                     "v1.9.7-envi",
                     "双语版",
                     "新增语言菜单：English / Tiếng Việt",
@@ -758,7 +966,7 @@ ABOUT_CARD_METHOD = """
         meta.setText("当前版本：" + ChangelogRegistry.CURRENT_VERSION
                 + " · code " + AppMeta.VERSION_CODE
                 + "\\n上游原作：ken-0819/GVoice-Air（Apache-2.0）"
-                + "\\n双语版：xcloudx12345/GVoice-Air（English / Tiếng Việt）"
+                + "\\n双语版：xcloudx12345/GVoice-Air-EN-VI（English / Tiếng Việt）"
                 + "\\n捐赠为 MoMo / VietQR，在上方「捐赠支持」中查看。");
         meta.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
         meta.setTextColor(theme.textPrimary);
@@ -769,7 +977,7 @@ ABOUT_CARD_METHOD = """
         btnRepo.setOnClickListener(v -> openExternalUrl(AppMeta.GITHUB_REPO_URL));
         TextView btnDownload = makeGridActionButton("下载最新版", false);
         btnDownload.setOnClickListener(v -> openExternalUrl(
-                AppMeta.GITHUB_RELEASES_URL + "/tag/en-vi-v1.9.7"));
+                AppMeta.GITHUB_RELEASES_URL + "/tag/en-vi-v1.9.8"));
         addUniformButtonPair(card, btnRepo, btnDownload, 12);
 
         TextView btnIssues = makeGridActionButton("反馈问题（Issues）", false);
@@ -802,7 +1010,7 @@ def apply_about_patches():
                      ' + " · Android 8–17 全品牌适配 · Root / 免 Root 双模");')
     footer_new = ('        footer.setText("GVoice Air " + ChangelogRegistry.CURRENT_VERSION'
                   ' + " · Android 8–17 全品牌适配 · Root / 免 Root 双模"'
-                  ' + " · xcloudx12345/GVoice-Air");')
+                  ' + " · xcloudx12345/GVoice-Air-EN-VI");')
     if footer_new not in txt:
         if txt.count(footer_anchor) != 1:
             fail("footer anchor matched %d times" % txt.count(footer_anchor))
@@ -828,6 +1036,27 @@ def apply_about_patches():
         txt = txt.replace(old_asset, new_asset)
         write(checker, txt)
         print("update-checker fallback APK URL now uses -envi asset name (2 sites)")
+    # Prefer the APK asset matching the release version, so a release
+    # that temporarily holds two APKs never downloads the older one.
+    txt = read(checker)
+    pick_old = """                    if (aName.toLowerCase(Locale.ROOT).endsWith(".apk") && !dl.isEmpty()) {
+                        apkUrl = dl;
+                        apkSize = asset.optLong("size", 0L);
+                        break;
+                    }"""
+    pick_new = """                    if (aName.toLowerCase(Locale.ROOT).endsWith(".apk") && !dl.isEmpty()) {
+                        if (apkUrl.isEmpty() || aName.contains(cleanVer)) {
+                            apkUrl = dl;
+                            apkSize = asset.optLong("size", 0L);
+                            if (aName.contains(cleanVer)) break;
+                        }
+                    }"""
+    if pick_new not in txt:
+        if txt.count(pick_old) != 1:
+            fail("update-checker asset picker anchor matched %d times" % txt.count(pick_old))
+        txt = txt.replace(pick_old, pick_new, 1)
+        write(checker, txt)
+        print("update-checker asset picker now prefers version-matching APK")
     print("about patches applied in MainActivity.java")
 
 
@@ -1015,7 +1244,7 @@ def main():
     if APPLIED_MARKER in read(LANG_JAVA) if os.path.isfile(LANG_JAVA) else False:
         print("i18n already applied; nothing to do")
         return
-    if 'android:versionName="1.9.7"' not in manifest and 'android:versionName="1.9.7-envi"' not in manifest:
+    if 'android:versionName="1.9.7"' not in manifest and 'android:versionName="1.9.8-envi"' not in manifest:
         fail("unexpected versionName in AndroidManifest.xml")
 
     # 1. Lang.java
@@ -1023,14 +1252,15 @@ def main():
     print("generated Lang.java: en=%d vi=%d entries" % (len(en), len(vi)))
 
     # 2. Version + update-checker fork repoint
-    manifest = manifest.replace('android:versionCode="197"', 'android:versionCode="201"')
-    manifest = manifest.replace('android:versionName="1.9.7"', 'android:versionName="1.9.7-envi"')
+    manifest = manifest.replace('android:versionCode="197"', 'android:versionCode="202"')
+    manifest = manifest.replace('android:versionName="1.9.7"', 'android:versionName="1.9.8-envi"')
     write(manifest_path, manifest)
 
     appmeta = os.path.join(ROOT, "src/com/gvoice/air/core/AppMeta.java")
-    patch_file(appmeta, replace_once('VERSION_NAME = "1.9.7"', 'VERSION_NAME = "1.9.7-envi"'))
-    patch_file(appmeta, replace_once("VERSION_CODE = 197", "VERSION_CODE = 201"))
+    patch_file(appmeta, replace_once('VERSION_NAME = "1.9.7"', 'VERSION_NAME = "1.9.8-envi"'))
+    patch_file(appmeta, replace_once("VERSION_CODE = 197", "VERSION_CODE = 202"))
     patch_file(appmeta, replace_once('GITHUB_OWNER = "ken-0819"', 'GITHUB_OWNER = "xcloudx12345"'))
+    patch_file(appmeta, replace_once('GITHUB_REPO = "GVoice-Air"', 'GITHUB_REPO = "GVoice-Air-EN-VI"'))
 
     checker = os.path.join(ROOT, "src/com/gvoice/air/core/UpdateChecker.java")
     patch_file(checker, replace_once(
@@ -1043,7 +1273,7 @@ def main():
     changelog = os.path.join(ROOT, "src/com/gvoice/air/core/ChangelogRegistry.java")
 
     def swap_changelog(txt):
-        if "v1.9.7-envi" in txt:
+        if "v1.9.8-envi" in txt:
             return txt
         new, n = re.subn(
             r"    private static final List<Release> RELEASES = Arrays\.asList\(.*?\n    \);",
@@ -1080,7 +1310,7 @@ def main():
 
     # 5b. Layout guards for longer EN/VI text + fixed CI keystore
     apply_layout_patches()
-    apply_clear_captured_patches()
+    apply_manage_packages_patches()
     apply_about_patches()
     write_ci_keystore()
     write_donate_qr()
@@ -1148,7 +1378,7 @@ def main():
     print("remaining CJK string literals by file (detection keywords / logs / comments in code):")
     for k in sorted(remaining):
         print("  %s: %d" % (k, remaining[k]))
-    print("i18n applied OK: version 1.9.7-envi (201), default language English")
+    print("i18n applied OK: version 1.9.8-envi (202), default language English")
 
 
 if __name__ == "__main__":

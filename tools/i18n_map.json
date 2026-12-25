@@ -1083,6 +1083,10 @@
   "en": "Delete selected",
   "vi": "Xóa mục đã chọn"
  },
+ "删除默认包名可能导致官方助手拦截失效；「恢复默认」可找回默认包名，且不会删除已捕捉的包名。": {
+  "en": "Deleting built-in packages can stop OEM-assistant interception. \"Reset defaults\" brings the built-in packages back and keeps your captured packages.",
+  "vi": "Xóa gói mặc định có thể làm chặn trợ lý hãng ngừng hoạt động. \"Khôi phục mặc định\" sẽ đưa gói mặc định quay lại và giữ nguyên gói đã bắt."
+ },
  "前台保活通知受限: ": {
   "en": "Foreground keep-alive notification restricted: ",
   "vi": "Thông báo giữ hoạt động ở nền trước bị hạn chế: "
@@ -1523,6 +1527,10 @@
   "en": "Default conflict-avoidance settings restored",
   "vi": "Đã khôi phục cấu hình tránh xung đột mặc định"
  },
+ "已恢复默认包名（已捕捉包名保留）": {
+  "en": "Built-in packages restored (captured packages kept)",
+  "vi": "Đã khôi phục gói mặc định (giữ nguyên gói đã bắt)"
+ },
  "已恢复默认玻璃外观（液态 72% / 磨砂 65%）": {
   "en": "Default glass appearance restored (liquid 72% / frosted 65%)",
   "vi": "Đã khôi phục giao diện kính mặc định (lỏng 72% / mờ 65%)"
@@ -1575,9 +1583,17 @@
   "en": "Up to date v",
   "vi": "Đã mới nhất v"
  },
+ "已是默认包名，无需恢复": {
+  "en": "Already using the default packages",
+  "vi": "Đang là gói mặc định, không cần khôi phục"
+ },
  "已清除全部已捕捉包名": {
   "en": "All captured packages cleared",
   "vi": "Đã xóa toàn bộ gói đã bắt"
+ },
+ "已清除全部拦截包名，可通过「恢复默认」找回默认包名": {
+  "en": "All intercept packages cleared; use \"Reset defaults\" to bring the built-ins back",
+  "vi": "Đã xóa toàn bộ gói chặn; dùng \"Khôi phục mặc định\" để đưa gói mặc định quay lại"
  },
  "已自动检测 ": {
   "en": "Auto-detected ",
@@ -1691,6 +1707,10 @@
   "en": "You're on the latest version v",
   "vi": "Bạn đang dùng bản mới nhất v"
  },
+ "当前拦截包名列表为空，可点下方「恢复默认」找回默认包名。": {
+  "en": "The intercept package list is empty. Tap \"Reset defaults\" below to bring the built-in packages back.",
+  "vi": "Danh sách gói chặn đang trống. Bấm \"Khôi phục mặc định\" bên dưới để đưa gói mặc định quay lại."
+ },
  "当前没有被冻结的官方助手": {
   "en": "No official assistant is currently frozen",
   "vi": "Hiện không có trợ lý chính thức nào đang bị đóng băng"
@@ -1782,6 +1802,10 @@
  "恢复默认": {
   "en": "Restore defaults",
   "vi": "Khôi phục mặc định"
+ },
+ "恢复默认包名（保留已捕捉）": {
+  "en": "Reset default packages (keep captured)",
+  "vi": "Khôi phục gói mặc định (giữ gói đã bắt)"
  },
  "恢复默认设置": {
   "en": "Restore defaults",
@@ -2479,6 +2503,10 @@
   "en": "Restore now",
   "vi": "Khôi phục ngay"
  },
+ "管理拦截包名": {
+  "en": "Manage intercept packages",
+  "vi": "Quản lý gói chặn"
+ },
  "系统3秒快捷键已开·短按无冲突": {
   "en": "System 3-second shortcut is on · no short-press conflict",
   "vi": "Phím tắt hệ thống 3 giây đang bật · nhấn ngắn không xung đột"
@@ -2986,6 +3014,10 @@
  "（需 Android 15+），圈选将走 VIS + 冷启动重试": {
   "en": " (Android 15+ required); Circle to Search will use VIS + cold-start retry",
   "vi": " (cần Android 15+); Khoanh vùng tìm kiếm sẽ dùng VIS + thử lại khi khởi động nguội"
+ },
+ "（默认）": {
+  "en": " (default)",
+  "vi": " (mặc định)"
  },
  "）· 当前即为最新版 v": {
   "en": ") · You're already on the latest version v",
