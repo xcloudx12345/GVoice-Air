@@ -1373,6 +1373,111 @@ def apply_cts_gesture_fix_patches():
         write(main_path, txt)
         print("CTS channel note added to engine card in MainActivity.java")
 
+    # 5. CTS lifecycle diagnostic log (max 3 lines per CTS trigger):
+    # channel/caller that opened Circle to Search, Google window
+    # appearing, Google window disappearing (closed -> back to which
+    # package), and the first launcher/SystemUI window after close.
+    # If the Home gesture ever sticks again on any channel, this log
+    # shows whether the Google session window actually closed and what
+    # the launcher did afterwards. AOSP VoiceInteractionManagerService
+    # itself discards caller identity in showSessionFromSession
+    # (clearCallingIdentity, token unused), so a shell-attributed
+    # session sticking the gesture is HyperOS/Google-side state; these
+    # lines are the evidence trail for that.
+    engine = os.path.join(ROOT, "src/com/gvoice/air/engine/GoogleTriggerEngine.java")
+    txt = read(engine)
+    if "lastCtsAtMs" not in txt:
+        anchor = """    private static final int VIS_OK = 1;"""
+        if txt.count(anchor) != 1:
+            fail("cts diag fields anchor matched %d times" % txt.count(anchor))
+        txt = txt.replace(anchor, """    // CTS diagnostic state, read by the accessibility service to log
+    // the Google overlay lifecycle after each Circle to Search trigger.
+    public static volatile long lastCtsAtMs = 0L;
+    public static volatile String lastCtsChannel = "";
+
+""" + anchor, 1)
+        anchor = """        if (Prefs.TARGET_CTS.equals(targetId)) {
+            return runCircleToSearch(ctx, item.shortName, sourceTag, fromBackground, t0);
+        }"""
+        if txt.count(anchor) != 1:
+            fail("cts diag mark anchor matched %d times" % txt.count(anchor))
+        txt = txt.replace(anchor, """        if (Prefs.TARGET_CTS.equals(targetId)) {
+            TriggerResult cts = runCircleToSearch(ctx, item.shortName, sourceTag, fromBackground, t0);
+            if (cts.ok) {
+                lastCtsAtMs = SystemClock.elapsedRealtime();
+                lastCtsChannel = cts.channel;
+            }
+            return cts;
+        }""", 1)
+        anchor = """        StringBuilder trace = new StringBuilder();
+
+        // 1.9.9: a CTS session opened via VIS (Shizuku) sticks the"""
+        if txt.count(anchor) != 1:
+            fail("cts diag trace anchor matched %d times" % txt.count(anchor))
+        txt = txt.replace(anchor, """        StringBuilder trace = new StringBuilder();
+        trace.append("CTS模式=").append(mode).append("; ");
+
+        // 1.9.9: a CTS session opened via VIS (Shizuku) sticks the""", 1)
+        write(engine, txt)
+        print("CTS diagnostic markers added in GoogleTriggerEngine.java")
+
+    svc = os.path.join(ROOT, "src/com/gvoice/air/service/VolumeKeyAccessibilityService.java")
+    txt = read(svc)
+    if "diagCtsWindow" not in txt:
+        anchor = "    private static volatile long lastGlobalInterceptAtMs = 0L;"
+        if txt.count(anchor) != 1:
+            fail("cts diag service fields anchor matched %d times" % txt.count(anchor))
+        txt = txt.replace(anchor, anchor + """
+    private long ctsDiagTriggerAtMs = 0L;
+    private int ctsDiagStage = 0; // 0 idle, 1 wait Google, 2 Google shown, 3 closed""", 1)
+        anchor = "        foregroundPkg = pkg;\n"
+        if txt.count(anchor) != 1:
+            fail("cts diag call anchor matched %d times" % txt.count(anchor))
+        txt = txt.replace(anchor, anchor + "        diagCtsWindow(pkg, cls);\n", 1)
+        anchor = "    private boolean isCandidateCirclePackage(OemProfileRegistry.OemProfile oem, String pkg) {"
+        if txt.count(anchor) != 1:
+            fail("cts diag method anchor matched %d times" % txt.count(anchor))
+        method = """    // CTS lifecycle diagnostic: at most 3 log lines per Circle to
+    // Search trigger (Google window appears / disappears / first
+    // launcher-or-SystemUI window after close), tagged with the
+    // channel that opened it. Proves whether the Google session
+    // window closed cleanly if the Home gesture ever sticks again.
+    private void diagCtsWindow(String pkg, String cls) {
+        long trig = GoogleTriggerEngine.lastCtsAtMs;
+        if (trig == 0L) return;
+        if (trig != ctsDiagTriggerAtMs) {
+            ctsDiagTriggerAtMs = trig;
+            ctsDiagStage = 1;
+        }
+        if (ctsDiagStage == 0) return;
+        long ageMs = SystemClock.elapsedRealtime() - trig;
+        if (ageMs > 120000L) {
+            ctsDiagStage = 0;
+            return;
+        }
+        boolean google = AssistantSetupHelper.PKG_GOOGLE.equals(pkg)
+                || AssistantSetupHelper.PKG_GEMINI.equals(pkg);
+        if (ctsDiagStage == 1 && google) {
+            ctsDiagStage = 2;
+            LogStore.info("[CTS诊断] Google窗口出现 pkg=" + pkg + " cls=" + cls
+                    + " channel=" + GoogleTriggerEngine.lastCtsChannel + " +" + ageMs + "ms");
+        } else if (ctsDiagStage == 2 && !google) {
+            ctsDiagStage = 3;
+            LogStore.info("[CTS诊断] Google窗口消失,回到 pkg=" + pkg + " cls=" + cls
+                    + " channel=" + GoogleTriggerEngine.lastCtsChannel + " +" + ageMs + "ms");
+        } else if (ctsDiagStage == 3
+                && (pkg.equals("com.miui.home") || pkg.equals("com.android.systemui"))) {
+            ctsDiagStage = 0;
+            LogStore.info("[CTS诊断] 关闭后Launcher/SystemUI窗口 pkg=" + pkg
+                    + " channel=" + GoogleTriggerEngine.lastCtsChannel + " +" + ageMs + "ms");
+        }
+    }
+
+"""
+        txt = txt.replace(anchor, method + anchor, 1)
+        write(svc, txt)
+        print("CTS lifecycle diagnostic log added in VolumeKeyAccessibilityService.java")
+
 
 # --- Layout guards -------------------------------------------------------
 # EN/VI strings are far longer than the Chinese originals. The stock rows
