@@ -6,11 +6,11 @@
 
 **[English](#english) | [Tiếng Việt](#tiếng-việt)**
 
-<a href="https://github.com/xcloudx12345/GVoice-Air-EN-VI/releases/tag/en-vi-v1.9.8"><img alt="Release" src="https://img.shields.io/badge/Release-en--vi--v1.9.8-0071E3?style=flat-square"></a>
+<a href="https://github.com/xcloudx12345/GVoice-Air-EN-VI/releases/tag/en-vi-v1.9.9"><img alt="Release" src="https://img.shields.io/badge/Release-en--vi--v1.9.9-0071E3?style=flat-square"></a>
 <img alt="Android 8.0 - 17" src="https://img.shields.io/badge/Android-8.0%20--%2017-1E8E3E?style=flat-square">
 <a href="LICENSE"><img alt="Apache 2.0" src="https://img.shields.io/badge/License-Apache--2.0-5D6472?style=flat-square"></a>
 
-**[⬇ Download APK / Tải APK](https://github.com/xcloudx12345/GVoice-Air-EN-VI/releases/download/en-vi-v1.9.8/GVoice-Air-1.9.8-envi.apk)** ·
+**[⬇ Download APK / Tải APK](https://github.com/xcloudx12345/GVoice-Air-EN-VI/releases/download/en-vi-v1.9.9/GVoice-Air-1.9.9-envi.apk)** ·
 [Releases](https://github.com/xcloudx12345/GVoice-Air-EN-VI/releases) ·
 [Upstream / Bản gốc](https://github.com/ken-0819/GVoice-Air)
 
@@ -32,6 +32,7 @@ This is a fork of [ken-0819/GVoice-Air](https://github.com/ken-0819/GVoice-Air) 
 - **762 interface strings translated** into both English and Vietnamese, applied at display time only.
 - **OEM detection keywords stay in Chinese on purpose** (e.g. 小爱同学): they are the data the app uses to recognize the stock assistant's window, so interception keeps working in both languages. The wake phrase is still spoken in Chinese.
 - **Manage intercept packages:** a **Manage intercept packages** button in the intercept card deletes built-in or captured packages, with a **Reset defaults** option to bring the built-ins back (see below).
+- **Circle to Search gesture fix (1.9.9):** Circle to Search always tries the VIS Direct channel first (AUTO and manual Shizuku selection alike), because the VIS (Shizuku) channel sticks the swipe-up Home gesture on HyperOS after Circle to Search closes; Shizuku is only a logged fallback if Direct fails. Launcher/Home, SystemUI, Settings and Google/Gemini packages are hard-denylisted from interception and force-stop, even if captured by mistake.
 - **Donate QR replaced** with the fork owner's MoMo / VietQR code.
 - **Update checks point to this fork**, not upstream.
 - **Fixed CI test signing key:** builds from this fork install over each other and keep settings/permissions. If you installed the original upstream APK, uninstall it first (different signature). This is a public test key, not a trusted release key.
@@ -47,7 +48,7 @@ This is a fork of [ken-0819/GVoice-Air](https://github.com/ken-0819/GVoice-Air) 
 
 ### Install and set up
 
-1. Download `GVoice-Air-1.9.8-envi.apk` from the [release](https://github.com/xcloudx12345/GVoice-Air-EN-VI/releases/tag/en-vi-v1.9.8) and install it (Android 8.0 / API 26+). Uninstall the upstream original first if present.
+1. Download `GVoice-Air-1.9.9-envi.apk` from the [release](https://github.com/xcloudx12345/GVoice-Air-EN-VI/releases/tag/en-vi-v1.9.9) and install it (Android 8.0 / API 26+). Uninstall the upstream original first if present.
 2. Open the app (English by default). To switch language: **Settings** tab → **Language / Ngôn ngữ** card at the top → **Tiếng Việt**.
 3. Install [Shizuku](https://github.com/RikkaApps/Shizuku), start it via **wireless debugging** (Developer options → Wireless debugging → pair), then grant Shizuku permission inside GVoice Air.
 4. In GVoice Air: set your **default assistant** (Gemini, Muse, ChatGPT…), enable the **accessibility service** (if HyperOS blocks it as a restricted setting: App info → ⋮ → Allow restricted settings, then enable again), and turn on **OEM assistant interception**.
@@ -67,7 +68,7 @@ Deleted a built-in by mistake? Open **Manage intercept packages** again and tap 
 
 ### Build from source
 
-Everything is built on GitHub Actions (`.github/workflows/build-en-vi.yml`): a push touching `tools/**` runs `tools/apply_i18n.py` (generates the EN/VI language layer, layout guards, donate QR, fixed CI keystore), then `build.sh`, and publishes the APK to the `en-vi-v1.9.8` release.
+Everything is built on GitHub Actions (`.github/workflows/build-en-vi.yml`): a push touching `tools/**` runs `tools/apply_i18n.py` (generates the EN/VI language layer, layout guards, donate QR, fixed CI keystore), then `build.sh`, and publishes the APK to the `en-vi-v1.9.9` release.
 
 Local build (Linux): needs Android Build-Tools (`aapt2`, `d8`, `apksigner`), the `android-35` `android.jar`, JDK 11+ and Python 3. No Gradle.
 
@@ -76,7 +77,7 @@ git clone https://github.com/xcloudx12345/GVoice-Air-EN-VI.git
 cd GVoice-Air-EN-VI
 python3 tools/apply_i18n.py
 bash build.sh
-# output: dist/GVoice-Air-1.9.8-envi.apk
+# output: dist/GVoice-Air-1.9.9-envi.apk
 ```
 
 ### Donate
@@ -105,6 +106,7 @@ Trên ROM nội địa Trung Quốc (HyperOS, OriginOS, ColorOS, MagicOS, Harmon
 - **762 chuỗi giao diện đã dịch** đủ cả tiếng Anh lẫn tiếng Việt, chỉ dịch lúc hiển thị.
 - **Từ khóa nhận diện trợ lý hãng giữ nguyên tiếng Trung có chủ đích** (ví dụ 小爱同学): đó là dữ liệu app dùng để nhận ra cửa sổ trợ lý hãng, nên chức năng chặn vẫn hoạt động ở cả hai ngôn ngữ. Câu đánh thức vẫn hô bằng tiếng Trung.
 - **Quản lý gói chặn:** nút **Quản lý gói chặn** trong thẻ chặn trợ lý xóa được cả gói mặc định lẫn gói đã bắt, kèm **Khôi phục mặc định** để đưa gói mặc định quay lại (xem mục dưới).
+- **Sửa kẹt cử chỉ sau Khoanh vùng (1.9.9):** Khoanh vùng tìm kiếm luôn thử kênh VIS Direct trước (cả AUTO lẫn chọn tay Shizuku), vì kênh VIS (Shizuku) làm kẹt cử chỉ vuốt lên về Home trên HyperOS sau khi tắt Khoanh vùng; Shizuku chỉ là dự phòng kèm ghi log khi Direct thất bại. Gói launcher/Home, SystemUI, Settings và Google/Gemini bị denylist cứng, không bao giờ bị chặn hay force-stop kể cả tự bắt nhầm.
 - **Ảnh QR donate** đã đổi thành mã MoMo / VietQR của chủ fork.
 - **Kiểm tra cập nhật trỏ về fork này**, không trỏ về bản gốc tiếng Trung.
 - **Chữ ký test CI cố định:** các bản build của fork cài đè lên nhau, giữ nguyên cài đặt/quyền. Nếu đã cài bản gốc của tác giả thì gỡ trước (khác chữ ký). Đây là khóa test công khai, không phải khóa phát hành tin cậy.
@@ -120,7 +122,7 @@ Trên ROM nội địa Trung Quốc (HyperOS, OriginOS, ColorOS, MagicOS, Harmon
 
 ### Cài đặt và thiết lập
 
-1. Tải `GVoice-Air-1.9.8-envi.apk` ở [release](https://github.com/xcloudx12345/GVoice-Air-EN-VI/releases/tag/en-vi-v1.9.8) và cài (Android 8.0 / API 26 trở lên). Nếu đã cài bản gốc của tác giả thì gỡ trước.
+1. Tải `GVoice-Air-1.9.9-envi.apk` ở [release](https://github.com/xcloudx12345/GVoice-Air-EN-VI/releases/tag/en-vi-v1.9.9) và cài (Android 8.0 / API 26 trở lên). Nếu đã cài bản gốc của tác giả thì gỡ trước.
 2. Mở app (mặc định English). Đổi ngôn ngữ: tab **Settings/Cài đặt** → thẻ **Language / Ngôn ngữ** ở trên cùng → **Tiếng Việt**.
 3. Cài [Shizuku](https://github.com/RikkaApps/Shizuku), khởi động bằng **gỡ lỗi không dây** (Tùy chọn nhà phát triển → Gỡ lỗi không dây → ghép nối), rồi cấp quyền Shizuku trong GVoice Air.
 4. Trong GVoice Air: đặt **trợ lý mặc định** (Gemini, Muse, ChatGPT…), bật **quyền trợ năng** (nếu HyperOS chặn vì "cài đặt bị hạn chế": Thông tin ứng dụng → ⋮ → Cho phép cài đặt bị hạn chế, rồi bật lại), và bật **chặn trợ lý hãng**.
@@ -140,7 +142,7 @@ Xóa nhầm gói mặc định? Mở lại **Quản lý gói chặn** và bấm 
 
 ### Build từ mã nguồn
 
-Mọi thứ build trên GitHub Actions (`.github/workflows/build-en-vi.yml`): push chạm vào `tools/**` sẽ chạy `tools/apply_i18n.py` (sinh lớp ngôn ngữ Anh/Việt, chốt layout, ảnh QR donate, keystore test cố định), rồi `build.sh`, và đăng APK lên release `en-vi-v1.9.8`.
+Mọi thứ build trên GitHub Actions (`.github/workflows/build-en-vi.yml`): push chạm vào `tools/**` sẽ chạy `tools/apply_i18n.py` (sinh lớp ngôn ngữ Anh/Việt, chốt layout, ảnh QR donate, keystore test cố định), rồi `build.sh`, và đăng APK lên release `en-vi-v1.9.9`.
 
 Build local (Linux): cần Android Build-Tools (`aapt2`, `d8`, `apksigner`), `android.jar` của `android-35`, JDK 11+ và Python 3. Không cần Gradle.
 
@@ -149,7 +151,7 @@ git clone https://github.com/xcloudx12345/GVoice-Air-EN-VI.git
 cd GVoice-Air-EN-VI
 python3 tools/apply_i18n.py
 bash build.sh
-# kết quả: dist/GVoice-Air-1.9.8-envi.apk
+# kết quả: dist/GVoice-Air-1.9.9-envi.apk
 ```
 
 ### Ủng hộ (Donate)

@@ -14,7 +14,7 @@ Design:
   at the top of the Settings page; switching rebuilds the UI immediately.
 - Default language: English. Choice persists in SharedPreferences.
 - Repoints the update checker at this fork and bumps version to
-  1.9.8-envi (versionCode 202).
+  1.9.9-envi (versionCode 203).
 - Replaces the donate QR resource with the fork owner's MoMo / VietQR
   image (tools/donate_qr.b64, sha256-verified) as
   res/drawable-nodpi/donate_qr_combined.jpg, removing the upstream
@@ -30,10 +30,21 @@ Design:
   clears only the removed-default records. The accessibility service
   re-reads Prefs on every event, so changes take effect immediately.
   Captured packages are marked "(captured)" in the package list text.
+- 1.9.9 Circle to Search gesture fix: CTS always tries VIS Direct
+  first (AUTO and manual Shizuku selection alike, 5 rebind retries
+  after the assistant hot-switch); the VIS (Shizuku) channel sticks
+  the swipe-up Home gesture on HyperOS after CTS closes
+  (device A/B verified), so it is only a logged fallback. Voice
+  channels unchanged. Hard denylist: launcher/Home, SystemUI,
+  Settings, gesture/navigation and Google/Gemini packages are
+  never intercepted or force-stopped, even if captured by mistake
+  (com.miui.home used to slip through the capture filter because
+  it does not contain "launcher"); denylisted captured entries are
+  filtered out of the effective lists automatically.
 - Repository renamed to xcloudx12345/GVoice-Air-EN-VI: AppMeta
   GITHUB_REPO, About credit/footer and README links point at the new
-  name; update checks parse tag en-vi-v1.9.8 (cleanVer 1.9.8) and the
-  fallback APK URL is GVoice-Air-1.9.8-envi.apk. The API asset picker
+  name; update checks parse tag en-vi-v1.9.9 (cleanVer 1.9.9) and the
+  fallback APK URL is GVoice-Air-1.9.9-envi.apk. The API asset picker
   prefers the asset matching the release version.
 - Layout guards for longer EN/VI text: status pills are capped at 56% of
   screen width and wrap to 2 lines so row labels keep ~40%+; grid/icon/
@@ -112,6 +123,22 @@ EXTRA_ENTRIES = {
     "仓库已更名为 GVoice-Air-EN-VI，更新检查与下载链接已同步。": {
         "en": "Repository renamed to GVoice-Air-EN-VI; update checks and download links updated to match.",
         "vi": "Repo đã đổi tên thành GVoice-Air-EN-VI; kiểm tra cập nhật và link tải đã đồng bộ theo tên mới.",
+    },
+    "修复圈选后上滑 Home 手势卡住": {
+        "en": "Fixed swipe-up Home gesture sticking after Circle to Search",
+        "vi": "Sửa kẹt cử chỉ vuốt lên về Home sau Khoanh vùng tìm kiếm",
+    },
+    "圈选搜索固定优先 VIS 直调（自动与手动选 Shizuku 均如此）：VIS (Shizuku) 通道在 HyperOS 上会导致关闭圈选后上滑 Home 手势无反应，仅在直调失败时兜底并记录日志。Google 语音通道不受影响。": {
+        "en": "Circle to Search always tries VIS Direct first (in AUTO and even when Shizuku is picked manually): the VIS (Shizuku) channel makes the swipe-up Home gesture stop responding after Circle to Search closes on HyperOS, so it is now only a logged fallback if Direct fails. Google Voice channels are unaffected.",
+        "vi": "Khoanh vùng tìm kiếm luôn thử VIS Direct trước (cả AUTO lẫn khi chọn tay Shizuku): kênh VIS (Shizuku) làm cử chỉ vuốt lên về Home mất phản ứng sau khi tắt Khoanh vùng trên HyperOS, nên giờ chỉ dùng dự phòng kèm ghi log khi Direct thất bại. Kênh Google Voice không bị ảnh hưởng.",
+    },
+    "安全名单：启动器/Home、SystemUI、设置与 Google/Gemini 包名永不被拦截或 force-stop，即使误捕捉也会自动忽略，避免误杀手势与启动器。": {
+        "en": "Safety denylist: launcher/Home, SystemUI, Settings and Google/Gemini packages are never intercepted or force-stopped; even if captured by mistake they are ignored automatically, so the gesture and launcher can no longer be killed by accident.",
+        "vi": "Denylist an toàn: gói launcher/Home, SystemUI, Settings và Google/Gemini không bao giờ bị chặn hay force-stop; kể cả tự bắt nhầm cũng tự động bị bỏ qua, không còn giết nhầm cử chỉ và launcher.",
+    },
+    "注：圈选搜索固定优先 VIS 直调；VIS (Shizuku) 通道在 HyperOS 上可能导致上滑 Home 手势卡住，仅在直调失败时兜底。语音通道不受影响。": {
+        "en": "Note: Circle to Search always tries VIS Direct first; the VIS (Shizuku) channel can stick the swipe-up Home gesture on HyperOS, so it is only a fallback if Direct fails. Voice channels are unaffected.",
+        "vi": "Lưu ý: Khoanh vùng tìm kiếm luôn thử VIS Direct trước; kênh VIS (Shizuku) có thể làm kẹt cử chỉ vuốt lên về Home trên HyperOS nên chỉ dùng dự phòng khi Direct thất bại. Kênh giọng nói không bị ảnh hưởng.",
     },
     "捐赠为 MoMo / VietQR，在上方「捐赠支持」中查看。": {
         "en": "Donations are via MoMo / VietQR — see Donate & support above.",
@@ -925,6 +952,15 @@ LANGUAGE_CARD_METHOD = '''
 
 CHANGELOG_REPLACEMENT = '''    private static final List<Release> RELEASES = Arrays.asList(
             new Release(
+                    "v1.9.9-envi",
+                    "双语版",
+                    "修复圈选后上滑 Home 手势卡住",
+                    Arrays.asList(
+                            "圈选搜索固定优先 VIS 直调（自动与手动选 Shizuku 均如此）：VIS (Shizuku) 通道在 HyperOS 上会导致关闭圈选后上滑 Home 手势无反应，仅在直调失败时兜底并记录日志。Google 语音通道不受影响。",
+                            "安全名单：启动器/Home、SystemUI、设置与 Google/Gemini 包名永不被拦截或 force-stop，即使误捕捉也会自动忽略，避免误杀手势与启动器。"
+                    )
+            ),
+            new Release(
                     "v1.9.8-envi",
                     "双语版",
                     "默认包名也可删除，带一键恢复",
@@ -977,7 +1013,7 @@ ABOUT_CARD_METHOD = """
         btnRepo.setOnClickListener(v -> openExternalUrl(AppMeta.GITHUB_REPO_URL));
         TextView btnDownload = makeGridActionButton("下载最新版", false);
         btnDownload.setOnClickListener(v -> openExternalUrl(
-                AppMeta.GITHUB_RELEASES_URL + "/tag/en-vi-v1.9.8"));
+                AppMeta.GITHUB_RELEASES_URL + "/tag/en-vi-v1.9.9"));
         addUniformButtonPair(card, btnRepo, btnDownload, 12);
 
         TextView btnIssues = makeGridActionButton("反馈问题（Issues）", false);
@@ -1058,6 +1094,284 @@ def apply_about_patches():
         write(checker, txt)
         print("update-checker asset picker now prefers version-matching APK")
     print("about patches applied in MainActivity.java")
+
+
+
+def apply_cts_gesture_fix_patches():
+    """1.9.9: Circle to Search must not stick the swipe-up Home gesture.
+
+    Device A/B on HyperOS: CTS via VIS (Shizuku) sticks the bottom
+    swipe-up Home gesture after CTS closes; VIS Direct does not. AUTO
+    also stuck even though AUTO already tried Direct first -- Direct
+    returned false right after the default-assistant hot-switch (VIS
+    rebind) and AUTO fell back to Shizuku. Fix: CTS always tries VIS
+    Direct first (AUTO and manual Shizuku selection alike) with 5
+    rebind retries; Shizuku is only a logged fallback if Direct truly
+    fails. Explicit VIS Direct stays Direct-only. Other explicit CTS
+    modes (CSService / key 219 / Lens intent / Gemini Direct) and all
+    voice channels keep their existing behavior.
+
+    Plus a hard denylist (launcher/Home, SystemUI, Settings,
+    gesture/navigation, Google/Gemini) enforced at four layers:
+    effective-list composition, capture filter, both tryIntercept*
+    entry points, and both force-stop paths. Denylisted packages that
+    were captured earlier are filtered out of the effective lists, so
+    they also disappear from Manage intercept packages automatically.
+    """
+    # 1. GoogleTriggerEngine.runCircleToSearch: Direct-first CTS.
+    engine = os.path.join(ROOT, "src/com/gvoice/air/engine/GoogleTriggerEngine.java")
+    txt = read(engine)
+    if "圈选通道覆盖" not in txt:
+        old = """    private static TriggerResult runCircleToSearch(Context ctx, String name, String sourceTag,
+                                                   boolean fromBackground, long t0) {
+        String mode = Prefs.getEngineMode(ctx);
+        boolean rootReady = isRootActive(ctx);
+        boolean shizukuReady = ShizukuBridge.isGranted();
+        StringBuilder trace = new StringBuilder();
+
+        if (!Prefs.ENGINE_AUTO.equals(mode)) {
+            TriggerResult manual = runSingleGoogleMode(ctx, mode, true, name, fromBackground, rootReady, trace, t0);
+            logResult(sourceTag, manual, trace);
+            return manual;
+        }
+
+        // Android 15+ 优先走 CSService (ContextualSearchManager)：无需切换默认数字助理，无边闪
+        boolean shizukuRoot = shizukuReady && ShizukuBridge.getServerUid() == 0;
+        if (Build.VERSION.SDK_INT >= 35
+                && (rootReady || shizukuRoot)
+                && AssistantSetupHelper.hasPkg(ctx, AssistantSetupHelper.PKG_GOOGLE)) {
+            if (tryContextualSearchService(ctx, rootReady, shizukuReady, trace)) {
+                return finishOk(sourceTag, name, "CSService 原生圈选 (免切助理)", trace, t0);
+            }
+        }
+
+        if (!AssistantSetupHelper.isGoogleDefaultAssistant(ctx)
+                && (rootReady || shizukuReady)
+                && AssistantSetupHelper.hasPkg(ctx, AssistantSetupHelper.PKG_GOOGLE)) {
+            if (AssistantSetupHelper.switchDefaultAssistantPrivileged(ctx, AssistantSetupHelper.PKG_GOOGLE)) {
+                trace.append("热切默认助理=Google; ");
+                try { Thread.sleep(180); } catch (InterruptedException ignored) {}
+            }
+        }
+
+        if (tryVisSessionWithRetry(true, false, 3, trace)) {
+            return finishOk(sourceTag, name, "VIS 圈选直调", trace, t0);
+        }
+        if (shizukuReady && tryVisSessionWithRetry(true, true, 2, trace)) {
+            return finishOk(sourceTag, name, "VIS 圈选(Shizuku)", trace, t0);
+        }
+        if (tryGoogleLensIntent(ctx, fromBackground, rootReady, trace)) {
+            return finishOk(sourceTag, name, "Google Lens 兜底", trace, t0);
+        }
+        return finishFail(sourceTag, name, "圈选未触发(需设为默认助理)", trace, t0);
+    }"""
+        new = """    private static TriggerResult runCircleToSearch(Context ctx, String name, String sourceTag,
+                                                   boolean fromBackground, long t0) {
+        String mode = Prefs.getEngineMode(ctx);
+        boolean rootReady = isRootActive(ctx);
+        boolean shizukuReady = ShizukuBridge.isGranted();
+        StringBuilder trace = new StringBuilder();
+
+        // 1.9.9: a CTS session opened via VIS (Shizuku) sticks the
+        // swipe-up Home gesture on HyperOS after Circle to Search closes
+        // (device A/B: Shizuku channel sticks, Direct does not; AUTO
+        // stuck too because Direct returned false right after the
+        // assistant hot-switch and AUTO fell back to Shizuku). Circle to
+        // Search therefore always tries VIS Direct first -- in AUTO and
+        // even when Shizuku was picked manually -- with extra rebind
+        // retries, and only falls back to Shizuku (warning in the log)
+        // if Direct truly fails. Explicit VIS Direct stays Direct-only.
+        // Other explicit modes and all voice channels are untouched.
+        boolean directFirst = Prefs.ENGINE_AUTO.equals(mode)
+                || Prefs.ENGINE_VIS_SHIZUKU.equals(mode)
+                || Prefs.ENGINE_VIS_DIRECT.equals(mode);
+        if (!directFirst) {
+            TriggerResult manual = runSingleGoogleMode(ctx, mode, true, name, fromBackground, rootReady, trace, t0);
+            logResult(sourceTag, manual, trace);
+            return manual;
+        }
+        if (Prefs.ENGINE_VIS_SHIZUKU.equals(mode)) {
+            trace.append("圈选通道覆盖:已选Shizuku但优先VIS直调(防上滑Home手势卡住); ");
+        }
+
+        // Android 15+ 优先走 CSService (ContextualSearchManager)：无需切换默认数字助理，无边闪
+        // (AUTO + Root/UID 0 only; the official entrypoint is not implicated
+        // in the gesture bug, and non-root devices never reach it.)
+        boolean shizukuRoot = shizukuReady && ShizukuBridge.getServerUid() == 0;
+        if (Prefs.ENGINE_AUTO.equals(mode)
+                && Build.VERSION.SDK_INT >= 35
+                && (rootReady || shizukuRoot)
+                && AssistantSetupHelper.hasPkg(ctx, AssistantSetupHelper.PKG_GOOGLE)) {
+            if (tryContextualSearchService(ctx, rootReady, shizukuReady, trace)) {
+                return finishOk(sourceTag, name, "CSService 原生圈选 (免切助理)", trace, t0);
+            }
+        }
+
+        if (!AssistantSetupHelper.isGoogleDefaultAssistant(ctx)
+                && (rootReady || shizukuReady)
+                && AssistantSetupHelper.hasPkg(ctx, AssistantSetupHelper.PKG_GOOGLE)) {
+            if (AssistantSetupHelper.switchDefaultAssistantPrivileged(ctx, AssistantSetupHelper.PKG_GOOGLE)) {
+                trace.append("热切默认助理=Google; ");
+                try { Thread.sleep(180); } catch (InterruptedException ignored) {}
+            }
+        }
+
+        // 5 attempts (was 3): right after the hot-switch the VIS service
+        // may still be rebinding and Direct returns false; giving it
+        // ~1.1s of retries is what keeps AUTO off the Shizuku channel.
+        if (tryVisSessionWithRetry(true, false, 5, trace)) {
+            return finishOk(sourceTag, name, "VIS 圈选直调", trace, t0);
+        }
+        if (!Prefs.ENGINE_VIS_DIRECT.equals(mode) && shizukuReady) {
+            trace.append("VIS直调失败,兜底Shizuku(警告:该通道在HyperOS可能导致关闭圈选后上滑Home手势卡住); ");
+            if (tryVisSessionWithRetry(true, true, 2, trace)) {
+                return finishOk(sourceTag, name, "VIS 圈选(Shizuku兜底)", trace, t0);
+            }
+        }
+        if (!Prefs.ENGINE_VIS_DIRECT.equals(mode)
+                && tryGoogleLensIntent(ctx, fromBackground, rootReady, trace)) {
+            return finishOk(sourceTag, name, "Google Lens 兜底", trace, t0);
+        }
+        return finishFail(sourceTag, name, "圈选未触发(需设为默认助理)", trace, t0);
+    }"""
+        if txt.count(old) != 1:
+            fail("runCircleToSearch anchor matched %d times" % txt.count(old))
+        txt = txt.replace(old, new, 1)
+        write(engine, txt)
+        print("CTS Direct-first override applied in GoogleTriggerEngine.java")
+
+    # 2. OemProfileRegistry: denylist + effective-list filtering.
+    oem_path = os.path.join(ROOT, "src/com/gvoice/air/core/OemProfileRegistry.java")
+    txt = read(oem_path)
+    if "isNeverInterceptPackage" not in txt:
+        anchor = "    private static volatile OemProfile cachedProfile = null;"
+        if txt.count(anchor) != 1:
+            fail("denylist insert anchor matched %d times" % txt.count(anchor))
+        denylist = """    /**
+     * Hard denylist (1.9.9): launcher/Home, SystemUI, Settings,
+     * gesture/navigation and Google/Gemini packages must never be
+     * intercepted or force-stopped, even if captured by mistake --
+     * force-stopping the launcher kills the swipe-up Home gesture.
+     * com.miui.home does not contain "launcher", which is exactly how
+     * it used to slip through the capture filter.
+     */
+    public static boolean isNeverInterceptPackage(String pkg) {
+        if (pkg == null || pkg.isEmpty()) return true;
+        String low = pkg.toLowerCase(java.util.Locale.ROOT);
+        return low.equals("com.miui.home")
+                || low.equals("com.android.systemui")
+                || low.equals("com.miui.securitycenter")
+                || low.equals("com.google.android.googlequicksearchbox")
+                || low.equals("com.google.android.apps.bard")
+                || low.contains("launcher")
+                || low.endsWith(".home")
+                || low.contains("systemui")
+                || low.contains("settings")
+                || low.contains("gesture")
+                || low.contains("navigation");
+    }
+
+"""
+        txt = txt.replace(anchor, denylist + anchor, 1)
+        for old, new, name in (
+            ("""            all.addAll(Prefs.getCustomInterceptPackages(ctx));
+            return all;""",
+             """            all.addAll(Prefs.getCustomInterceptPackages(ctx));
+            all.removeIf(OemProfileRegistry::isNeverInterceptPackage);
+            return all;""", "voice"),
+            ("""            all.addAll(Prefs.getCustomCirclePackages(ctx));
+            return all;""",
+             """            all.addAll(Prefs.getCustomCirclePackages(ctx));
+            all.removeIf(OemProfileRegistry::isNeverInterceptPackage);
+            return all;""", "circle"),
+        ):
+            if txt.count(old) != 1:
+                fail("denylist %s effective-list anchor matched %d times" % (name, txt.count(old)))
+            txt = txt.replace(old, new, 1)
+        write(oem_path, txt)
+        print("hard denylist added + effective lists filtered in OemProfileRegistry.java")
+
+    # 3. Accessibility service: capture filter, both intercept entries,
+    #    both force-stop paths (defense in depth behind the denylist).
+    svc = os.path.join(ROOT, "src/com/gvoice/air/service/VolumeKeyAccessibilityService.java")
+    txt = read(svc)
+    if "isNeverInterceptPackage" not in txt:
+        patches = [
+            ("""    private boolean isCandidateCirclePackage(OemProfileRegistry.OemProfile oem, String pkg) {
+        if (pkg == null || pkg.isEmpty()) return false;""",
+             """    private boolean isCandidateCirclePackage(OemProfileRegistry.OemProfile oem, String pkg) {
+        if (pkg == null || pkg.isEmpty()) return false;
+        if (OemProfileRegistry.isNeverInterceptPackage(pkg)) return false;""",
+             "candidate"),
+            ("""                                                       AccessibilityNodeInfo rootNode, String triggerSource) {
+        if (!Prefs.isInterceptCircleToGoogleEnabled(this)) return false;""",
+             """                                                       AccessibilityNodeInfo rootNode, String triggerSource) {
+        if (OemProfileRegistry.isNeverInterceptPackage(pkg)) return false;
+        if (!Prefs.isInterceptCircleToGoogleEnabled(this)) return false;""",
+             "circle-intercept"),
+            ("""    private static boolean isSafeToForceStopCirclePkg(String pkg) {
+        if (pkg == null || pkg.isEmpty()) return false;
+        return !pkg.equals("com.vivo.aiengine")
+                && !pkg.equals("com.vivo.smartshot")
+                && !pkg.equals("com.android.systemui");
+    }""",
+             """    private static boolean isSafeToForceStopCirclePkg(String pkg) {
+        if (pkg == null || pkg.isEmpty()) return false;
+        return !pkg.equals("com.vivo.aiengine")
+                && !pkg.equals("com.vivo.smartshot")
+                && !pkg.equals("com.android.systemui")
+                && !OemProfileRegistry.isNeverInterceptPackage(pkg);
+    }""",
+             "circle-force-stop"),
+            ("""    private void tryInterceptDomesticAssistant(String pkg, String clsLow, String triggerSource) {
+        // 官方助手拦截替换（绝不拦截自身与系统设置页）
+        if (!Prefs.isInterceptOfficialEnabled(this)) return;""",
+             """    private void tryInterceptDomesticAssistant(String pkg, String clsLow, String triggerSource) {
+        // 官方助手拦截替换（绝不拦截自身与系统设置页）
+        if (OemProfileRegistry.isNeverInterceptPackage(pkg)) return;
+        if (!Prefs.isInterceptOfficialEnabled(this)) return;""",
+             "voice-intercept"),
+            ("""        // 3. 若已授权 Root / Shizuku，强力 force-stop 秒清占麦与闪屏
+        boolean forceStopped = false;
+        if (Prefs.isInterceptForceStopWithShizuku(this)) {""",
+             """        // 3. 若已授权 Root / Shizuku，强力 force-stop 秒清占麦与闪屏
+        boolean forceStopped = false;
+        if (Prefs.isInterceptForceStopWithShizuku(this)
+                && !OemProfileRegistry.isNeverInterceptPackage(pkg)) {""",
+             "voice-force-stop"),
+            ("""    private boolean isIgnoredCapturePackage(String pkg) {
+        if (pkg == null || pkg.isEmpty()) return true;
+        if (getPackageName().equals(pkg) || isSystemSettingsPackage(pkg)) return true;""",
+             """    private boolean isIgnoredCapturePackage(String pkg) {
+        if (pkg == null || pkg.isEmpty()) return true;
+        if (OemProfileRegistry.isNeverInterceptPackage(pkg)) return true;
+        if (getPackageName().equals(pkg) || isSystemSettingsPackage(pkg)) return true;""",
+             "capture-filter"),
+        ]
+        for old, new, name in patches:
+            if txt.count(old) != 1:
+                fail("denylist service %s anchor matched %d times" % (name, txt.count(old)))
+            txt = txt.replace(old, new, 1)
+        write(svc, txt)
+        print("denylist enforced in VolumeKeyAccessibilityService.java (6 sites)")
+
+    # 4. Engine card note: CTS channel override, EN/VI via Lang.
+    main_path = os.path.join(ROOT, "src/com/gvoice/air/MainActivity.java")
+    txt = read(main_path)
+    if "圈选搜索固定优先 VIS 直调" not in txt:
+        anchor = "        card.addView(seg3, topMarginLp(8));\n"
+        if txt.count(anchor) != 1:
+            fail("engine note anchor matched %d times" % txt.count(anchor))
+        note = anchor + """        TextView ctsNote = new TextView(this);
+        ctsNote.setText("注：圈选搜索固定优先 VIS 直调；VIS (Shizuku) 通道在 HyperOS 上可能导致上滑 Home 手势卡住，仅在直调失败时兜底。语音通道不受影响。");
+        ctsNote.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
+        ctsNote.setTextColor(theme.textSecondary);
+        ctsNote.setLineSpacing(dp(2), 1f);
+        card.addView(ctsNote, topMarginLp(8));
+"""
+        txt = txt.replace(anchor, note, 1)
+        write(main_path, txt)
+        print("CTS channel note added to engine card in MainActivity.java")
 
 
 # --- Layout guards -------------------------------------------------------
@@ -1244,7 +1558,7 @@ def main():
     if APPLIED_MARKER in read(LANG_JAVA) if os.path.isfile(LANG_JAVA) else False:
         print("i18n already applied; nothing to do")
         return
-    if 'android:versionName="1.9.7"' not in manifest and 'android:versionName="1.9.8-envi"' not in manifest:
+    if 'android:versionName="1.9.7"' not in manifest and 'android:versionName="1.9.9-envi"' not in manifest:
         fail("unexpected versionName in AndroidManifest.xml")
 
     # 1. Lang.java
@@ -1252,13 +1566,13 @@ def main():
     print("generated Lang.java: en=%d vi=%d entries" % (len(en), len(vi)))
 
     # 2. Version + update-checker fork repoint
-    manifest = manifest.replace('android:versionCode="197"', 'android:versionCode="202"')
-    manifest = manifest.replace('android:versionName="1.9.7"', 'android:versionName="1.9.8-envi"')
+    manifest = manifest.replace('android:versionCode="197"', 'android:versionCode="203"')
+    manifest = manifest.replace('android:versionName="1.9.7"', 'android:versionName="1.9.9-envi"')
     write(manifest_path, manifest)
 
     appmeta = os.path.join(ROOT, "src/com/gvoice/air/core/AppMeta.java")
-    patch_file(appmeta, replace_once('VERSION_NAME = "1.9.7"', 'VERSION_NAME = "1.9.8-envi"'))
-    patch_file(appmeta, replace_once("VERSION_CODE = 197", "VERSION_CODE = 202"))
+    patch_file(appmeta, replace_once('VERSION_NAME = "1.9.7"', 'VERSION_NAME = "1.9.9-envi"'))
+    patch_file(appmeta, replace_once("VERSION_CODE = 197", "VERSION_CODE = 203"))
     patch_file(appmeta, replace_once('GITHUB_OWNER = "ken-0819"', 'GITHUB_OWNER = "xcloudx12345"'))
     patch_file(appmeta, replace_once('GITHUB_REPO = "GVoice-Air"', 'GITHUB_REPO = "GVoice-Air-EN-VI"'))
 
@@ -1273,7 +1587,7 @@ def main():
     changelog = os.path.join(ROOT, "src/com/gvoice/air/core/ChangelogRegistry.java")
 
     def swap_changelog(txt):
-        if "v1.9.8-envi" in txt:
+        if "v1.9.9-envi" in txt:
             return txt
         new, n = re.subn(
             r"    private static final List<Release> RELEASES = Arrays\.asList\(.*?\n    \);",
@@ -1312,6 +1626,7 @@ def main():
     apply_layout_patches()
     apply_manage_packages_patches()
     apply_about_patches()
+    apply_cts_gesture_fix_patches()
     write_ci_keystore()
     write_donate_qr()
 
@@ -1378,7 +1693,7 @@ def main():
     print("remaining CJK string literals by file (detection keywords / logs / comments in code):")
     for k in sorted(remaining):
         print("  %s: %d" % (k, remaining[k]))
-    print("i18n applied OK: version 1.9.8-envi (202), default language English")
+    print("i18n applied OK: version 1.9.9-envi (203), default language English")
 
 
 if __name__ == "__main__":
