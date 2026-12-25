@@ -14,7 +14,7 @@ Design:
   at the top of the Settings page; switching rebuilds the UI immediately.
 - Default language: English. Choice persists in SharedPreferences.
 - Repoints the update checker at this fork and bumps version to
-  1.9.10-envi-diag209 (versionCode 209).
+  1.9.10-envi-diag210 (versionCode 210).
 - Replaces the donate QR resource with the fork owner's MoMo / VietQR
   image (tools/donate_qr.b64, sha256-verified) as
   res/drawable-nodpi/donate_qr_combined.jpg, removing the upstream
@@ -30,17 +30,10 @@ Design:
   clears only the removed-default records. The accessibility service
   re-reads Prefs on every event, so changes take effect immediately.
   Captured packages are marked "(captured)" in the package list text.
-- 1.9.9 Circle to Search gesture fix: CTS always tries VIS Direct
-  first (AUTO and manual Shizuku selection alike, 5 rebind retries
-  after the assistant hot-switch); the VIS (Shizuku) channel sticks
-  the swipe-up Home gesture on HyperOS after CTS closes
-  (device A/B verified), so it is only a logged fallback. Voice
-  channels unchanged. Hard denylist: launcher/Home, SystemUI,
-  Settings, gesture/navigation and Google/Gemini packages are
-  never intercepted or force-stopped, even if captured by mistake
-  (com.miui.home used to slip through the capture filter because
-  it does not contain "launcher"); denylisted captured entries are
-  filtered out of the effective lists automatically.
+- 210 keeps the original CTS routing in GoogleTriggerEngine. The
+  generator only patches the intercept and UI code. CTS waits for
+  the OEM window to leave without force-stopping the assistant.
+  The package denylist remains active for all targets.
 - Repository renamed to xcloudx12345/GVoice-Air-EN-VI: AppMeta
   GITHUB_REPO, About credit/footer and README links point at the new
   name; update checks parse tag en-vi-v1.9.10 (cleanVer 1.9.10) and
@@ -84,26 +77,6 @@ Design:
   restores the upstream action set (one BACK, one force-stop)
   on the intercept -> CTS path; nothing in the app acts after
   launch except the passive CTS diagnostic window log.
-  Code 208: device verdict on 207 -- manual VIS Direct and manual
-  VIS (Shizuku) (Direct-first override) no longer stick, but AUTO
-  still sticks the swipe-up Home gesture. Code audit: on a non-root
-  device with Direct succeeding, AUTO's only extra branches vs the
-  manual modes were the CSService attempt (AUTO + Root/UID 0 only,
-  never reached with ordinary Shizuku) and the Lens intent fallback
-  (only after Direct+Shizuku fail, not in the device log), so
-  neither explains the AUTO cycle that stuck; the remaining
-  AUTO/manual deltas are state/order (hot-switch shell writes when
-  Google was not yet default, residual gesture state). AUTO CTS is
-  nevertheless collapsed onto the exact clean manual path: no
-  CSService attempt in AUTO (manual CSService mode untouched), no
-  Lens fallback in AUTO/manual-Shizuku, hot-switch only when Google
-  is not already the default assistant (internal Settings.Secure
-  check, no shell rewrite when already correct), Direct x5, then
-  logged Shizuku fallback; manual Direct stays Direct-only. Every
-  CTS cycle now logs its path + default-assistant state + hot-switch
-  step, and the parallel hot-switch preparation during the OEM
-  wait logs skip/switch/fail with ms, so a still-sticking AUTO
-  cycle names the exact step that differed from manual.
 - Layout guards for longer EN/VI text: status pills are capped at 56% of
   screen width and wrap to 2 lines so row labels keep ~40%+; grid/icon/
   segment buttons wrap to 2 lines instead of ellipsizing on one line.
@@ -207,9 +180,9 @@ EXTRA_ENTRIES = {
         "en": "Safety denylist: launcher/Home, SystemUI, Settings and Google/Gemini packages are never intercepted or force-stopped; even if captured by mistake they are ignored automatically, so the gesture and launcher can no longer be killed by accident.",
         "vi": "Denylist an toàn: gói launcher/Home, SystemUI, Settings và Google/Gemini không bao giờ bị chặn hay force-stop; kể cả tự bắt nhầm cũng tự động bị bỏ qua, không còn giết nhầm cử chỉ và launcher.",
     },
-    "注：圈选搜索固定优先 VIS 直调；VIS (Shizuku) 通道在 HyperOS 上可能导致上滑 Home 手势卡住，仅在直调失败时兜底。语音通道不受影响。": {
-        "en": "Note: Circle to Search always tries VIS Direct first; the VIS (Shizuku) channel can stick the swipe-up Home gesture on HyperOS, so it is only a fallback if Direct fails. Voice channels are unaffected.",
-        "vi": "Lưu ý: Khoanh vùng tìm kiếm luôn thử VIS Direct trước; kênh VIS (Shizuku) có thể làm kẹt cử chỉ vuốt lên về Home trên HyperOS nên chỉ dùng dự phòng khi Direct thất bại. Kênh giọng nói không bị ảnh hưởng.",
+    "圈选搜索按所选通道执行。自动模式依次尝试可用的 CSService、VIS 直调、VIS (Shizuku) 和 Google Lens。圈选时不强制停止原助手。": {
+        "en": "Circle to Search uses the selected channel. Auto tries available channels in order — CSService, VIS Direct, VIS (Shizuku), then Google Lens. Circle to Search skips force-stop for the stock assistant.",
+        "vi": "Khoanh để tìm kiếm dùng đúng kênh bạn chọn. AUTO lần lượt thử các kênh khả dụng theo thứ tự CSService, VIS Direct, VIS (Shizuku), Google Lens. Khi khoanh, ứng dụng bỏ qua bước buộc dừng trợ lý hãng.",
     },
     "捐赠为 MoMo / VietQR，在上方「捐赠支持」中查看。": {
         "en": "Donations are via MoMo / VietQR — see Donate & support above.",
@@ -1023,10 +996,10 @@ LANGUAGE_CARD_METHOD = '''
 
 CHANGELOG_REPLACEMENT = '''    private static final List<Release> RELEASES = Arrays.asList(
             new Release(
-                    "v1.9.10-envi-diag209",
+                    "v1.9.10-envi-diag210",
                     "2026-12-26",
                     "圈选诊断版",
-                    Arrays.asList("在诊断日志中复制本次圈选记录")
+                    Arrays.asList("圈选搜索按所选通道执行。自动模式依次尝试可用的 CSService、VIS 直调、VIS (Shizuku) 和 Google Lens。圈选时不强制停止原助手。", "在诊断日志中复制本次圈选记录")
             ),
             new Release(
                     "v1.9.10-envi",
@@ -1182,154 +1155,9 @@ def apply_about_patches():
 
 
 
-def apply_cts_gesture_fix_patches():
-    """1.9.9: Circle to Search must not stick the swipe-up Home gesture.
-
-    Device A/B on HyperOS: CTS via VIS (Shizuku) sticks the bottom
-    swipe-up Home gesture after CTS closes; VIS Direct does not. AUTO
-    also stuck even though AUTO already tried Direct first -- Direct
-    returned false right after the default-assistant hot-switch (VIS
-    rebind) and AUTO fell back to Shizuku. Fix: CTS always tries VIS
-    Direct first (AUTO and manual Shizuku selection alike) with 5
-    rebind retries; Shizuku is only a logged fallback if Direct truly
-    fails. Explicit VIS Direct stays Direct-only. Other explicit CTS
-    modes (CSService / key 219 / Lens intent / Gemini Direct) and all
-    voice channels keep their existing behavior. Code 208: AUTO still
-    stuck on device while both manual modes were clean, so AUTO CTS
-    is collapsed onto the manual path -- no CSService attempt and no
-    Lens fallback in AUTO/manual-Shizuku, per-step trace logging
-    (path, default-assistant state, hot-switch step/ms).
-
-    Plus a hard denylist (launcher/Home, SystemUI, Settings,
-    gesture/navigation, Google/Gemini) enforced at four layers:
-    effective-list composition, capture filter, both tryIntercept*
-    entry points, and both force-stop paths. Denylisted packages that
-    were captured earlier are filtered out of the effective lists, so
-    they also disappear from Manage intercept packages automatically.
-    """
-    # 1. GoogleTriggerEngine.runCircleToSearch: Direct-first CTS.
-    engine = os.path.join(ROOT, "src/com/gvoice/air/engine/GoogleTriggerEngine.java")
-    txt = read(engine)
-    if "圈选通道覆盖" not in txt:
-        old = """    private static TriggerResult runCircleToSearch(Context ctx, String name, String sourceTag,
-                                                   boolean fromBackground, long t0) {
-        String mode = Prefs.getEngineMode(ctx);
-        boolean rootReady = isRootActive(ctx);
-        boolean shizukuReady = ShizukuBridge.isGranted();
-        StringBuilder trace = new StringBuilder();
-
-        if (!Prefs.ENGINE_AUTO.equals(mode)) {
-            TriggerResult manual = runSingleGoogleMode(ctx, mode, true, name, fromBackground, rootReady, trace, t0);
-            logResult(sourceTag, manual, trace);
-            return manual;
-        }
-
-        // Android 15+ 优先走 CSService (ContextualSearchManager)：无需切换默认数字助理，无边闪
-        boolean shizukuRoot = shizukuReady && ShizukuBridge.getServerUid() == 0;
-        if (Build.VERSION.SDK_INT >= 35
-                && (rootReady || shizukuRoot)
-                && AssistantSetupHelper.hasPkg(ctx, AssistantSetupHelper.PKG_GOOGLE)) {
-            if (tryContextualSearchService(ctx, rootReady, shizukuReady, trace)) {
-                return finishOk(sourceTag, name, "CSService 原生圈选 (免切助理)", trace, t0);
-            }
-        }
-
-        if (!AssistantSetupHelper.isGoogleDefaultAssistant(ctx)
-                && (rootReady || shizukuReady)
-                && AssistantSetupHelper.hasPkg(ctx, AssistantSetupHelper.PKG_GOOGLE)) {
-            if (AssistantSetupHelper.switchDefaultAssistantPrivileged(ctx, AssistantSetupHelper.PKG_GOOGLE)) {
-                trace.append("热切默认助理=Google; ");
-                try { Thread.sleep(180); } catch (InterruptedException ignored) {}
-            }
-        }
-
-        if (tryVisSessionWithRetry(true, false, 3, trace)) {
-            return finishOk(sourceTag, name, "VIS 圈选直调", trace, t0);
-        }
-        if (shizukuReady && tryVisSessionWithRetry(true, true, 2, trace)) {
-            return finishOk(sourceTag, name, "VIS 圈选(Shizuku)", trace, t0);
-        }
-        if (tryGoogleLensIntent(ctx, fromBackground, rootReady, trace)) {
-            return finishOk(sourceTag, name, "Google Lens 兜底", trace, t0);
-        }
-        return finishFail(sourceTag, name, "圈选未触发(需设为默认助理)", trace, t0);
-    }"""
-        new = """    private static TriggerResult runCircleToSearch(Context ctx, String name, String sourceTag,
-                                                   boolean fromBackground, long t0) {
-        String mode = Prefs.getEngineMode(ctx);
-        boolean rootReady = isRootActive(ctx);
-        boolean shizukuReady = ShizukuBridge.isGranted();
-        StringBuilder trace = new StringBuilder();
-        trace.append("CTS模式=").append(mode).append("; ");
-
-        // Retain Direct-first for CTS. The cause of the intermittent Home issue is unconfirmed.
-        boolean directFirst = Prefs.ENGINE_AUTO.equals(mode)
-                || Prefs.ENGINE_VIS_SHIZUKU.equals(mode)
-                || Prefs.ENGINE_VIS_DIRECT.equals(mode);
-        if (!directFirst) {
-            TriggerResult manual = runSingleGoogleMode(ctx, mode, true, name, fromBackground, rootReady, trace, t0);
-            logResult(sourceTag, manual, trace);
-            return manual;
-        }
-        if (Prefs.ENGINE_VIS_SHIZUKU.equals(mode)) {
-            trace.append("圈选通道覆盖:已选Shizuku但优先VIS直调(防上滑Home手势卡住); ");
-        }
-
-        // Code 208: AUTO takes the exact clean manual path. Device
-        // verdict on 207: manual Direct and manual Shizuku (override)
-        // no longer stick, AUTO still does. AUTO's only extra
-        // branches were the CSService attempt (AUTO + Root/UID 0
-        // only -- never reached with ordinary Shizuku) and the Lens
-        // intent fallback (only after Direct+Shizuku fail); neither
-        // ran in the sticking AUTO cycle, but both are removed from
-        // AUTO/manual-Shizuku so every CTS cycle is the same system
-        // action sequence: hot-switch only if Google is not already
-        // the default assistant, VIS Direct x5, logged Shizuku
-        // fallback. Manual CSService / Lens modes are untouched.
-        String assistant = AssistantSetupHelper.readSecure(ctx, "assistant");
-        String service = AssistantSetupHelper.readSecure(ctx, "voice_interaction_service");
-        boolean assistantGoogle = assistant.contains(AssistantSetupHelper.PKG_GOOGLE);
-        boolean serviceGoogle = service.contains(AssistantSetupHelper.PKG_GOOGLE);
-        boolean googleDefault = assistantGoogle || serviceGoogle;
-        trace.append("assistantGoogle=").append(assistantGoogle).append(" serviceGoogle=").append(serviceGoogle)
-                .append(" shizukuReady=").append(shizukuReady).append("; ");
-        trace.append("默认助理Google=").append(googleDefault).append("; ");
-        if (!googleDefault
-                && (rootReady || shizukuReady)
-                && AssistantSetupHelper.hasPkg(ctx, AssistantSetupHelper.PKG_GOOGLE)) {
-            long hs0 = SystemClock.elapsedRealtime();
-            boolean switched = AssistantSetupHelper.switchDefaultAssistantPrivileged(
-                    ctx, AssistantSetupHelper.PKG_GOOGLE);
-            trace.append("热切默认助理=").append(switched ? "Google" : "失败")
-                    .append("(").append(SystemClock.elapsedRealtime() - hs0).append("ms); ");
-            if (switched) {
-                try { Thread.sleep(180); } catch (InterruptedException ignored) {}
-            }
-        } else if (!googleDefault) {
-            trace.append("热切跳过(无Root/Shizuku或未装Google); ");
-        }
-
-        // 5 attempts (was 3): right after the hot-switch the VIS service
-        // may still be rebinding and Direct returns false; giving it
-        // ~1.1s of retries is what keeps AUTO off the Shizuku channel.
-        if (tryVisSessionWithRetry(true, false, 5, trace)) {
-            return finishOk(sourceTag, name, "VIS 圈选直调", trace, t0);
-        }
-        if (!Prefs.ENGINE_VIS_DIRECT.equals(mode) && shizukuReady) {
-            trace.append("VIS直调失败,兜底Shizuku(警告:该通道在HyperOS可能导致关闭圈选后上滑Home手势卡住); ");
-            if (tryVisSessionWithRetry(true, true, 2, trace)) {
-                return finishOk(sourceTag, name, "VIS 圈选(Shizuku兜底)", trace, t0);
-            }
-        }
-        return finishFail(sourceTag, name, "圈选未触发(需设为默认助理)", trace, t0);
-    }"""
-        if txt.count(old) != 1:
-            fail("runCircleToSearch anchor matched %d times" % txt.count(old))
-        txt = txt.replace(old, new, 1)
-        write(engine, txt)
-        print("CTS Direct-first override applied in GoogleTriggerEngine.java")
-
-    # 2. OemProfileRegistry: denylist + effective-list filtering.
+def apply_intercept_guards():
+    """Protect system packages and document the original CTS dispatch order."""
+    # Filter both built-in and captured packages.
     oem_path = os.path.join(ROOT, "src/com/gvoice/air/core/OemProfileRegistry.java")
     txt = read(oem_path)
     if "isNeverInterceptPackage" not in txt:
@@ -1398,20 +1226,6 @@ def apply_cts_gesture_fix_patches():
         if (OemProfileRegistry.isNeverInterceptPackage(pkg)) return false;
         if (!Prefs.isInterceptCircleToGoogleEnabled(this)) return false;""",
              "circle-intercept"),
-            ("""    private static boolean isSafeToForceStopCirclePkg(String pkg) {
-        if (pkg == null || pkg.isEmpty()) return false;
-        return !pkg.equals("com.vivo.aiengine")
-                && !pkg.equals("com.vivo.smartshot")
-                && !pkg.equals("com.android.systemui");
-    }""",
-             """    private static boolean isSafeToForceStopCirclePkg(String pkg) {
-        if (pkg == null || pkg.isEmpty()) return false;
-        return !pkg.equals("com.vivo.aiengine")
-                && !pkg.equals("com.vivo.smartshot")
-                && !pkg.equals("com.android.systemui")
-                && !OemProfileRegistry.isNeverInterceptPackage(pkg);
-    }""",
-             "circle-force-stop"),
             ("""    private void tryInterceptDomesticAssistant(String pkg, String clsLow, String triggerSource) {
         // 官方助手拦截替换（绝不拦截自身与系统设置页）
         if (!Prefs.isInterceptOfficialEnabled(this)) return;""",
@@ -1442,17 +1256,17 @@ def apply_cts_gesture_fix_patches():
                 fail("denylist service %s anchor matched %d times" % (name, txt.count(old)))
             txt = txt.replace(old, new, 1)
         write(svc, txt)
-        print("denylist enforced in VolumeKeyAccessibilityService.java (6 sites)")
+        print("denylist enforced in VolumeKeyAccessibilityService.java (5 sites)")
 
-    # 4. Engine card note: CTS channel override, EN/VI via Lang.
+    # Engine card note, EN/VI via Lang.
     main_path = os.path.join(ROOT, "src/com/gvoice/air/MainActivity.java")
     txt = read(main_path)
-    if "圈选搜索固定优先 VIS 直调" not in txt:
+    if "TextView ctsNote =" not in txt:
         anchor = "        card.addView(seg3, topMarginLp(8));\n"
         if txt.count(anchor) != 1:
             fail("engine note anchor matched %d times" % txt.count(anchor))
         note = anchor + """        TextView ctsNote = new TextView(this);
-        ctsNote.setText("注：圈选搜索固定优先 VIS 直调；VIS (Shizuku) 通道在 HyperOS 上可能导致上滑 Home 手势卡住，仅在直调失败时兜底。语音通道不受影响。");
+        ctsNote.setText("圈选搜索按所选通道执行。自动模式依次尝试可用的 CSService、VIS 直调、VIS (Shizuku) 和 Google Lens。圈选时不强制停止原助手。");
         ctsNote.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
         ctsNote.setTextColor(theme.textSecondary);
         ctsNote.setLineSpacing(dp(2), 1f);
@@ -1487,14 +1301,14 @@ def apply_oem_blur_wait_patches():
     the screen counts (active, or large and not behind the active
     window; fallback trusted 300ms max), poll is 16ms starting
     immediately, settle 30ms, timeout 500ms launch-anyway, and
-    the Google default-assistant hot-switch is prepared on bgExec in
+    the Google Voice default-assistant hot-switch is prepared on bgExec in
     parallel so its 180ms rebind sleep overlaps the wait instead of
     stacking after it. Typical launch <=350ms, worst ~500ms, fast
     path (already gone) ~30-70ms. [拦截时序] logs record the end
     reason (window-gone/timeout) and, on timeout, exactly which
     window was still counted as blocking (bounds/layer/active/
     focused/type) so a false positive is identifiable from one log.
-    Runs after apply_cts_gesture_fix_patches (denylist text present).
+    Runs after apply_intercept_guards (denylist text present).
     """
     svc = os.path.join(ROOT, "src/com/gvoice/air/service/VolumeKeyAccessibilityService.java")
     txt = read(svc)
@@ -1553,11 +1367,8 @@ def apply_oem_blur_wait_patches():
                 true,
                 null), launchDelayMs);
         return true;"""
-    new = """        // 2. 安全范围内可 force-stop 独立识屏进程以瞬间消除残影（严禁强杀 smartshot/aiengine）
-        boolean forceStopped = forceStopOemPackage(pkg, now, "首次", isSafeToForceStopCirclePkg(pkg));
-
-        // 3. 等国产圈选窗口真正消失再唤起谷歌圈选：CTS 打开时会截屏，
-        //    固定延时下模糊遮罩未退场会被拍进 CTS 背景并冻结整个会话。
+    new = """        // CTS lets the OEM window close normally, even if voice cleanup is enabled.
+        boolean forceStopped = false;
         launchAfterOemWindowGone(pkg, Prefs.TARGET_CTS,
                 "圈选替换" + oem.officialCircleName, forceStopped, now, backResult, backMs);
         return true;"""
@@ -1588,7 +1399,8 @@ def apply_oem_blur_wait_patches():
                 true,
                 null), launchDelayMs);"""
     new = """        // 3. 若已授权 Root / Shizuku，强力 force-stop 秒清占麦与闪屏
-        boolean forceStopped = forceStopOemPackage(pkg, now, "首次", true);
+        boolean forceStopped = !Prefs.TARGET_CTS.equals(replaceTargetId)
+                && forceStopOemPackage(pkg, now, "首次");
 
         // 4. 等官方助手窗口真正消失再启动替代 AI（圈选会截屏，
         //    小爱模糊层未退场会被冻结进 CTS 背景）；只等真正遮住
@@ -1599,15 +1411,20 @@ def apply_oem_blur_wait_patches():
         fail("oem-wait voice anchor matched %d times" % txt.count(old))
     txt = txt.replace(old, new, 1)
 
-    # helper methods, inserted before isSafeToForceStopCirclePkg
-    anchor = "    private static boolean isSafeToForceStopCirclePkg(String pkg) {"
+    # Replace the obsolete circle force-stop helper with the window wait helpers.
+    anchor = """    private static boolean isSafeToForceStopCirclePkg(String pkg) {
+        if (pkg == null || pkg.isEmpty()) return false;
+        return !pkg.equals("com.vivo.aiengine")
+                && !pkg.equals("com.vivo.smartshot")
+                && !pkg.equals("com.android.systemui");
+    }"""
     if txt.count(anchor) != 1:
         fail("oem-wait methods anchor matched %d times" % txt.count(anchor))
     methods = """    // 1.9.10: queue "am force-stop <pkg>" (Root/Shizuku) and log the
     // async result with elapsed time. Returns true when a force-stop
     // was actually queued (toggle on, package safe, channel granted).
-    private boolean forceStopOemPackage(String pkg, long t0, String phase, boolean safe) {
-        if (!safe || !Prefs.isInterceptForceStopWithShizuku(this)
+    private boolean forceStopOemPackage(String pkg, long t0, String phase) {
+        if (!Prefs.isInterceptForceStopWithShizuku(this)
                 || OemProfileRegistry.isNeverInterceptPackage(pkg)) {
             return false;
         }
@@ -1655,7 +1472,7 @@ def apply_oem_blur_wait_patches():
     // sticking even on VIS Direct, which was clean before the
     // wait existed. First BACK + first force-stop already kill
     // the window in 251..397ms; the wait now only polls and
-    // launches, firing no further BACK or force-stop. The Google
+    // launches, firing no further BACK or force-stop. For Google Voice, the
     // default-assistant hot-switch is prepared in parallel on
     // bgExec so it overlaps the wait.
     private Handler oemWaitHandler() {
@@ -1690,7 +1507,8 @@ def apply_oem_blur_wait_patches():
                 + " lastEventBeforeOEM=" + CtsWindowTrace.before(oemPkg, t0)
                 + " winId=" + oemWindowId
                 + " target=" + targetId + " forceStop=" + (forceStopQueued ? "queued" : "none"));
-        if (Prefs.TARGET_CTS.equals(targetId) || Prefs.TARGET_GOOGLE_VOICE.equals(targetId)) {
+        // CTS selects a channel first. Only its AUTO path may need to switch assistants.
+        if (Prefs.TARGET_GOOGLE_VOICE.equals(targetId)) {
             try {
                 bgExec.execute(() -> {
                     long hs0 = SystemClock.uptimeMillis();
@@ -1821,7 +1639,7 @@ def apply_oem_blur_wait_patches():
     }
 
 """
-    txt = txt.replace(anchor, methods + anchor, 1)
+    txt = txt.replace(anchor, methods.rstrip(), 1)
     write(svc, txt)
     print("oem blur-wait (event-driven launch) applied in VolumeKeyAccessibilityService.java")
 
@@ -2010,7 +1828,7 @@ def main():
     if APPLIED_MARKER in read(LANG_JAVA) if os.path.isfile(LANG_JAVA) else False:
         print("i18n already applied; nothing to do")
         return
-    if 'android:versionName="1.9.7"' not in manifest and 'android:versionName="1.9.10-envi-diag209"' not in manifest:
+    if 'android:versionName="1.9.7"' not in manifest and 'android:versionName="1.9.10-envi-diag210"' not in manifest:
         fail("unexpected versionName in AndroidManifest.xml")
 
     # 1. Lang.java
@@ -2018,13 +1836,13 @@ def main():
     print("generated Lang.java: en=%d vi=%d entries" % (len(en), len(vi)))
 
     # 2. Version + update-checker fork repoint
-    manifest = manifest.replace('android:versionCode="197"', 'android:versionCode="209"')
-    manifest = manifest.replace('android:versionName="1.9.7"', 'android:versionName="1.9.10-envi-diag209"')
+    manifest = manifest.replace('android:versionCode="197"', 'android:versionCode="210"')
+    manifest = manifest.replace('android:versionName="1.9.7"', 'android:versionName="1.9.10-envi-diag210"')
     write(manifest_path, manifest)
 
     appmeta = os.path.join(ROOT, "src/com/gvoice/air/core/AppMeta.java")
-    patch_file(appmeta, replace_once('VERSION_NAME = "1.9.7"', 'VERSION_NAME = "1.9.10-envi-diag209"'))
-    patch_file(appmeta, replace_once("VERSION_CODE = 197", "VERSION_CODE = 209"))
+    patch_file(appmeta, replace_once('VERSION_NAME = "1.9.7"', 'VERSION_NAME = "1.9.10-envi-diag210"'))
+    patch_file(appmeta, replace_once("VERSION_CODE = 197", "VERSION_CODE = 210"))
     patch_file(appmeta, replace_once('GITHUB_OWNER = "ken-0819"', 'GITHUB_OWNER = "xcloudx12345"'))
     patch_file(appmeta, replace_once('GITHUB_REPO = "GVoice-Air"', 'GITHUB_REPO = "GVoice-Air-EN-VI"'))
 
@@ -2039,7 +1857,7 @@ def main():
     changelog = os.path.join(ROOT, "src/com/gvoice/air/core/ChangelogRegistry.java")
 
     def swap_changelog(txt):
-        if "v1.9.10-envi-diag209" in txt:
+        if "v1.9.10-envi-diag210" in txt:
             return txt
         new, n = re.subn(
             r"    private static final List<Release> RELEASES = Arrays\.asList\(.*?\n    \);",
@@ -2078,7 +1896,7 @@ def main():
     apply_layout_patches()
     apply_manage_packages_patches()
     apply_about_patches()
-    apply_cts_gesture_fix_patches()
+    apply_intercept_guards()
     apply_oem_blur_wait_patches()
     write_ci_keystore()
     write_donate_qr()
@@ -2146,7 +1964,7 @@ def main():
     print("remaining CJK string literals by file (detection keywords / logs / comments in code):")
     for k in sorted(remaining):
         print("  %s: %d" % (k, remaining[k]))
-    print("i18n applied OK: version 1.9.10-envi-diag209 (209), default language English")
+    print("i18n applied OK: version 1.9.10-envi-diag210 (210), default language English")
 
 
 if __name__ == "__main__":

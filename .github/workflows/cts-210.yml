@@ -1,7 +1,7 @@
-name: GVoice Air CTS diagnostics 209
+name: GVoice Air CTS diagnostics 210
 on:
   push:
-    branches: [diagnostic/cts-209]
+    branches: [diagnostic/cts-210]
   workflow_dispatch:
 permissions:
   contents: read
@@ -31,17 +31,18 @@ jobs:
           export ANDROID_JAR="$ANDROID_HOME/platforms/android-35/android.jar"
           export AAPT2="$ANDROID_HOME/build-tools/35.0.0/aapt2"
           python3 tools/apply_i18n.py
+          python3 tests/test_cts_routes.py
           bash build.sh
           cd dist
-          apk=GVoice-Air-1.9.10-envi-diag209.apk
+          apk=GVoice-Air-1.9.10-envi-diag210.apk
           aapt2 dump badging "$apk" > badging.txt
-          grep -F "package: name='com.gvoice.air' versionCode='209' versionName='1.9.10-envi-diag209'" badging.txt
+          grep -F "package: name='com.gvoice.air' versionCode='210' versionName='1.9.10-envi-diag210'" badging.txt
           apksigner verify --verbose --print-certs "$apk" | tee signer.txt
           grep -F 'Signer #1 certificate SHA-256 digest: 446a3397b7d57e81b39bc8f270191298e77a906b615f952777d690f80d0c3957' signer.txt
           sha256sum "$apk" | tee "$apk.sha256"
       - uses: actions/upload-artifact@v4
         with:
-          name: GVoice-Air-CTS-209
+          name: GVoice-Air-CTS-210
           path: |
             dist/*.apk
             dist/*.apk.sha256

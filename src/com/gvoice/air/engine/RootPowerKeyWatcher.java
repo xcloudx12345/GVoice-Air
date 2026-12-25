@@ -136,7 +136,8 @@ public final class RootPowerKeyWatcher {
         VolumeKeyAccessibilityService.markExternalAssistantInterceptNow();
 
         // 若国行官方助手未冻结但用户开启了强力清闪屏，则在后台顺手 force-stop 官方包避免压盖
-        if (!anyOfficialFrozen && hasCnOemAssistant && Prefs.isInterceptForceStopWithShizuku(ctx)) {
+        if (!Prefs.TARGET_CTS.equals(targetId) && !anyOfficialFrozen && hasCnOemAssistant
+                && Prefs.isInterceptForceStopWithShizuku(ctx)) {
             final List<String> toStop = new ArrayList<>(oem.detectedInstalledOfficialPkgs);
             if (!toStop.isEmpty()) {
                 CTRL_EXEC.execute(() -> {

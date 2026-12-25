@@ -1880,8 +1880,8 @@
   "vi": "Bảo vệ ngắt mạch chặn: ["
  },
  "拦截瞬间 force-stop 国产助手，避免占用麦克风并显著减少闪屏": {
-  "en": "Force-stop the Chinese OEM assistant the moment it's intercepted, so it doesn't hold the microphone and screen flash is greatly reduced",
-  "vi": "Force-stop trợ lý hãng Trung Quốc ngay khi chặn, tránh chiếm micrô và giảm mạnh chớp màn hình"
+  "en": "Force-stop the stock assistant to free the microphone and reduce flashing. This setting does not apply to Circle to Search.",
+  "vi": "Buộc dừng trợ lý hãng để nhả micrô và giảm chớp màn hình. Tùy chọn này không áp dụng cho Khoanh để tìm kiếm."
  },
  "按场景自动放行音量键给系统，避免与截屏、息屏手电筒/快拍、相机或通话打架": {
   "en": "Automatically yields the volume keys to the system by scenario, avoiding clashes with screenshots, screen-off flashlight/quick capture, camera or calls",

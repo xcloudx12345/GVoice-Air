@@ -253,6 +253,15 @@ public final class GoogleTriggerEngine {
         boolean rootReady = isRootActive(ctx);
         boolean shizukuReady = ShizukuBridge.isGranted();
         StringBuilder trace = new StringBuilder();
+        trace.append("CTS模式=").append(mode).append("; ");
+        String assistant = AssistantSetupHelper.readSecure(ctx, "assistant");
+        String service = AssistantSetupHelper.readSecure(ctx, "voice_interaction_service");
+        boolean assistantGoogle = assistant.contains(AssistantSetupHelper.PKG_GOOGLE);
+        boolean serviceGoogle = service.contains(AssistantSetupHelper.PKG_GOOGLE);
+        boolean googleDefault = assistantGoogle || serviceGoogle;
+        trace.append("assistantGoogle=").append(assistantGoogle).append(" serviceGoogle=").append(serviceGoogle)
+                .append(" shizukuReady=").append(shizukuReady).append("; ");
+        trace.append("默认助理Google=").append(googleDefault).append("; ");
 
         if (!Prefs.ENGINE_AUTO.equals(mode)) {
             TriggerResult manual = runSingleGoogleMode(ctx, mode, true, name, fromBackground, rootReady, trace, t0);
@@ -270,7 +279,7 @@ public final class GoogleTriggerEngine {
             }
         }
 
-        if (!AssistantSetupHelper.isGoogleDefaultAssistant(ctx)
+        if (!googleDefault
                 && (rootReady || shizukuReady)
                 && AssistantSetupHelper.hasPkg(ctx, AssistantSetupHelper.PKG_GOOGLE)) {
             if (AssistantSetupHelper.switchDefaultAssistantPrivileged(ctx, AssistantSetupHelper.PKG_GOOGLE)) {
