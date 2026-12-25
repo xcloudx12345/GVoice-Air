@@ -11,70 +11,76 @@ on:
 permissions:
   contents: write
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+concurrency:
+  group: gvoice-en-vi-release
+  cancel-in-progress: false
 
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "17"
-
-      - name: Install Android platform 35 and build-tools 35.0.0
+          java-version: '17'
+      - name: Test CTS timeline and report isolation
         run: |
-          echo "ANDROID_HOME=$ANDROID_HOME"
-          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
-          ls "$ANDROID_HOME/build-tools/35.0.0" | head
-
-      - name: Apply English / Vietnamese i18n
-        run: python3 tools/apply_i18n.py
-
-      - name: Build APK
+          javac --release 11 -d "$RUNNER_TEMP" src/com/gvoice/air/engine/CtsWindowTrace.java tests/CtsWindowTraceTest.java
+          java -ea -cp "$RUNNER_TEMP" CtsWindowTraceTest
+      - name: Install Android 35
         run: |
-          export AAPT2="$ANDROID_HOME/build-tools/35.0.0/aapt2"
-          export ANDROID_JAR="$ANDROID_HOME/platforms/android-35/android.jar"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Build and verify release APK
+        run: |
+          set -euo pipefail
           export PATH="$ANDROID_HOME/build-tools/35.0.0:$PATH"
+          export ANDROID_JAR="$ANDROID_HOME/platforms/android-35/android.jar"
+          export AAPT2="$ANDROID_HOME/build-tools/35.0.0/aapt2"
+          python3 tools/apply_i18n.py
+          python3 tests/test_cts_routes.py
           bash build.sh
-          ls -lh dist/
-          sha256sum dist/*.apk
-
-      - name: Upload APK artifact
-        uses: actions/upload-artifact@v4
+          cd dist
+          apk=GVoice-Air-1.9.11-envi.apk
+          aapt2 dump badging "$apk" > badging.txt
+          grep -F "package: name='com.gvoice.air' versionCode='211' versionName='1.9.11-envi'" badging.txt
+          apksigner verify --verbose --print-certs "$apk" | tee signer.txt
+          grep -F 'Signer #1 certificate SHA-256 digest: 446a3397b7d57e81b39bc8f270191298e77a906b615f952777d690f80d0c3957' signer.txt
+          sha256sum "$apk" | tee "$apk.sha256"
+      - uses: actions/upload-artifact@v4
         with:
-          name: GVoice-Air-1.9.9-envi
-          path: dist/*.apk
+          name: GVoice-Air-1.9.11-envi
+          path: |
+            dist/*.apk
+            dist/*.apk.sha256
           if-no-files-found: error
-
-      - name: Publish GitHub Release
+      - name: Publish GVoice Air 1.9.11
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
-          TAG="en-vi-v1.9.9"
-          cat > /tmp/release-notes.md <<'EOF'
-          ## GVoice Air 1.9.9-envi — English / Tiếng Việt
+          set -euo pipefail
+          cd dist
+          apk=GVoice-Air-1.9.11-envi.apk
+          sha256sum -c "$apk.sha256"
+          cat > release-notes.md <<'NOTES'
+          ## Tiếng Việt
+          - Khoanh để tìm kiếm dùng đúng kênh bạn chọn, kể cả VIS (Shizuku). AUTO lần lượt thử CSService nếu đủ điều kiện, VIS Direct, VIS (Shizuku) và Google Lens.
+          - Khi mở Khoanh để tìm kiếm, GVoice chờ cửa sổ trợ lý hãng đóng và bỏ qua bước buộc dừng để giảm nguy cơ kẹt cử chỉ Home, đa nhiệm và hiện trạng thái tắt âm trên HyperOS. Các kênh giọng nói giữ nguyên.
+          - Bạn có thể sao chép báo cáo lần gọi gần nhất trong nhật ký chẩn đoán ở Cài đặt.
+          - Bản 211 dùng cùng khóa thử nghiệm công khai của bản EN/VI để hỗ trợ cài đè. Ai có khóa này cũng có thể ký APK. Chỉ tải từ trang phát hành của repo và kiểm tra SHA-256.
 
-          English/Tiếng Việt fork based on upstream GVoice Air v1.9.7, with an in-app language menu.
-
-          - **Fixed in 1.9.9:** Circle to Search no longer sticks the swipe-up Home gesture. It always tries the VIS Direct channel first (AUTO and manual Shizuku selection alike), because a Circle to Search session opened via the VIS (Shizuku) channel leaves the bottom swipe-up gesture dead on HyperOS after Circle to Search closes; Shizuku is only a logged fallback if Direct fails. Voice channels are unaffected.
-          - **Sửa ở 1.9.9:** Khoanh vùng tìm kiếm không còn làm kẹt cử chỉ vuốt lên về Home. App luôn thử kênh VIS Direct trước (cả AUTO lẫn chọn tay Shizuku), vì phiên Khoanh vùng mở qua kênh VIS (Shizuku) làm cử chỉ vuốt từ đáy chết hẳn trên HyperOS sau khi tắt Khoanh vùng; Shizuku chỉ là dự phòng kèm ghi log khi Direct thất bại. Kênh giọng nói không bị ảnh hưởng.
-          - **Safety denylist:** launcher/Home, SystemUI, Settings and Google/Gemini packages are never intercepted or force-stopped, even if captured by mistake. / **Denylist an toàn:** gói launcher/Home, SystemUI, Settings và Google/Gemini không bao giờ bị chặn hay force-stop, kể cả tự bắt nhầm.
-          - **Language menu:** open the **Settings** tab; the **Language / Ngôn ngữ** card at the top switches the interface between **English** (default) and **Tiếng Việt** instantly, and your choice is remembered.
-          - OEM assistant detection keywords (such as 小爱同学) intentionally stay in Chinese so interception of the stock assistant (XiaoAI, Bixby-style OEM assistants, etc.) keeps working in both languages.
-          - Update checks in this build point to this fork instead of upstream.
-          - Signed with the fork's fixed public test key. It installs over 1.9.8-envi and keeps settings/permissions. If the original upstream APK is installed, uninstall it first because the signature is different.
-          EOF
-          if gh release view "$TAG" > /dev/null 2>&1; then
-            gh release upload "$TAG" dist/*.apk --clobber
-            gh release edit "$TAG" --title "GVoice Air 1.9.9 (English / Tiếng Việt)" --notes-file /tmp/release-notes.md
-          else
-            gh release create "$TAG" dist/*.apk \
-              --title "GVoice Air 1.9.9 (English / Tiếng Việt)" \
-              --notes-file /tmp/release-notes.md
-          fi
-          gh release view "$TAG" --json url,assets
+          ## English
+          - Circle to Search uses the selected channel, including VIS (Shizuku). AUTO tries eligible CSService, VIS Direct, VIS (Shizuku), then Google Lens.
+          - Circle to Search waits for the stock assistant window to close and skips force-stop to reduce the risk of unresponsive Home and Recents gestures and a mute indicator on HyperOS. Voice channels are unchanged.
+          - Copy the most recent Circle to Search report from the diagnostic log in Settings.
+          - Build 211 retains the public EN/VI test key for in-place updates. Anyone with this key can sign an APK. Download from this repository's release page and verify SHA-256.
+          NOTES
+          printf '\n### SHA-256\n\n' >> release-notes.md
+          sed 's/^/    /' "$apk.sha256" >> release-notes.md
+          gh release create en-vi-v1.9.11 "$apk" "$apk.sha256" --target "$GITHUB_SHA" --latest \
+            --title "GVoice Air 1.9.11 (English / Tiếng Việt)" --notes-file release-notes.md

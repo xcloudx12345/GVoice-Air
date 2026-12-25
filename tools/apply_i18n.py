@@ -14,7 +14,7 @@ Design:
   at the top of the Settings page; switching rebuilds the UI immediately.
 - Default language: English. Choice persists in SharedPreferences.
 - Repoints the update checker at this fork and bumps version to
-  1.9.10-envi-diag210 (versionCode 210).
+  1.9.11-envi (versionCode 211).
 - Replaces the donate QR resource with the fork owner's MoMo / VietQR
   image (tools/donate_qr.b64, sha256-verified) as
   res/drawable-nodpi/donate_qr_combined.jpg, removing the upstream
@@ -36,8 +36,8 @@ Design:
   The package denylist remains active for all targets.
 - Repository renamed to xcloudx12345/GVoice-Air-EN-VI: AppMeta
   GITHUB_REPO, About credit/footer and README links point at the new
-  name; update checks parse tag en-vi-v1.9.10 (cleanVer 1.9.10) and
-  the fallback APK URL is GVoice-Air-1.9.10-envi.apk. The API asset
+  name; update checks parse tag en-vi-v1.9.11 (cleanVer 1.9.11) and
+  the fallback APK URL is GVoice-Air-1.9.11-envi.apk. The API asset
   picker prefers the asset matching the release version.
 - 1.9.10 XiaoAI blur fix: after intercepting the OEM assistant the
   replacement AI used to launch on a fixed 130ms (voice) / 180ms
@@ -125,10 +125,10 @@ EXTRA_ENTRIES = {
         "vi": "Bản fork dựa trên GVoice Air v1.9.7 gốc; kiểm tra cập nhật đã trỏ về fork này.",
     },
     # About card (Settings bottom) + changelog notes for this fork build
-    "圈选诊断版": {"en": "Circle to Search diagnostics", "vi": "Chẩn đoán Khoanh để tìm kiếm"},
+    "恢复圈选通道选择": {"en": "Circle to Search channel selection restored", "vi": "Khôi phục lựa chọn kênh Khoanh để tìm kiếm"},
     "在诊断日志中复制本次圈选记录": {
-        "en": "After testing Home, open Settings and copy the last CTS report from the diagnostic log.",
-        "vi": "Sau khi thử vuốt Home, vào Cài đặt và sao chép báo cáo CTS gần nhất trong nhật ký chẩn đoán.",
+        "en": "You can copy the latest Circle to Search report from the diagnostic log in Settings.",
+        "vi": "Bạn có thể sao chép báo cáo Khoanh để tìm kiếm gần nhất trong nhật ký chẩn đoán ở Cài đặt.",
     },
     "关于": {"en": "About", "vi": "Giới thiệu"},
     "拦截官方助手，改唤你选的 AI · English / Tiếng Việt 双语版": {
@@ -996,9 +996,9 @@ LANGUAGE_CARD_METHOD = '''
 
 CHANGELOG_REPLACEMENT = '''    private static final List<Release> RELEASES = Arrays.asList(
             new Release(
-                    "v1.9.10-envi-diag210",
+                    "v1.9.11-envi",
                     "2026-12-26",
-                    "圈选诊断版",
+                    "恢复圈选通道选择",
                     Arrays.asList("圈选搜索按所选通道执行。自动模式依次尝试可用的 CSService、VIS 直调、VIS (Shizuku) 和 Google Lens。圈选时不强制停止原助手。", "在诊断日志中复制本次圈选记录")
             ),
             new Release(
@@ -1071,7 +1071,7 @@ ABOUT_CARD_METHOD = """
         btnRepo.setOnClickListener(v -> openExternalUrl(AppMeta.GITHUB_REPO_URL));
         TextView btnDownload = makeGridActionButton("下载最新版", false);
         btnDownload.setOnClickListener(v -> openExternalUrl(
-                AppMeta.GITHUB_RELEASES_URL + "/tag/en-vi-v1.9.10"));
+                AppMeta.GITHUB_RELEASES_URL + "/tag/en-vi-v1.9.11"));
         addUniformButtonPair(card, btnRepo, btnDownload, 12);
 
         TextView btnIssues = makeGridActionButton("反馈问题（Issues）", false);
@@ -1828,7 +1828,7 @@ def main():
     if APPLIED_MARKER in read(LANG_JAVA) if os.path.isfile(LANG_JAVA) else False:
         print("i18n already applied; nothing to do")
         return
-    if 'android:versionName="1.9.7"' not in manifest and 'android:versionName="1.9.10-envi-diag210"' not in manifest:
+    if 'android:versionName="1.9.7"' not in manifest and 'android:versionName="1.9.11-envi"' not in manifest:
         fail("unexpected versionName in AndroidManifest.xml")
 
     # 1. Lang.java
@@ -1836,13 +1836,13 @@ def main():
     print("generated Lang.java: en=%d vi=%d entries" % (len(en), len(vi)))
 
     # 2. Version + update-checker fork repoint
-    manifest = manifest.replace('android:versionCode="197"', 'android:versionCode="210"')
-    manifest = manifest.replace('android:versionName="1.9.7"', 'android:versionName="1.9.10-envi-diag210"')
+    manifest = manifest.replace('android:versionCode="197"', 'android:versionCode="211"')
+    manifest = manifest.replace('android:versionName="1.9.7"', 'android:versionName="1.9.11-envi"')
     write(manifest_path, manifest)
 
     appmeta = os.path.join(ROOT, "src/com/gvoice/air/core/AppMeta.java")
-    patch_file(appmeta, replace_once('VERSION_NAME = "1.9.7"', 'VERSION_NAME = "1.9.10-envi-diag210"'))
-    patch_file(appmeta, replace_once("VERSION_CODE = 197", "VERSION_CODE = 210"))
+    patch_file(appmeta, replace_once('VERSION_NAME = "1.9.7"', 'VERSION_NAME = "1.9.11-envi"'))
+    patch_file(appmeta, replace_once("VERSION_CODE = 197", "VERSION_CODE = 211"))
     patch_file(appmeta, replace_once('GITHUB_OWNER = "ken-0819"', 'GITHUB_OWNER = "xcloudx12345"'))
     patch_file(appmeta, replace_once('GITHUB_REPO = "GVoice-Air"', 'GITHUB_REPO = "GVoice-Air-EN-VI"'))
 
@@ -1857,7 +1857,7 @@ def main():
     changelog = os.path.join(ROOT, "src/com/gvoice/air/core/ChangelogRegistry.java")
 
     def swap_changelog(txt):
-        if "v1.9.10-envi-diag210" in txt:
+        if "v1.9.11-envi" in txt:
             return txt
         new, n = re.subn(
             r"    private static final List<Release> RELEASES = Arrays\.asList\(.*?\n    \);",
@@ -1964,7 +1964,7 @@ def main():
     print("remaining CJK string literals by file (detection keywords / logs / comments in code):")
     for k in sorted(remaining):
         print("  %s: %d" % (k, remaining[k]))
-    print("i18n applied OK: version 1.9.10-envi-diag210 (210), default language English")
+    print("i18n applied OK: version 1.9.11-envi (211), default language English")
 
 
 if __name__ == "__main__":
