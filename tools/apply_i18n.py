@@ -14,7 +14,7 @@ Design:
   at the top of the Settings page; switching rebuilds the UI immediately.
 - Default language: English. Choice persists in SharedPreferences.
 - Repoints the update checker at this fork and bumps version to
-  1.9.9-envi (versionCode 203).
+  1.9.10-envi (versionCode 204).
 - Replaces the donate QR resource with the fork owner's MoMo / VietQR
   image (tools/donate_qr.b64, sha256-verified) as
   res/drawable-nodpi/donate_qr_combined.jpg, removing the upstream
@@ -43,9 +43,20 @@ Design:
   filtered out of the effective lists automatically.
 - Repository renamed to xcloudx12345/GVoice-Air-EN-VI: AppMeta
   GITHUB_REPO, About credit/footer and README links point at the new
-  name; update checks parse tag en-vi-v1.9.9 (cleanVer 1.9.9) and the
-  fallback APK URL is GVoice-Air-1.9.9-envi.apk. The API asset picker
-  prefers the asset matching the release version.
+  name; update checks parse tag en-vi-v1.9.10 (cleanVer 1.9.10) and
+  the fallback APK URL is GVoice-Air-1.9.10-envi.apk. The API asset
+  picker prefers the asset matching the release version.
+- 1.9.10 XiaoAI blur fix: after intercepting the OEM assistant the
+  replacement AI used to launch on a fixed 130ms (voice) / 180ms
+  (circle) delay while the force-stop ran async on bgExec, so Circle
+  to Search (SHOW_WITH_SCREENSHOT) photographed the still-visible
+  XiaoAI blur backdrop into its frozen background. Launch now waits
+  until the OEM window is actually gone (poll 40ms, 80ms settle,
+  900ms timeout launch-anyway, guarded second BACK at 350ms and one
+  force-stop retry at 550ms only while the window is still visible),
+  with [拦截时序] timing logs. Applies to every replacement target;
+  the fast path (window already gone) launches at ~120ms, i.e. no
+  added delay versus the old fixed delay.
 - Layout guards for longer EN/VI text: status pills are capped at 56% of
   screen width and wrap to 2 lines so row labels keep ~40%+; grid/icon/
   segment buttons wrap to 2 lines instead of ellipsizing on one line.
@@ -123,6 +134,14 @@ EXTRA_ENTRIES = {
     "仓库已更名为 GVoice-Air-EN-VI，更新检查与下载链接已同步。": {
         "en": "Repository renamed to GVoice-Air-EN-VI; update checks and download links updated to match.",
         "vi": "Repo đã đổi tên thành GVoice-Air-EN-VI; kiểm tra cập nhật và link tải đã đồng bộ theo tên mới.",
+    },
+    "修复圈选背景残留小爱模糊层": {
+        "en": "Fixed XiaoAI blur lingering in the Circle to Search background",
+        "vi": "Sửa lớp mờ Tiểu Ái còn sót trong nền Khoanh vùng tìm kiếm",
+    },
+    "拦截官方助手后改为等待其窗口真正消失（最长约0.9秒，消失后留80毫秒退场缓冲）再启动替代 AI，避免圈选截屏把小爱模糊背景一起拍进去；窗口已消失时几乎不增加延迟。日志新增[拦截时序]记录等待时长。": {
+        "en": "After intercepting the stock assistant, the replacement AI now waits until the assistant window has actually disappeared (up to ~0.9s, plus an 80ms settle) before launching, so Circle to Search no longer photographs the XiaoAI blur backdrop into its background. When the window is already gone there is almost no added delay. New [拦截时序] timing logs record the wait.",
+        "vi": "Sau khi chặn trợ lý hãng, AI thay thế giờ chờ cửa sổ trợ lý biến mất thật (tối đa ~0,9 giây, cộng 80ms chờ hiệu ứng tắt) rồi mới khởi động, để Khoanh vùng tìm kiếm không chụp dính lớp mờ Tiểu Ái vào nền nữa. Khi cửa sổ đã mất sẵn thì gần như không thêm độ trễ. Log mới [拦截时序] ghi lại thời gian chờ.",
     },
     "修复圈选后上滑 Home 手势卡住": {
         "en": "Fixed swipe-up Home gesture sticking after Circle to Search",
@@ -952,6 +971,14 @@ LANGUAGE_CARD_METHOD = '''
 
 CHANGELOG_REPLACEMENT = '''    private static final List<Release> RELEASES = Arrays.asList(
             new Release(
+                    "v1.9.10-envi",
+                    "双语版",
+                    "修复圈选背景残留小爱模糊层",
+                    Arrays.asList(
+                            "拦截官方助手后改为等待其窗口真正消失（最长约0.9秒，消失后留80毫秒退场缓冲）再启动替代 AI，避免圈选截屏把小爱模糊背景一起拍进去；窗口已消失时几乎不增加延迟。日志新增[拦截时序]记录等待时长。"
+                    )
+            ),
+            new Release(
                     "v1.9.9-envi",
                     "双语版",
                     "修复圈选后上滑 Home 手势卡住",
@@ -1013,7 +1040,7 @@ ABOUT_CARD_METHOD = """
         btnRepo.setOnClickListener(v -> openExternalUrl(AppMeta.GITHUB_REPO_URL));
         TextView btnDownload = makeGridActionButton("下载最新版", false);
         btnDownload.setOnClickListener(v -> openExternalUrl(
-                AppMeta.GITHUB_RELEASES_URL + "/tag/en-vi-v1.9.9"));
+                AppMeta.GITHUB_RELEASES_URL + "/tag/en-vi-v1.9.10"));
         addUniformButtonPair(card, btnRepo, btnDownload, 12);
 
         TextView btnIssues = makeGridActionButton("反馈问题（Issues）", false);
@@ -1479,6 +1506,251 @@ def apply_cts_gesture_fix_patches():
         print("CTS lifecycle diagnostic log added in VolumeKeyAccessibilityService.java")
 
 
+
+def apply_oem_blur_wait_patches():
+    """1.9.10: wait for the OEM assistant window to actually disappear
+    before launching the replacement AI.
+
+    Root cause of the XiaoAI blur frozen into the Circle to Search
+    background (device screenshot 2026-12-25): both intercept paths
+    fired GLOBAL_ACTION_BACK, queued "am force-stop <pkg>" async on
+    bgExec (result never awaited), then launched the replacement on a
+    fixed delay -- 130ms voice / 180ms circle with force-stop queued,
+    210/260ms without. CTS opens with SHOW_WITH_SCREENSHOT, so if the
+    XiaoAI blur backdrop window was still animating out at launch,
+    the screenshot froze the blur into the CTS background for the
+    whole session.
+
+    Fix is event-driven, not a bigger blind delay: poll every 40ms
+    whether a >=48px window of the intercepted package is still
+    visible (getWindows roots; foregroundPkg fallback when the
+    retrieve-windows flag is off), launch 80ms after it disappears
+    (blur exit-animation settle), and launch anyway at 900ms so the
+    replacement can never hang. While the window is still visible a
+    guarded second BACK fires at >=350ms and one force-stop retry at
+    >=550ms -- both re-check visibility immediately beforehand, so
+    the second BACK cannot fall through to the user's underlying app
+    once XiaoAI is already gone (residual race is milliseconds).
+    Applies to every replacement target on both paths; fast path
+    (window already gone at first poll) launches at ~120ms, matching
+    the old fixed 130ms. [拦截时序] logs record force-stop result,
+    window-gone time / timeout, and total wait per intercept.
+    Runs after apply_cts_gesture_fix_patches (denylist text present).
+    """
+    svc = os.path.join(ROOT, "src/com/gvoice/air/service/VolumeKeyAccessibilityService.java")
+    txt = read(svc)
+    if "launchAfterOemWindowGone" in txt:
+        print("oem blur-wait patches already present")
+        return
+
+    # generation field (a newer intercept cancels a pending launch;
+    # the 1800ms cooldown already exceeds the 900ms max wait)
+    anchor = "    private volatile long lastWindowScanAtMs = 0L;"
+    if txt.count(anchor) != 1:
+        fail("oem-wait field anchor matched %d times" % txt.count(anchor))
+    txt = txt.replace(anchor, anchor + "\n    private int oemWaitGen = 0;", 1)
+
+    # circle path: async force-stop + fixed 180/260ms -> event wait
+    old = """        // 2. 安全范围内可 force-stop 独立识屏进程以瞬间消除残影（严禁强杀 smartshot/aiengine）
+        boolean forceStopped = false;
+        if (Prefs.isInterceptForceStopWithShizuku(this) && isSafeToForceStopCirclePkg(pkg)) {
+            if (Prefs.isRootModeEnabled(this) && RootBridge.isGrantedCached()) {
+                forceStopped = true;
+                try { bgExec.execute(() -> RootBridge.execRoot("am force-stop " + pkg, 1500)); } catch (Throwable ignored) {}
+            } else if (ShizukuBridge.isGranted()) {
+                forceStopped = true;
+                try { bgExec.execute(() -> ShizukuBridge.execShell("am force-stop " + pkg, 1500)); } catch (Throwable ignored) {}
+            }
+        }
+
+        // 3. 留出退场动画缓冲，保证底层画面完全露出后再唤起谷歌圈选 (CTS)
+        long launchDelayMs = forceStopped ? 180L : 260L;
+        handler.postDelayed(() -> GoogleTriggerEngine.triggerTargetAsync(
+                VolumeKeyAccessibilityService.this,
+                Prefs.TARGET_CTS,
+                "圈选替换" + oem.officialCircleName,
+                true,
+                null), launchDelayMs);
+        return true;"""
+    new = """        // 2. 安全范围内可 force-stop 独立识屏进程以瞬间消除残影（严禁强杀 smartshot/aiengine）
+        boolean forceStopped = forceStopOemPackage(pkg, now, "首次", isSafeToForceStopCirclePkg(pkg));
+
+        // 3. 等国产圈选窗口真正消失再唤起谷歌圈选：CTS 打开时会截屏，
+        //    固定延时下模糊遮罩未退场会被拍进 CTS 背景并冻结整个会话。
+        launchAfterOemWindowGone(pkg, Prefs.TARGET_CTS,
+                "圈选替换" + oem.officialCircleName, forceStopped, now);
+        return true;"""
+    if txt.count(old) != 1:
+        fail("oem-wait circle anchor matched %d times" % txt.count(old))
+    txt = txt.replace(old, new, 1)
+
+    # voice path (post-denylist text): async force-stop + fixed
+    # 130/210ms -> event wait, for every replacement target
+    old = """        // 3. 若已授权 Root / Shizuku，强力 force-stop 秒清占麦与闪屏
+        boolean forceStopped = false;
+        if (Prefs.isInterceptForceStopWithShizuku(this)
+                && !OemProfileRegistry.isNeverInterceptPackage(pkg)) {
+            if (Prefs.isRootModeEnabled(this) && RootBridge.isGrantedCached()) {
+                forceStopped = true;
+                try { bgExec.execute(() -> RootBridge.execRoot("am force-stop " + pkg, 1500)); } catch (Throwable ignored) {}
+            } else if (ShizukuBridge.isGranted()) {
+                forceStopped = true;
+                try { bgExec.execute(() -> ShizukuBridge.execShell("am force-stop " + pkg, 1500)); } catch (Throwable ignored) {}
+            }
+        }
+
+        long launchDelayMs = forceStopped ? 130L : 210L;
+        handler.postDelayed(() -> GoogleTriggerEngine.triggerTargetAsync(
+                VolumeKeyAccessibilityService.this,
+                replaceTargetId,
+                "语音拦截" + oem.officialAssistantName,
+                true,
+                null), launchDelayMs);"""
+    new = """        // 3. 若已授权 Root / Shizuku，强力 force-stop 秒清占麦与闪屏
+        boolean forceStopped = forceStopOemPackage(pkg, now, "首次", true);
+
+        // 4. 等官方助手窗口真正消失再启动替代 AI（圈选会截屏，
+        //    小爱模糊层未退场会被冻结进 CTS 背景）；窗口已消失时
+        //    约 120ms 启动，与旧固定延时相当，几乎不增加延迟。
+        launchAfterOemWindowGone(pkg, replaceTargetId,
+                "语音拦截" + oem.officialAssistantName, forceStopped, now);"""
+    if txt.count(old) != 1:
+        fail("oem-wait voice anchor matched %d times" % txt.count(old))
+    txt = txt.replace(old, new, 1)
+
+    # helper methods, inserted before isSafeToForceStopCirclePkg
+    anchor = "    private static boolean isSafeToForceStopCirclePkg(String pkg) {"
+    if txt.count(anchor) != 1:
+        fail("oem-wait methods anchor matched %d times" % txt.count(anchor))
+    methods = """    // 1.9.10: queue "am force-stop <pkg>" (Root/Shizuku) and log the
+    // async result with elapsed time. Returns true when a force-stop
+    // was actually queued (toggle on, package safe, channel granted).
+    private boolean forceStopOemPackage(String pkg, long t0, String phase, boolean safe) {
+        if (!safe || !Prefs.isInterceptForceStopWithShizuku(this)
+                || OemProfileRegistry.isNeverInterceptPackage(pkg)) {
+            return false;
+        }
+        if (Prefs.isRootModeEnabled(this) && RootBridge.isGrantedCached()) {
+            try {
+                bgExec.execute(() -> {
+                    RootBridge.ExecResult r = RootBridge.execRoot("am force-stop " + pkg, 1500);
+                    LogStore.info("[拦截时序] force-stop(" + phase + "/Root) pkg=" + pkg
+                            + " ok=" + r.ok + " code=" + r.exitCode
+                            + " +" + (SystemClock.uptimeMillis() - t0) + "ms");
+                });
+                return true;
+            } catch (Throwable ignored) {}
+        } else if (ShizukuBridge.isGranted()) {
+            try {
+                bgExec.execute(() -> {
+                    ShizukuBridge.ExecResult r = ShizukuBridge.execShell("am force-stop " + pkg, 1500);
+                    LogStore.info("[拦截时序] force-stop(" + phase + "/Shizuku) pkg=" + pkg
+                            + " ok=" + r.ok + " code=" + r.exitCode
+                            + " +" + (SystemClock.uptimeMillis() - t0) + "ms");
+                });
+                return true;
+            } catch (Throwable ignored) {}
+        }
+        return false;
+    }
+
+    // 1.9.10: launch the replacement AI only after the intercepted OEM
+    // window is actually gone (poll 40ms, 80ms blur settle, 900ms
+    // timeout launch-anyway). A guarded second BACK (>=350ms) and one
+    // force-stop retry (>=550ms) fire only while the window is still
+    // visible, re-checked immediately beforehand, so neither can hit
+    // the user's underlying app after XiaoAI has already disappeared.
+    private void launchAfterOemWindowGone(String oemPkg, String targetId,
+                                          String sourceLabel, boolean forceStopQueued, long t0) {
+        final int gen = ++oemWaitGen;
+        LogStore.info("[拦截时序] BACK已发,等待OEM窗口消失 pkg=" + oemPkg
+                + " target=" + targetId + " forceStop=" + (forceStopQueued ? "queued" : "none"));
+        handler.postDelayed(() -> pollOemWindowGone(gen, oemPkg, targetId,
+                sourceLabel, forceStopQueued, t0, false, false), 40L);
+    }
+
+    private void pollOemWindowGone(int gen, String oemPkg, String targetId,
+                                   String sourceLabel, boolean forceStopQueued, long t0,
+                                   boolean secondBackDone, boolean reForceStopDone) {
+        if (gen != oemWaitGen) return;
+        long elapsed = SystemClock.uptimeMillis() - t0;
+        if (!isOemWindowVisible(oemPkg)) {
+            LogStore.info("[拦截时序] OEM窗口已消失 pkg=" + oemPkg + " +" + elapsed
+                    + "ms, settle 80ms后启动 " + targetId);
+            handler.postDelayed(() -> {
+                if (gen != oemWaitGen) return;
+                LogStore.info("[拦截时序] 启动 target=" + targetId
+                        + " 总等待+" + (SystemClock.uptimeMillis() - t0) + "ms");
+                GoogleTriggerEngine.triggerTargetAsync(this, targetId, sourceLabel, true, null);
+            }, 80L);
+            return;
+        }
+        if (elapsed >= 900L) {
+            LogStore.warn("[拦截时序] 等待OEM窗口消失超时 pkg=" + oemPkg + " +" + elapsed
+                    + "ms,仍启动 " + targetId);
+            GoogleTriggerEngine.triggerTargetAsync(this, targetId, sourceLabel, true, null);
+            return;
+        }
+        if (!secondBackDone && elapsed >= 350L && isOemWindowVisible(oemPkg)) {
+            secondBackDone = true;
+            try { performGlobalAction(GLOBAL_ACTION_BACK); } catch (Throwable ignored) {}
+            LogStore.info("[拦截时序] OEM窗口仍在,补发BACK pkg=" + oemPkg + " +" + elapsed + "ms");
+        }
+        if (!reForceStopDone && elapsed >= 550L && forceStopQueued
+                && isOemWindowVisible(oemPkg)) {
+            reForceStopDone = true;
+            forceStopOemPackage(oemPkg, t0, "重试", true);
+        }
+        final boolean sb = secondBackDone;
+        final boolean rf = reForceStopDone;
+        handler.postDelayed(() -> pollOemWindowGone(gen, oemPkg, targetId,
+                sourceLabel, forceStopQueued, t0, sb, rf), 40L);
+    }
+
+    // True while a real (>=48px) window of pkg is on screen. Uses
+    // getWindows() roots when the retrieve-windows flag is on; falls
+    // back to the last window-state event package otherwise.
+    private boolean isOemWindowVisible(String pkg) {
+        try {
+            List<AccessibilityWindowInfo> windows = getWindows();
+            if (windows != null && !windows.isEmpty()) {
+                Rect bounds = new Rect();
+                for (AccessibilityWindowInfo win : windows) {
+                    if (win == null) continue;
+                    int wType = win.getType();
+                    if (wType == AccessibilityWindowInfo.TYPE_INPUT_METHOD
+                            || wType == AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY
+                            || wType == AccessibilityWindowInfo.TYPE_SPLIT_SCREEN_DIVIDER) {
+                        continue;
+                    }
+                    try {
+                        win.getBoundsInScreen(bounds);
+                        if (bounds.width() < 48 || bounds.height() < 48) continue;
+                    } catch (Throwable ignored) {}
+                    AccessibilityNodeInfo root = null;
+                    try {
+                        root = win.getRoot();
+                        if (root != null && root.getPackageName() != null
+                                && pkg.equals(root.getPackageName().toString())) {
+                            return true;
+                        }
+                    } catch (Throwable ignored) {
+                    } finally {
+                        recycleQuietly(root);
+                    }
+                }
+                return false;
+            }
+        } catch (Throwable ignored) {}
+        return pkg.equals(foregroundPkg);
+    }
+
+"""
+    txt = txt.replace(anchor, methods + anchor, 1)
+    write(svc, txt)
+    print("oem blur-wait (event-driven launch) applied in VolumeKeyAccessibilityService.java")
+
+
 # --- Layout guards -------------------------------------------------------
 # EN/VI strings are far longer than the Chinese originals. The stock rows
 # give the label weight=1 and let the status pill wrap_content without any
@@ -1663,7 +1935,7 @@ def main():
     if APPLIED_MARKER in read(LANG_JAVA) if os.path.isfile(LANG_JAVA) else False:
         print("i18n already applied; nothing to do")
         return
-    if 'android:versionName="1.9.7"' not in manifest and 'android:versionName="1.9.9-envi"' not in manifest:
+    if 'android:versionName="1.9.7"' not in manifest and 'android:versionName="1.9.10-envi"' not in manifest:
         fail("unexpected versionName in AndroidManifest.xml")
 
     # 1. Lang.java
@@ -1671,13 +1943,13 @@ def main():
     print("generated Lang.java: en=%d vi=%d entries" % (len(en), len(vi)))
 
     # 2. Version + update-checker fork repoint
-    manifest = manifest.replace('android:versionCode="197"', 'android:versionCode="203"')
-    manifest = manifest.replace('android:versionName="1.9.7"', 'android:versionName="1.9.9-envi"')
+    manifest = manifest.replace('android:versionCode="197"', 'android:versionCode="204"')
+    manifest = manifest.replace('android:versionName="1.9.7"', 'android:versionName="1.9.10-envi"')
     write(manifest_path, manifest)
 
     appmeta = os.path.join(ROOT, "src/com/gvoice/air/core/AppMeta.java")
-    patch_file(appmeta, replace_once('VERSION_NAME = "1.9.7"', 'VERSION_NAME = "1.9.9-envi"'))
-    patch_file(appmeta, replace_once("VERSION_CODE = 197", "VERSION_CODE = 203"))
+    patch_file(appmeta, replace_once('VERSION_NAME = "1.9.7"', 'VERSION_NAME = "1.9.10-envi"'))
+    patch_file(appmeta, replace_once("VERSION_CODE = 197", "VERSION_CODE = 204"))
     patch_file(appmeta, replace_once('GITHUB_OWNER = "ken-0819"', 'GITHUB_OWNER = "xcloudx12345"'))
     patch_file(appmeta, replace_once('GITHUB_REPO = "GVoice-Air"', 'GITHUB_REPO = "GVoice-Air-EN-VI"'))
 
@@ -1692,7 +1964,7 @@ def main():
     changelog = os.path.join(ROOT, "src/com/gvoice/air/core/ChangelogRegistry.java")
 
     def swap_changelog(txt):
-        if "v1.9.9-envi" in txt:
+        if "v1.9.10-envi" in txt:
             return txt
         new, n = re.subn(
             r"    private static final List<Release> RELEASES = Arrays\.asList\(.*?\n    \);",
@@ -1732,6 +2004,7 @@ def main():
     apply_manage_packages_patches()
     apply_about_patches()
     apply_cts_gesture_fix_patches()
+    apply_oem_blur_wait_patches()
     write_ci_keystore()
     write_donate_qr()
 
@@ -1798,7 +2071,7 @@ def main():
     print("remaining CJK string literals by file (detection keywords / logs / comments in code):")
     for k in sorted(remaining):
         print("  %s: %d" % (k, remaining[k]))
-    print("i18n applied OK: version 1.9.9-envi (203), default language English")
+    print("i18n applied OK: version 1.9.10-envi (204), default language English")
 
 
 if __name__ == "__main__":
