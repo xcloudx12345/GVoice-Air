@@ -14,7 +14,7 @@ Design:
   at the top of the Settings page; switching rebuilds the UI immediately.
 - Default language: English. Choice persists in SharedPreferences.
 - Repoints the update checker at this fork and bumps version to
-  1.9.10-envi (versionCode 208).
+  1.9.10-envi-diag209 (versionCode 209).
 - Replaces the donate QR resource with the fork owner's MoMo / VietQR
   image (tools/donate_qr.b64, sha256-verified) as
   res/drawable-nodpi/donate_qr_combined.jpg, removing the upstream
@@ -152,6 +152,11 @@ EXTRA_ENTRIES = {
         "vi": "Bản fork dựa trên GVoice Air v1.9.7 gốc; kiểm tra cập nhật đã trỏ về fork này.",
     },
     # About card (Settings bottom) + changelog notes for this fork build
+    "圈选诊断版": {"en": "Circle to Search diagnostics", "vi": "Chẩn đoán Khoanh để tìm kiếm"},
+    "在诊断日志中复制本次圈选记录": {
+        "en": "After testing Home, open Settings and copy the last CTS report from the diagnostic log.",
+        "vi": "Sau khi thử vuốt Home, vào Cài đặt và sao chép báo cáo CTS gần nhất trong nhật ký chẩn đoán.",
+    },
     "关于": {"en": "About", "vi": "Giới thiệu"},
     "拦截官方助手，改唤你选的 AI · English / Tiếng Việt 双语版": {
         "en": "Intercept the stock assistant, invoke the AI you choose · English / Tiếng Việt build",
@@ -1018,6 +1023,12 @@ LANGUAGE_CARD_METHOD = '''
 
 CHANGELOG_REPLACEMENT = '''    private static final List<Release> RELEASES = Arrays.asList(
             new Release(
+                    "v1.9.10-envi-diag209",
+                    "2026-12-26",
+                    "圈选诊断版",
+                    Arrays.asList("在诊断日志中复制本次圈选记录")
+            ),
+            new Release(
                     "v1.9.10-envi",
                     "双语版",
                     "修复圈选背景残留小爱模糊层",
@@ -1249,17 +1260,9 @@ def apply_cts_gesture_fix_patches():
         boolean rootReady = isRootActive(ctx);
         boolean shizukuReady = ShizukuBridge.isGranted();
         StringBuilder trace = new StringBuilder();
+        trace.append("CTS模式=").append(mode).append("; ");
 
-        // 1.9.9: a CTS session opened via VIS (Shizuku) sticks the
-        // swipe-up Home gesture on HyperOS after Circle to Search closes
-        // (device A/B: Shizuku channel sticks, Direct does not; AUTO
-        // stuck too because Direct returned false right after the
-        // assistant hot-switch and AUTO fell back to Shizuku). Circle to
-        // Search therefore always tries VIS Direct first -- in AUTO and
-        // even when Shizuku was picked manually -- with extra rebind
-        // retries, and only falls back to Shizuku (warning in the log)
-        // if Direct truly fails. Explicit VIS Direct stays Direct-only.
-        // Other explicit modes and all voice channels are untouched.
+        // Retain Direct-first for CTS. The cause of the intermittent Home issue is unconfirmed.
         boolean directFirst = Prefs.ENGINE_AUTO.equals(mode)
                 || Prefs.ENGINE_VIS_SHIZUKU.equals(mode)
                 || Prefs.ENGINE_VIS_DIRECT.equals(mode);
@@ -1283,8 +1286,13 @@ def apply_cts_gesture_fix_patches():
         // action sequence: hot-switch only if Google is not already
         // the default assistant, VIS Direct x5, logged Shizuku
         // fallback. Manual CSService / Lens modes are untouched.
-        trace.append("CTS路径=").append(mode).append("(同手动直调,无CSService/Lens); ");
-        boolean googleDefault = AssistantSetupHelper.isGoogleDefaultAssistant(ctx);
+        String assistant = AssistantSetupHelper.readSecure(ctx, "assistant");
+        String service = AssistantSetupHelper.readSecure(ctx, "voice_interaction_service");
+        boolean assistantGoogle = assistant.contains(AssistantSetupHelper.PKG_GOOGLE);
+        boolean serviceGoogle = service.contains(AssistantSetupHelper.PKG_GOOGLE);
+        boolean googleDefault = assistantGoogle || serviceGoogle;
+        trace.append("assistantGoogle=").append(assistantGoogle).append(" serviceGoogle=").append(serviceGoogle)
+                .append(" shizukuReady=").append(shizukuReady).append("; ");
         trace.append("默认助理Google=").append(googleDefault).append("; ");
         if (!googleDefault
                 && (rootReady || shizukuReady)
@@ -1454,112 +1462,6 @@ def apply_cts_gesture_fix_patches():
         write(main_path, txt)
         print("CTS channel note added to engine card in MainActivity.java")
 
-    # 5. CTS lifecycle diagnostic log (max 3 lines per CTS trigger):
-    # channel/caller that opened Circle to Search, Google window
-    # appearing, Google window disappearing (closed -> back to which
-    # package), and the first launcher/SystemUI window after close.
-    # If the Home gesture ever sticks again on any channel, this log
-    # shows whether the Google session window actually closed and what
-    # the launcher did afterwards. AOSP VoiceInteractionManagerService
-    # itself discards caller identity in showSessionFromSession
-    # (clearCallingIdentity, token unused), so a shell-attributed
-    # session sticking the gesture is HyperOS/Google-side state; these
-    # lines are the evidence trail for that.
-    engine = os.path.join(ROOT, "src/com/gvoice/air/engine/GoogleTriggerEngine.java")
-    txt = read(engine)
-    if "lastCtsAtMs" not in txt:
-        anchor = """    private static final int VIS_OK = 1;"""
-        if txt.count(anchor) != 1:
-            fail("cts diag fields anchor matched %d times" % txt.count(anchor))
-        txt = txt.replace(anchor, """    // CTS diagnostic state, read by the accessibility service to log
-    // the Google overlay lifecycle after each Circle to Search trigger.
-    public static volatile long lastCtsAtMs = 0L;
-    public static volatile String lastCtsChannel = "";
-
-""" + anchor, 1)
-        anchor = """        if (Prefs.TARGET_CTS.equals(targetId)) {
-            return runCircleToSearch(ctx, item.shortName, sourceTag, fromBackground, t0);
-        }"""
-        if txt.count(anchor) != 1:
-            fail("cts diag mark anchor matched %d times" % txt.count(anchor))
-        txt = txt.replace(anchor, """        if (Prefs.TARGET_CTS.equals(targetId)) {
-            TriggerResult cts = runCircleToSearch(ctx, item.shortName, sourceTag, fromBackground, t0);
-            if (cts.ok) {
-                lastCtsAtMs = SystemClock.elapsedRealtime();
-                lastCtsChannel = cts.channel;
-            }
-            return cts;
-        }""", 1)
-        anchor = """        StringBuilder trace = new StringBuilder();
-
-        // 1.9.9: a CTS session opened via VIS (Shizuku) sticks the"""
-        if txt.count(anchor) != 1:
-            fail("cts diag trace anchor matched %d times" % txt.count(anchor))
-        txt = txt.replace(anchor, """        StringBuilder trace = new StringBuilder();
-        trace.append("CTS模式=").append(mode).append("; ");
-
-        // 1.9.9: a CTS session opened via VIS (Shizuku) sticks the""", 1)
-        write(engine, txt)
-        print("CTS diagnostic markers added in GoogleTriggerEngine.java")
-
-    svc = os.path.join(ROOT, "src/com/gvoice/air/service/VolumeKeyAccessibilityService.java")
-    txt = read(svc)
-    if "diagCtsWindow" not in txt:
-        anchor = "    private static volatile long lastGlobalInterceptAtMs = 0L;"
-        if txt.count(anchor) != 1:
-            fail("cts diag service fields anchor matched %d times" % txt.count(anchor))
-        txt = txt.replace(anchor, anchor + """
-    private long ctsDiagTriggerAtMs = 0L;
-    private int ctsDiagStage = 0; // 0 idle, 1 wait Google, 2 Google shown, 3 closed""", 1)
-        anchor = "        foregroundPkg = pkg;\n"
-        if txt.count(anchor) != 1:
-            fail("cts diag call anchor matched %d times" % txt.count(anchor))
-        txt = txt.replace(anchor, anchor + "        diagCtsWindow(pkg, cls);\n", 1)
-        anchor = "    private boolean isCandidateCirclePackage(OemProfileRegistry.OemProfile oem, String pkg) {"
-        if txt.count(anchor) != 1:
-            fail("cts diag method anchor matched %d times" % txt.count(anchor))
-        method = """    // CTS lifecycle diagnostic: at most 3 log lines per Circle to
-    // Search trigger (Google window appears / disappears / first
-    // launcher-or-SystemUI window after close), tagged with the
-    // channel that opened it. Proves whether the Google session
-    // window closed cleanly if the Home gesture ever sticks again.
-    private void diagCtsWindow(String pkg, String cls) {
-        long trig = GoogleTriggerEngine.lastCtsAtMs;
-        if (trig == 0L) return;
-        if (trig != ctsDiagTriggerAtMs) {
-            ctsDiagTriggerAtMs = trig;
-            ctsDiagStage = 1;
-        }
-        if (ctsDiagStage == 0) return;
-        long ageMs = SystemClock.elapsedRealtime() - trig;
-        if (ageMs > 120000L) {
-            ctsDiagStage = 0;
-            return;
-        }
-        boolean google = AssistantSetupHelper.PKG_GOOGLE.equals(pkg)
-                || AssistantSetupHelper.PKG_GEMINI.equals(pkg);
-        if (ctsDiagStage == 1 && google) {
-            ctsDiagStage = 2;
-            LogStore.info("[CTS诊断] Google窗口出现 pkg=" + pkg + " cls=" + cls
-                    + " channel=" + GoogleTriggerEngine.lastCtsChannel + " +" + ageMs + "ms");
-        } else if (ctsDiagStage == 2 && !google) {
-            ctsDiagStage = 3;
-            LogStore.info("[CTS诊断] Google窗口消失,回到 pkg=" + pkg + " cls=" + cls
-                    + " channel=" + GoogleTriggerEngine.lastCtsChannel + " +" + ageMs + "ms");
-        } else if (ctsDiagStage == 3
-                && (pkg.equals("com.miui.home") || pkg.equals("com.android.systemui"))) {
-            ctsDiagStage = 0;
-            LogStore.info("[CTS诊断] 关闭后Launcher/SystemUI窗口 pkg=" + pkg
-                    + " channel=" + GoogleTriggerEngine.lastCtsChannel + " +" + ageMs + "ms");
-        }
-    }
-
-"""
-        txt = txt.replace(anchor, method + anchor, 1)
-        write(svc, txt)
-        print("CTS lifecycle diagnostic log added in VolumeKeyAccessibilityService.java")
-
-
 
 def apply_oem_blur_wait_patches():
     """1.9.10: wait for the OEM assistant window to actually disappear
@@ -1657,7 +1559,7 @@ def apply_oem_blur_wait_patches():
         // 3. 等国产圈选窗口真正消失再唤起谷歌圈选：CTS 打开时会截屏，
         //    固定延时下模糊遮罩未退场会被拍进 CTS 背景并冻结整个会话。
         launchAfterOemWindowGone(pkg, Prefs.TARGET_CTS,
-                "圈选替换" + oem.officialCircleName, forceStopped, now);
+                "圈选替换" + oem.officialCircleName, forceStopped, now, backResult, backMs);
         return true;"""
     if txt.count(old) != 1:
         fail("oem-wait circle anchor matched %d times" % txt.count(old))
@@ -1692,7 +1594,7 @@ def apply_oem_blur_wait_patches():
         //    小爱模糊层未退场会被冻结进 CTS 背景）；只等真正遮住
         //    屏幕的窗口，窗口已消失时约 30-70ms 启动，比旧固定延时更快。
         launchAfterOemWindowGone(pkg, replaceTargetId,
-                "语音拦截" + oem.officialAssistantName, forceStopped, now);"""
+                "语音拦截" + oem.officialAssistantName, forceStopped, now, backResult, backMs);"""
     if txt.count(old) != 1:
         fail("oem-wait voice anchor matched %d times" % txt.count(old))
     txt = txt.replace(old, new, 1)
@@ -1713,7 +1615,7 @@ def apply_oem_blur_wait_patches():
             try {
                 bgExec.execute(() -> {
                     RootBridge.ExecResult r = RootBridge.execRoot("am force-stop " + pkg, 1500);
-                    LogStore.info("[拦截时序] force-stop(" + phase + "/Root) pkg=" + pkg
+                    LogStore.info("[OEM#" + t0 + "] force-stop(" + phase + "/Root) pkg=" + pkg
                             + " ok=" + r.ok + " code=" + r.exitCode
                             + " +" + (SystemClock.uptimeMillis() - t0) + "ms");
                 });
@@ -1723,7 +1625,7 @@ def apply_oem_blur_wait_patches():
             try {
                 bgExec.execute(() -> {
                     ShizukuBridge.ExecResult r = ShizukuBridge.execShell("am force-stop " + pkg, 1500);
-                    LogStore.info("[拦截时序] force-stop(" + phase + "/Shizuku) pkg=" + pkg
+                    LogStore.info("[OEM#" + t0 + "] force-stop(" + phase + "/Shizuku) pkg=" + pkg
                             + " ok=" + r.ok + " code=" + r.exitCode
                             + " +" + (SystemClock.uptimeMillis() - t0) + "ms");
                 });
@@ -1781,10 +1683,11 @@ def apply_oem_blur_wait_patches():
     }
 
     private void launchAfterOemWindowGone(String oemPkg, String targetId,
-                                          String sourceLabel, boolean forceStopQueued, long t0) {
+                                          String sourceLabel, boolean forceStopQueued, long t0, String backResult, long backMs) {
         final int gen = ++oemWaitGen;
         final int oemWindowId = pendingOemWindowId;
-        LogStore.info("[拦截时序] BACK已发,等待OEM窗口消失 pkg=" + oemPkg
+        LogStore.info("[OEM#" + t0 + "] BACK=" + backResult + " +" + backMs + "ms pkg=" + oemPkg
+                + " lastEventBeforeOEM=" + CtsWindowTrace.before(oemPkg, t0)
                 + " winId=" + oemWindowId
                 + " target=" + targetId + " forceStop=" + (forceStopQueued ? "queued" : "none"));
         if (Prefs.TARGET_CTS.equals(targetId) || Prefs.TARGET_GOOGLE_VOICE.equals(targetId)) {
@@ -1793,18 +1696,18 @@ def apply_oem_blur_wait_patches():
                     long hs0 = SystemClock.uptimeMillis();
                     try {
                         if (AssistantSetupHelper.isGoogleDefaultAssistant(this)) {
-                            LogStore.info("[拦截时序] 热切预备跳过(默认助理已是Google) target="
+                            LogStore.info("[OEM#" + t0 + "] 热切预备跳过(默认助理已是Google) target="
                                     + targetId);
                         } else if (AssistantSetupHelper.hasPkg(this,
                                 AssistantSetupHelper.PKG_GOOGLE)) {
                             boolean switched = AssistantSetupHelper
                                     .switchDefaultAssistantPrivileged(
                                             this, AssistantSetupHelper.PKG_GOOGLE);
-                            LogStore.info("[拦截时序] 热切预备=" + (switched ? "Google" : "失败")
+                            LogStore.info("[OEM#" + t0 + "] 热切预备=" + (switched ? "Google" : "失败")
                                     + " target=" + targetId
                                     + " +" + (SystemClock.uptimeMillis() - hs0) + "ms");
                         } else {
-                            LogStore.info("[拦截时序] 热切预备跳过(未装Google) target="
+                            LogStore.info("[OEM#" + t0 + "] 热切预备跳过(未装Google) target="
                                     + targetId);
                         }
                     } catch (Throwable ignored) {}
@@ -1815,11 +1718,11 @@ def apply_oem_blur_wait_patches():
         // ever stuck in a binder call
         handler.postDelayed(() -> {
             if (!claimOemLaunch(gen)) return;
-            LogStore.warn("[拦截时序] 等待OEM窗口消失超时 pkg=" + oemPkg
+            LogStore.warn("[OEM#" + t0 + "] 等待OEM窗口消失超时 pkg=" + oemPkg
                     + " winId=" + oemWindowId
                     + " +" + (SystemClock.uptimeMillis() - t0)
                     + "ms,仍启动 " + targetId + " reason=timeout blocking=" + oemBlockDesc);
-            GoogleTriggerEngine.triggerTargetAsync(this, targetId, sourceLabel, true, null);
+            GoogleTriggerEngine.triggerTargetAsync(this, targetId, sourceLabel, true, null, t0);
         }, 500L);
         oemWaitHandler().post(() -> pollOemWindowGone(gen, oemPkg, oemWindowId, targetId,
                 sourceLabel, t0));
@@ -1833,14 +1736,14 @@ def apply_oem_blur_wait_patches():
         long nowMs = SystemClock.uptimeMillis();
         long elapsed = nowMs - t0;
         if (!visible) {
-            LogStore.info("[拦截时序] OEM窗口已消失 pkg=" + oemPkg + " winId=" + oemWindowId
+            LogStore.info("[OEM#" + t0 + "] OEM窗口已消失 pkg=" + oemPkg + " winId=" + oemWindowId
                     + " +" + elapsed + "ms check=" + (nowMs - checkStart)
                     + "ms, settle 30ms后启动 " + targetId);
             handler.postDelayed(() -> {
                 if (!claimOemLaunch(gen)) return;
-                LogStore.info("[拦截时序] 启动 target=" + targetId + " reason=window-gone"
+                LogStore.info("[OEM#" + t0 + "] 启动 target=" + targetId + " reason=window-gone"
                         + " 总等待+" + (SystemClock.uptimeMillis() - t0) + "ms");
-                GoogleTriggerEngine.triggerTargetAsync(this, targetId, sourceLabel, true, null);
+                GoogleTriggerEngine.triggerTargetAsync(this, targetId, sourceLabel, true, null, t0);
             }, 30L);
             return;
         }
@@ -2107,7 +2010,7 @@ def main():
     if APPLIED_MARKER in read(LANG_JAVA) if os.path.isfile(LANG_JAVA) else False:
         print("i18n already applied; nothing to do")
         return
-    if 'android:versionName="1.9.7"' not in manifest and 'android:versionName="1.9.10-envi"' not in manifest:
+    if 'android:versionName="1.9.7"' not in manifest and 'android:versionName="1.9.10-envi-diag209"' not in manifest:
         fail("unexpected versionName in AndroidManifest.xml")
 
     # 1. Lang.java
@@ -2115,13 +2018,13 @@ def main():
     print("generated Lang.java: en=%d vi=%d entries" % (len(en), len(vi)))
 
     # 2. Version + update-checker fork repoint
-    manifest = manifest.replace('android:versionCode="197"', 'android:versionCode="208"')
-    manifest = manifest.replace('android:versionName="1.9.7"', 'android:versionName="1.9.10-envi"')
+    manifest = manifest.replace('android:versionCode="197"', 'android:versionCode="209"')
+    manifest = manifest.replace('android:versionName="1.9.7"', 'android:versionName="1.9.10-envi-diag209"')
     write(manifest_path, manifest)
 
     appmeta = os.path.join(ROOT, "src/com/gvoice/air/core/AppMeta.java")
-    patch_file(appmeta, replace_once('VERSION_NAME = "1.9.7"', 'VERSION_NAME = "1.9.10-envi"'))
-    patch_file(appmeta, replace_once("VERSION_CODE = 197", "VERSION_CODE = 208"))
+    patch_file(appmeta, replace_once('VERSION_NAME = "1.9.7"', 'VERSION_NAME = "1.9.10-envi-diag209"'))
+    patch_file(appmeta, replace_once("VERSION_CODE = 197", "VERSION_CODE = 209"))
     patch_file(appmeta, replace_once('GITHUB_OWNER = "ken-0819"', 'GITHUB_OWNER = "xcloudx12345"'))
     patch_file(appmeta, replace_once('GITHUB_REPO = "GVoice-Air"', 'GITHUB_REPO = "GVoice-Air-EN-VI"'))
 
@@ -2136,7 +2039,7 @@ def main():
     changelog = os.path.join(ROOT, "src/com/gvoice/air/core/ChangelogRegistry.java")
 
     def swap_changelog(txt):
-        if "v1.9.10-envi" in txt:
+        if "v1.9.10-envi-diag209" in txt:
             return txt
         new, n = re.subn(
             r"    private static final List<Release> RELEASES = Arrays\.asList\(.*?\n    \);",
@@ -2243,7 +2146,7 @@ def main():
     print("remaining CJK string literals by file (detection keywords / logs / comments in code):")
     for k in sorted(remaining):
         print("  %s: %d" % (k, remaining[k]))
-    print("i18n applied OK: version 1.9.10-envi (208), default language English")
+    print("i18n applied OK: version 1.9.10-envi-diag209 (209), default language English")
 
 
 if __name__ == "__main__":

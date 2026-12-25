@@ -25,6 +25,7 @@ import com.gvoice.air.core.RootBridge;
 import com.gvoice.air.core.ShizukuBridge;
 import com.gvoice.air.engine.AiTargetCatalog;
 import com.gvoice.air.engine.AssistantSetupHelper;
+import com.gvoice.air.engine.CtsWindowTrace;
 import com.gvoice.air.engine.GoogleTriggerEngine;
 import com.gvoice.air.engine.RootPowerKeyWatcher;
 import java.util.ArrayDeque;
@@ -338,6 +339,12 @@ public class VolumeKeyAccessibilityService extends AccessibilityService {
 
         // 浮层语音窗口变化（语音唤醒“小V/小爱/小布/YOYO/小艺”时常以悬浮语音窗弹出，不触发全屏 WindowStateChanged）
         if (evType == AccessibilityEvent.TYPE_WINDOWS_CHANGED) {
+            CtsWindowTrace trace = GoogleTriggerEngine.ctsTrace();
+            if (trace != null && Build.VERSION.SDK_INT >= 28
+                    && (event.getWindowChanges() & AccessibilityEvent.WINDOWS_CHANGE_REMOVED) != 0) {
+                String line = trace.removed(event.getEventTime(), event.getWindowId());
+                if (line != null) LogStore.info(line);
+            }
             handleInteractiveWindowsScan();
             return;
         }
@@ -348,6 +355,16 @@ public class VolumeKeyAccessibilityService extends AccessibilityService {
         final String cls = event.getClassName() != null ? event.getClassName().toString() : "";
         final String clsLow = cls.toLowerCase(Locale.ROOT);
         foregroundPkg = pkg;
+        if (evType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) {
+            CtsWindowTrace.observe(pkg, event.getEventTime());
+        }
+        CtsWindowTrace trace = GoogleTriggerEngine.ctsTrace();
+        if (trace != null && evType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) {
+            boolean google = AssistantSetupHelper.PKG_GOOGLE.equals(pkg)
+                    || AssistantSetupHelper.PKG_GEMINI.equals(pkg);
+            String line = trace.state(event.getEventTime(), event.getWindowId(), google, pkg, cls);
+            if (line != null) LogStore.info(line);
+        }
 
         if (museVoiceTapUntilMs > 0L && AssistantSetupHelper.PKG_MUSE.equals(pkg)) {
             scheduleMuseVoiceScan(160L);
@@ -602,9 +619,11 @@ public class VolumeKeyAccessibilityService extends AccessibilityService {
         LogStore.ok("拦截国产圈选 [" + pkg + "] (" + triggerSource + ") -> 切换谷歌圈选");
 
         // 1. 先退出国产圈选遮罩层，避免谷歌圈选截到国产遮罩
+        String backResult = "error";
         try {
-            performGlobalAction(GLOBAL_ACTION_BACK);
+            backResult = Boolean.toString(performGlobalAction(GLOBAL_ACTION_BACK));
         } catch (Throwable ignored) {}
+        long backMs = SystemClock.uptimeMillis() - now;
 
         // 2. 安全范围内可 force-stop 独立识屏进程以瞬间消除残影（严禁强杀 smartshot/aiengine）
         boolean forceStopped = false;
@@ -717,9 +736,11 @@ public class VolumeKeyAccessibilityService extends AccessibilityService {
         LogStore.ok("拦截国产语音助手 [" + pkg + "] (" + triggerSource + ") -> 转接 " + replaceItem.shortName);
 
         // 1. 先退掉国产助手语音窗口
+        String backResult = "error";
         try {
-            performGlobalAction(GLOBAL_ACTION_BACK);
+            backResult = Boolean.toString(performGlobalAction(GLOBAL_ACTION_BACK));
         } catch (Throwable ignored) {}
+        long backMs = SystemClock.uptimeMillis() - now;
 
         // 2. 通过瞬时独占音频焦点脉冲促使国产助手立即释放麦克风
         releaseDomesticAssistantMic();

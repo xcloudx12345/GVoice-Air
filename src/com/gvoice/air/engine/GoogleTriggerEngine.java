@@ -71,6 +71,12 @@ public final class GoogleTriggerEngine {
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
     private static volatile long lastTriggerAtMs = 0L;
 
+    private static volatile CtsWindowTrace currentCtsTrace;
+
+    public static CtsWindowTrace ctsTrace() {
+        return currentCtsTrace;
+    }
+
     private static final int VIS_OK = 1;
     private static final int VIS_FALSE_RETRYABLE = 0;
     private static final int VIS_ERROR_FATAL = -1;
@@ -109,15 +115,24 @@ public final class GoogleTriggerEngine {
 
     public static void triggerTargetAsync(Context ctx, String targetId, String sourceTag,
                                           boolean fromBackground, Callback cb) {
+        triggerTargetAsync(ctx, targetId, sourceTag, fromBackground, cb, -1L);
+    }
+
+    public static void triggerTargetAsync(Context ctx, String targetId, String sourceTag,
+                                          boolean fromBackground, Callback cb, long interceptedAt) {
         if (targetId == null || targetId.isEmpty() || Prefs.TARGET_NONE.equals(targetId)) return;
         final Context appCtx = ctx.getApplicationContext();
         long now = SystemClock.uptimeMillis();
+        long start = interceptedAt >= 0 ? interceptedAt : now;
         if (now - lastTriggerAtMs < 320L) {
+            if (Prefs.TARGET_CTS.equals(targetId)) {
+                LogStore.info("[CTS#" + start + "] start dropped=debounce deltaMs=" + (now - lastTriggerAtMs));
+            }
             return;
         }
         lastTriggerAtMs = now;
         EXEC.execute(() -> {
-            TriggerResult res = triggerTargetSync(appCtx, targetId, sourceTag, fromBackground);
+            TriggerResult res = triggerTargetSync(appCtx, targetId, sourceTag, fromBackground, start, now);
             if (cb != null) {
                 MAIN.post(() -> cb.onComplete(res));
             }
@@ -129,6 +144,14 @@ public final class GoogleTriggerEngine {
     }
 
     public static TriggerResult triggerTargetSync(Context ctx, String targetId, String sourceTag, boolean fromBackground) {
+        long now = SystemClock.uptimeMillis();
+        return triggerTargetSync(ctx, targetId, sourceTag, fromBackground, now, now);
+    }
+
+    private static TriggerResult triggerTargetSync(Context ctx, String targetId, String sourceTag,
+                                                   boolean fromBackground, long start, long queued) {
+        long worker = SystemClock.uptimeMillis();
+        currentCtsTrace = null;
         long t0 = SystemClock.elapsedRealtime();
         LogStore.init(ctx);
         ShizukuBridge.ensureHiddenApiBypass();
@@ -142,7 +165,16 @@ public final class GoogleTriggerEngine {
             return runGoogleVoice(ctx, item.shortName, sourceTag, fromBackground, t0);
         }
         if (Prefs.TARGET_CTS.equals(targetId)) {
-            return runCircleToSearch(ctx, item.shortName, sourceTag, fromBackground, t0);
+            // Publish before invoking VIS so events delivered before its return are visible.
+            CtsWindowTrace trace = new CtsWindowTrace(start, SystemClock.uptimeMillis());
+            currentCtsTrace = trace;
+            LogStore.info("[" + trace.label() + "] start source=" + sourceTag
+                    + " enqueueMs=" + (queued - start) + " queueMs=" + (worker - queued)
+                    + " engineMs=" + (SystemClock.uptimeMillis() - start)
+                    + (queued == start ? " lastEvent=" + CtsWindowTrace.before("", queued) : ""));
+            TriggerResult result = runCircleToSearch(ctx, item.shortName, trace.label(), fromBackground, t0);
+            if (!result.ok && currentCtsTrace == trace) currentCtsTrace = null;
+            return result;
         }
         if (Prefs.TARGET_CHATGPT_VOICE.equals(targetId)) {
             return runChatGptVoice(ctx, item, sourceTag, fromBackground, t0);
@@ -905,7 +937,13 @@ public final class GoogleTriggerEngine {
                 try { Thread.sleep(delayMs); } catch (InterruptedException ignored) {}
                 trace.append("VIS重绑重试#").append(i + 1).append("; ");
             }
+            long attemptAt = isCts ? SystemClock.uptimeMillis() : 0;
             int status = tryVisSessionOnce(isCts, viaShizuku, trace);
+            if (isCts) {
+                trace.append(viaShizuku ? "Shizuku" : "Direct").append("#").append(i + 1)
+                        .append(" at=").append(attemptAt).append(" durationMs=")
+                        .append(SystemClock.uptimeMillis() - attemptAt).append("; ");
+            }
             if (status == VIS_OK) return true;
             if (status == VIS_ERROR_FATAL) return false;
         }
@@ -945,7 +983,9 @@ public final class GoogleTriggerEngine {
             }
 
             Object ret;
+            int args = 3;
             if (Build.VERSION.SDK_INT >= 34) {
+                args = 4;
                 try {
                     ret = HiddenApiBypass.invoke(iVimsClass, vims, "showSessionFromSession",
                             (IBinder) null, bundle, 7, attrTag);
@@ -955,6 +995,7 @@ public final class GoogleTriggerEngine {
                                 IBinder.class, Bundle.class, int.class, String.class);
                         ret = m4.invoke(vims, null, bundle, 7, attrTag);
                     } catch (NoSuchMethodException fallback3) {
+                        args = 3;
                         Method m3 = iVimsClass.getMethod("showSessionFromSession",
                                 IBinder.class, Bundle.class, int.class);
                         ret = m3.invoke(vims, null, bundle, 7);
@@ -975,6 +1016,8 @@ public final class GoogleTriggerEngine {
                         IBinder.class, Bundle.class, int.class);
                 ret = m3.invoke(vims, null, bundle, 7);
             }
+            if (isCts) trace.append("VIS args=").append(args).append(" flags=7 micts=true tag=")
+                    .append(args == 4 ? attrTag : "absent").append("; ");
             boolean ok = Boolean.TRUE.equals(ret);
             trace.append(viaShizuku ? "VIS_Shizuku=" : "VIS_Direct=").append(ok).append("; ");
             return ok ? VIS_OK : VIS_FALSE_RETRYABLE;

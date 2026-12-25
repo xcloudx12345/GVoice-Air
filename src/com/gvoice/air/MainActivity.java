@@ -2549,7 +2549,12 @@ public class MainActivity extends Activity implements LogStore.Listener {
         logScroll.addView(logTextView, new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        TextView btnCopy = makeActionButton("一键复制全部诊断日志", true);
+        boolean vi = "vi".equals(com.gvoice.air.core.Lang.current());
+        TextView report = makeActionButton(vi ? "Sao chép báo cáo CTS gần nhất" : "Copy latest CTS report", true);
+        report.setOnClickListener(v -> copyCtsReport(vi));
+        page.addView(report, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(48)));
+
+        TextView btnCopy = makeActionButton("一键复制全部诊断日志", false);
         btnCopy.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f);
         btnCopy.setOnClickListener(v -> {
             ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
@@ -2562,6 +2567,30 @@ public class MainActivity extends Activity implements LogStore.Listener {
                 ViewGroup.LayoutParams.MATCH_PARENT, dp(46)));
 
         return page;
+    }
+
+    private void copyCtsReport(boolean vi) {
+        final String report = com.gvoice.air.engine.CtsWindowTrace.latest(LogStore.snapshot());
+        if (report.isEmpty()) {
+            toast(vi ? "Hãy thử Khoanh để tìm kiếm trước." : "Try Circle to Search first.");
+            return;
+        }
+        String[] choices = vi ? new String[]{"CTS dùng được · Home bình thường", "CTS dùng được · Home kẹt",
+                "CTS không khả dụng · Home bình thường", "CTS không khả dụng · Home kẹt", "Chưa rõ / chỉ sao chép"}
+                : new String[]{"CTS usable · Home works", "CTS usable · Home stuck",
+                "CTS unavailable · Home works", "CTS unavailable · Home stuck", "Unsure / copy only"};
+        String[] verdicts = {"usable home=ok", "usable home=stuck", "unavailable home=ok",
+                "unavailable home=stuck", "unknown home=unknown"};
+        new android.app.AlertDialog.Builder(this)
+                .setTitle(vi ? "Kết quả lần thử gần nhất" : "Latest test result")
+                .setItems(choices, (dialog, index) -> {
+                    ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+                    if (cm == null) return;
+                    String text = "GVoice Air " + AppMeta.VERSION_NAME + " SDK=" + android.os.Build.VERSION.SDK_INT
+                            + " user.cts=" + verdicts[index] + "\n" + report;
+                    cm.setPrimaryClip(ClipData.newPlainText("GVoice CTS", text));
+                    toast(vi ? "Đã sao chép báo cáo CTS" : "CTS report copied");
+                }).setNegativeButton(android.R.string.cancel, null).show();
     }
 
     private void openLogSubPage() {
