@@ -980,12 +980,12 @@
   "vi": "Transsion"
  },
  "保存失败，请直接截屏后使用微信或支付宝扫一扫": {
-  "en": "Save failed. Take a screenshot and scan it with WeChat or Alipay.",
-  "vi": "Lưu thất bại. Hãy chụp màn hình rồi dùng WeChat hoặc Alipay quét."
+  "en": "Save failed. Take a screenshot and scan it with MoMo or a VietQR banking app.",
+  "vi": "Lưu thất bại. Hãy chụp màn hình rồi dùng MoMo hoặc app ngân hàng quét VietQR."
  },
  "保存收款码到相册": {
-  "en": "Save payment codes to gallery",
-  "vi": "Lưu mã nhận tiền vào thư viện ảnh"
+  "en": "Save payment code to gallery",
+  "vi": "Lưu mã thanh toán vào thư viện ảnh"
  },
  "保持该按键系统原生行为": {
   "en": "Keep this key's stock system behavior",
@@ -1026,6 +1026,10 @@
  "全部日志": {
   "en": "Full changelog",
   "vi": "Toàn bộ nhật ký thay đổi"
+ },
+ "全部清除": {
+  "en": "Clear all",
+  "vi": "Xóa tất cả"
  },
  "全部通道未成功": {
   "en": "All channels failed",
@@ -1075,6 +1079,10 @@
   "en": "Switch",
   "vi": "Đổi"
  },
+ "删除所选": {
+  "en": "Delete selected",
+  "vi": "Xóa mục đã chọn"
+ },
  "前台保活通知受限: ": {
   "en": "Foreground keep-alive notification restricted: ",
   "vi": "Thông báo giữ hoạt động ở nền trước bị hạn chế: "
@@ -1108,8 +1116,8 @@
   "vi": "nubia"
  },
  "勾选上方免责声明后将显示微信 / 支付宝付款码": {
-  "en": "Tick the disclaimer above to show the WeChat / Alipay payment codes",
-  "vi": "Đánh dấu vào tuyên bố miễn trừ ở trên để hiển thị mã thanh toán WeChat / Alipay"
+  "en": "Tick the disclaimer above to show the MoMo / VietQR payment code",
+  "vi": "Đánh dấu vào tuyên bố miễn trừ ở trên để hiển thị mã thanh toán MoMo / VietQR"
  },
  "华为": {
   "en": "Huawei",
@@ -1259,6 +1267,10 @@
   "en": "Circle-replace ",
   "vi": "Thay khoanh tròn: "
  },
+ "圈选替换：": {
+  "en": "Circle replace: ",
+  "vi": "Thay khoanh vùng: "
+ },
  "圈选未触发(需设为默认助理)": {
   "en": "Circle to Search not triggered (must be set as default assistant)",
   "vi": "Chưa kích hoạt được Khoanh vùng tìm kiếm (cần đặt làm trợ lý mặc định)"
@@ -1384,8 +1396,8 @@
   "vi": "Nhận diện màn hình thông minh Tiểu Nghệ (小艺智慧识屏)"
  },
  "左：微信支付  ·  右：支付宝\\n可使用另一台设备扫码，或保存到相册后在微信 / 支付宝扫一扫中选取": {
-  "en": "Left: WeChat Pay  ·  Right: Alipay\\nScan with another device, or save it to your gallery and select it in WeChat / Alipay Scan",
-  "vi": "Trái: WeChat Pay  ·  Phải: Alipay\\nCó thể dùng thiết bị khác quét mã, hoặc lưu vào thư viện ảnh rồi chọn trong mục Quét của WeChat / Alipay"
+  "en": "MoMo / VietQR payment code\\nScan with another device, or save it to your gallery and select it in MoMo or your banking app",
+  "vi": "Mã thanh toán MoMo / VietQR\\nCó thể dùng thiết bị khác quét mã, hoặc lưu vào thư viện ảnh rồi chọn trong MoMo/app ngân hàng"
  },
  "已从最近任务隐藏卡片，进程将在后台持续保活": {
   "en": "Card hidden from Recents; the process will stay alive in the background",
@@ -1396,8 +1408,8 @@
   "vi": "Đã lưu vào thư viện ảnh (Pictures/GVoice Air)"
  },
  "已保存至系统相册（Pictures/GVoice Air），可前往微信或支付宝扫一扫选取": {
-  "en": "Saved to your gallery (Pictures/GVoice Air); open WeChat or Alipay Scan to select it",
-  "vi": "Đã lưu vào thư viện ảnh hệ thống (Pictures/GVoice Air), bạn có thể vào mục Quét của WeChat hoặc Alipay để chọn"
+  "en": "Saved to your gallery (Pictures/GVoice Air); open MoMo or your banking app to scan it",
+  "vi": "Đã lưu vào thư viện ảnh (Pictures/GVoice Air), mở MoMo hoặc app ngân hàng để quét"
  },
  "已停止前台常驻保活": {
   "en": "Foreground keep-alive stopped",
@@ -1426,6 +1438,10 @@
  "已切换默认 AI 为「": {
   "en": "Default AI switched to “",
   "vi": "Đã đổi AI mặc định thành “"
+ },
+ "已删除所选包名": {
+  "en": "Selected packages removed",
+  "vi": "Đã xóa các gói đã chọn"
  },
  "已加入圈选替换: ": {
   "en": "Added to circle-search replacement: ",
@@ -1558,6 +1574,10 @@
  "已是最新 v": {
   "en": "Up to date v",
   "vi": "Đã mới nhất v"
+ },
+ "已清除全部已捕捉包名": {
+  "en": "All captured packages cleared",
+  "vi": "Đã xóa toàn bộ gói đã bắt"
  },
  "已自动检测 ": {
   "en": "Auto-detected ",
@@ -2104,8 +2124,8 @@
   "vi": "chưa cấp"
  },
  "未授予存储权限，可直接截屏后用微信或支付宝扫一扫": {
-  "en": "Storage permission not granted. Take a screenshot and scan it with WeChat or Alipay.",
-  "vi": "Chưa cấp quyền lưu trữ. Hãy chụp màn hình rồi dùng WeChat hoặc Alipay quét."
+  "en": "Storage permission not granted. Take a screenshot and scan it with MoMo or a VietQR banking app.",
+  "vi": "Chưa cấp quyền lưu trữ. Hãy chụp màn hình rồi dùng MoMo hoặc app ngân hàng quét VietQR."
  },
  "未检测到 Root 或授权被拒绝（未 Root 设备可直接用免 Root / Shizuku 模式）": {
   "en": "No Root detected or authorization denied (non-rooted devices can use no-Root / Shizuku mode directly)",
@@ -2138,6 +2158,10 @@
  "未设置 / 系统默认": {
   "en": "Not set / system default",
   "vi": "Chưa đặt / mặc định hệ thống"
+ },
+ "未选择任何包名": {
+  "en": "No package selected",
+  "vi": "Chưa chọn gói nào"
  },
  "未配置(Root 下自动临时指向 Google)": {
   "en": "Not configured (temporarily points to Google under Root)",
@@ -2275,6 +2299,10 @@
   "en": "Immersive bar adaptation fallback: ",
   "vi": "Dự phòng thích ứng thanh hệ thống: "
  },
+ "没有已捕捉的自定义包名": {
+  "en": "No captured custom packages yet",
+  "vi": "Chưa có gói tự bắt nào"
+ },
  "注意连续按降音量": {
   "en": "Mind repeated volume-down presses",
   "vi": "Lưu ý khi nhấn giảm âm lượng liên tục"
@@ -2290,6 +2318,10 @@
  "清空": {
   "en": "Clear",
   "vi": "Xóa"
+ },
+ "清除已捕捉包名": {
+  "en": "Clear captured packages",
+  "vi": "Xóa gói đã bắt"
  },
  "点上方「切换」展开本机 ": {
   "en": "Tap “Switch” above to expand the ",
@@ -2663,6 +2695,10 @@
   "en": "Voice interception packages (",
   "vi": "Gói chặn giọng nói ("
  },
+ "语音拦截：": {
+  "en": "Voice intercept: ",
+  "vi": "Chặn giọng nói: "
+ },
  "语音浮层": {
   "en": "voice overlay",
   "vi": "lớp phủ giọng nói"
@@ -2700,8 +2736,8 @@
   "vi": "Hãy bật chế độ Root, cấp quyền cho Shizuku, hoặc chạm “Mở khóa cài đặt bị hạn chế” rồi vào trang Trợ năng bật thủ công."
  },
  "请授予存储权限后自动保存收款码": {
-  "en": "Please grant storage permission; the payment codes will then be saved automatically",
-  "vi": "Hãy cấp quyền lưu trữ, mã nhận tiền sẽ tự động được lưu"
+  "en": "Please grant storage permission; the payment code will then be saved automatically",
+  "vi": "Hãy cấp quyền lưu trữ, mã thanh toán sẽ tự động được lưu"
  },
  "请求 Shizuku 权限失败: ": {
   "en": "Failed to request Shizuku permission: ",
@@ -2716,8 +2752,8 @@
   "vi": "Chạm ⋮ ở góc trên bên phải → Cho phép cài đặt bị hạn chế, rồi quay lại bật trợ năng"
  },
  "请直接截屏后使用微信或支付宝扫一扫": {
-  "en": "Please take a screenshot and scan it with WeChat or Alipay",
-  "vi": "Hãy chụp màn hình rồi dùng WeChat hoặc Alipay để quét"
+  "en": "Please take a screenshot and scan it with MoMo or a VietQR banking app",
+  "vi": "Hãy chụp màn hình rồi dùng MoMo hoặc app ngân hàng quét VietQR"
  },
  "谷歌圈搜": {
   "en": "Google Circle to Search",
@@ -2778,6 +2814,10 @@
  "退出设置页或后台被系统悄悄关闭无障碍时，利用持久直写 / Shizuku / Root 自动瞬间拉回": {
   "en": "If Accessibility is quietly turned off by the system after leaving Settings or in the background, instantly restores it via persistent direct write / Shizuku / Root",
   "vi": "Nếu hệ thống lặng lẽ tắt trợ năng sau khi rời Cài đặt hoặc ở nền, sẽ bật lại ngay bằng ghi trực tiếp bền vững / Shizuku / Root"
+ },
+ "选择要删除的已捕捉包名（默认包名不受影响）": {
+  "en": "Select captured packages to remove (built-in packages are not affected)",
+  "vi": "Chọn gói đã bắt cần xóa (gói mặc định không bị ảnh hưởng)"
  },
  "选择默认 AI": {
   "en": "Choose default AI",
@@ -2930,6 +2970,10 @@
  "（官方助手: ": {
   "en": " (official assistant: ",
   "vi": " (trợ lý hãng: "
+ },
+ "（已捕捉）": {
+  "en": " (captured)",
+  "vi": " (đã bắt)"
  },
  "（检测到快捷启动已开）": {
   "en": " (quick launch detected on)",

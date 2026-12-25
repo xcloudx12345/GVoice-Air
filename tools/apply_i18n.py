@@ -14,7 +14,17 @@ Design:
   at the top of the Settings page; switching rebuilds the UI immediately.
 - Default language: English. Choice persists in SharedPreferences.
 - Repoints the update checker at this fork and bumps version to
-  1.9.7-envi (versionCode 199).
+  1.9.7-envi (versionCode 200).
+- Replaces the donate QR resource with the fork owner's MoMo / VietQR
+  image (tools/donate_qr.b64, sha256-verified) as
+  res/drawable-nodpi/donate_qr_combined.jpg, removing the upstream
+  WeChat/Alipay .webp.nomedia so aapt2 sees one resource.
+- Adds a "Clear captured packages" button + multi-choice dialog in the
+  official-assistant intercept card: captured (custom) voice/circle
+  packages can be deleted individually or all at once; built-in OEM
+  profile packages are never touched. The accessibility service re-reads
+  Prefs on every event, so deletion takes effect immediately. Captured
+  packages are marked "(captured)" in the package list text.
 - Layout guards for longer EN/VI text: status pills are capped at 56% of
   screen width and wrap to 2 lines so row labels keep ~40%+; grid/icon/
   segment buttons wrap to 2 lines instead of ellipsizing on one line.
@@ -25,6 +35,7 @@ Design:
 - Writes res/values (en), res/values-en and res/values-vi strings.
 """
 import base64
+import hashlib
 import json
 import os
 import re
@@ -119,6 +130,167 @@ def write_ci_keystore():
     with open(path, "wb") as f:
         f.write(base64.b64decode(KEYSTORE_B64))
     print("wrote fixed CI test keystore:", os.path.relpath(path, ROOT))
+
+
+# Fork owner's MoMo / VietQR donate image, kept as base64 text because the
+# GitHub connector cannot push binary files. Decoded and sha256-verified
+# in CI, then written over the upstream donate QR resource.
+DONATE_QR_B64_PATH = os.path.join(ROOT, "tools", "donate_qr.b64")
+DONATE_QR_SHA256 = "aa0eefca425bbcb610f69dd4f48d7df7a13da6d1ae1ef78f6762232403abe8de"
+
+
+def write_donate_qr():
+    if not os.path.isfile(DONATE_QR_B64_PATH):
+        fail("missing tools/donate_qr.b64")
+    with open(DONATE_QR_B64_PATH, encoding="utf-8") as f:
+        data = base64.b64decode(f.read())
+    digest = hashlib.sha256(data).hexdigest()
+    if digest != DONATE_QR_SHA256:
+        fail("donate QR sha256 mismatch: %s" % digest)
+    res_dir = os.path.join(ROOT, "res", "drawable-nodpi")
+    os.makedirs(res_dir, exist_ok=True)
+    for old in ("donate_qr_combined.webp.nomedia", "donate_qr_combined.webp",
+                "donate_qr_combined.png"):
+        old_path = os.path.join(res_dir, old)
+        if os.path.isfile(old_path):
+            os.remove(old_path)
+            print("removed upstream donate resource:", old)
+    dest = os.path.join(res_dir, "donate_qr_combined.jpg")
+    with open(dest, "wb") as f:
+        f.write(data)
+    print("wrote donate QR (MoMo/VietQR): %s, %d bytes, sha256 %s"
+          % (os.path.relpath(dest, ROOT), len(data), digest))
+
+
+CLEAR_CAPTURED_BUTTON = """
+        TextView btnClearCaptured = makeGridActionButton("清除已捕捉包名", false);
+        LinearLayout.LayoutParams bccLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(40));
+        bccLp.topMargin = dp(8);
+        btnClearCaptured.setOnClickListener(v -> showClearCapturedPackagesDialog());
+        card.addView(btnClearCaptured, bccLp);
+"""
+
+CLEAR_CAPTURED_METHOD = """
+    private void showClearCapturedPackagesDialog() {
+        final List<String> voiceCustom = new ArrayList<>(Prefs.getCustomInterceptPackages(this));
+        final List<String> circleCustom = new ArrayList<>(Prefs.getCustomCirclePackages(this));
+        if (voiceCustom.isEmpty() && circleCustom.isEmpty()) {
+            toast("没有已捕捉的自定义包名");
+            return;
+        }
+        final List<String> labels = new ArrayList<>();
+        final List<Boolean> isCircle = new ArrayList<>();
+        final List<String> pkgs = new ArrayList<>();
+        for (String p : voiceCustom) {
+            labels.add(com.gvoice.air.core.Lang.t("语音拦截：" + p));
+            isCircle.add(false);
+            pkgs.add(p);
+        }
+        for (String p : circleCustom) {
+            labels.add(com.gvoice.air.core.Lang.t("圈选替换：" + p));
+            isCircle.add(true);
+            pkgs.add(p);
+        }
+        final boolean[] checked = new boolean[labels.size()];
+        new AlertDialog.Builder(this)
+                .setTitle("选择要删除的已捕捉包名（默认包名不受影响）")
+                .setMultiChoiceItems(labels.toArray(new CharSequence[0]), checked,
+                        (dialog, which, isChecked) -> checked[which] = isChecked)
+                .setPositiveButton("删除所选", (dialog, which) -> {
+                    boolean any = false;
+                    for (int i = 0; i < pkgs.size(); i++) {
+                        if (!checked[i]) continue;
+                        any = true;
+                        if (isCircle.get(i)) {
+                            Set<String> cur = Prefs.getCustomCirclePackages(this);
+                            cur.remove(pkgs.get(i));
+                            Prefs.clearCustomCirclePackages(this);
+                            for (String p : cur) Prefs.addCustomCirclePackage(this, p);
+                        } else {
+                            Set<String> cur = Prefs.getCustomInterceptPackages(this);
+                            cur.remove(pkgs.get(i));
+                            Prefs.clearCustomInterceptPackages(this);
+                            for (String p : cur) Prefs.addCustomInterceptPackage(this, p);
+                        }
+                    }
+                    toast(any ? "已删除所选包名" : "未选择任何包名");
+                    refreshInterceptInfo();
+                })
+                .setNeutralButton("全部清除", (dialog, which) -> {
+                    Prefs.clearCustomInterceptPackages(this);
+                    Prefs.clearCustomCirclePackages(this);
+                    toast("已清除全部已捕捉包名");
+                    refreshInterceptInfo();
+                })
+                .setNegativeButton("取消", null)
+                .show();
+    }
+
+"""
+
+
+def apply_clear_captured_patches():
+    """Button + dialog to delete captured (custom) packages, and mark
+    captured packages in the intercept package list. Built-in OEM profile
+    packages are never listed in the dialog and cannot be deleted here."""
+    path = os.path.join(ROOT, "src/com/gvoice/air/MainActivity.java")
+    txt = read(path)
+    if "showClearCapturedPackagesDialog" in txt:
+        print("clear-captured patches already present")
+        return
+    anchor = """        capActionRow.addView(btnCaptureAddCircle, b3);
+    }
+
+    private void buildKeyBindingsCard(LinearLayout parent) {"""
+    if txt.count(anchor) != 1:
+        fail("clear-captured button anchor matched %d times" % txt.count(anchor))
+    txt = txt.replace(anchor,
+                      "        capActionRow.addView(btnCaptureAddCircle, b3);\n"
+                      + CLEAR_CAPTURED_BUTTON
+                      + "    }\n"
+                      + CLEAR_CAPTURED_METHOD
+                      + "    private void buildKeyBindingsCard(LinearLayout parent) {", 1)
+
+    voice_anchor = """        StringBuilder sb = new StringBuilder("语音拦截包（" + oemProfile.romName + "）：");
+        int i = 0;
+        for (String p : allVoice) {
+            if (i++ > 0) sb.append(", ");
+            sb.append(p);
+        }"""
+    voice_new = """        StringBuilder sb = new StringBuilder("语音拦截包（" + oemProfile.romName + "）：");
+        Set<String> customVoicePkgs = Prefs.getCustomInterceptPackages(this);
+        int i = 0;
+        for (String p : allVoice) {
+            if (i++ > 0) sb.append(", ");
+            sb.append(p);
+            if (customVoicePkgs.contains(p)) sb.append("（已捕捉）");
+        }"""
+    if txt.count(voice_anchor) != 1:
+        fail("voice package list anchor matched %d times" % txt.count(voice_anchor))
+    txt = txt.replace(voice_anchor, voice_new, 1)
+
+    circle_anchor = """            sb.append("\\n圈选替换包（").append(oemProfile.officialCircleName).append("）：");
+            int j = 0;
+            for (String p : allCircle) {
+                if (j++ > 0) sb.append(", ");
+                sb.append(p);
+            }"""
+    circle_new = """            sb.append("\\n圈选替换包（").append(oemProfile.officialCircleName).append("）：");
+            Set<String> customCirclePkgs = Prefs.getCustomCirclePackages(this);
+            int j = 0;
+            for (String p : allCircle) {
+                if (j++ > 0) sb.append(", ");
+                sb.append(p);
+                if (customCirclePkgs.contains(p)) sb.append("（已捕捉）");
+            }"""
+    if txt.count(circle_anchor) != 1:
+        fail("circle package list anchor matched %d times" % txt.count(circle_anchor))
+    txt = txt.replace(circle_anchor, circle_new, 1)
+
+    write(path, txt)
+    print("clear-captured patches applied in MainActivity.java")
+
 
 
 SINKS_FIRST_ARG = [
@@ -716,13 +888,13 @@ def main():
     print("generated Lang.java: en=%d vi=%d entries" % (len(en), len(vi)))
 
     # 2. Version + update-checker fork repoint
-    manifest = manifest.replace('android:versionCode="197"', 'android:versionCode="199"')
+    manifest = manifest.replace('android:versionCode="197"', 'android:versionCode="200"')
     manifest = manifest.replace('android:versionName="1.9.7"', 'android:versionName="1.9.7-envi"')
     write(manifest_path, manifest)
 
     appmeta = os.path.join(ROOT, "src/com/gvoice/air/core/AppMeta.java")
     patch_file(appmeta, replace_once('VERSION_NAME = "1.9.7"', 'VERSION_NAME = "1.9.7-envi"'))
-    patch_file(appmeta, replace_once("VERSION_CODE = 197", "VERSION_CODE = 199"))
+    patch_file(appmeta, replace_once("VERSION_CODE = 197", "VERSION_CODE = 200"))
     patch_file(appmeta, replace_once('GITHUB_OWNER = "ken-0819"', 'GITHUB_OWNER = "xcloudx12345"'))
 
     checker = os.path.join(ROOT, "src/com/gvoice/air/core/UpdateChecker.java")
@@ -773,7 +945,9 @@ def main():
 
     # 5b. Layout guards for longer EN/VI text + fixed CI keystore
     apply_layout_patches()
+    apply_clear_captured_patches()
     write_ci_keystore()
+    write_donate_qr()
 
     # 6. Wrap display sinks in every app source file + add Lang import
     total_wrapped = 0
@@ -838,7 +1012,7 @@ def main():
     print("remaining CJK string literals by file (detection keywords / logs / comments in code):")
     for k in sorted(remaining):
         print("  %s: %d" % (k, remaining[k]))
-    print("i18n applied OK: version 1.9.7-envi (199), default language English")
+    print("i18n applied OK: version 1.9.7-envi (200), default language English")
 
 
 if __name__ == "__main__":
