@@ -2,7 +2,7 @@
 
 <img src="docs/icon.svg" width="96" alt="GVoice Air icon">
 
-# GVoice Air — English / Tiếng Việt fork
+# GVoice Air — English / Tiếng Việt
 
 **[English](#english) | [Tiếng Việt](#tiếng-việt)**
 
