@@ -14,7 +14,7 @@ Design:
   at the top of the Settings page; switching rebuilds the UI immediately.
 - Default language: English. Choice persists in SharedPreferences.
 - Repoints the update checker at this fork and bumps version to
-  1.9.10-envi (versionCode 205).
+  1.9.10-envi (versionCode 206).
 - Replaces the donate QR resource with the fork owner's MoMo / VietQR
   image (tools/donate_qr.b64, sha256-verified) as
   res/drawable-nodpi/donate_qr_combined.jpg, removing the upstream
@@ -60,6 +60,16 @@ Design:
   320ms, 500ms timeout launch-anyway, and the Google default-assistant
   hot-switch is prepared in parallel during the wait. Typical launch
   <=350ms from intercept, worst ~500ms, fast path ~30-70ms.
+  Code 206 root fix for the device-logged ~5.2s launch stall on 204
+  (window gone +91..207ms, launch +5202..5378ms): elapsed was
+  captured before isOemWindowVisible(), so ~5.05s sat inside that
+  call -- win.getRoot() node query into the voiceassist process
+  being force-stopped, blocking the main thread until the
+  accessibility interaction timeout. The wait now tracks the
+  intercepted window by id (event/scan windowId) and polls
+  getWindows() only (system-server side, no getRoot anywhere in
+  the poll) on a dedicated thread, with an independent 500ms
+  main-handler deadline; launch is claimed exactly once.
 - Layout guards for longer EN/VI text: status pills are capped at 56% of
   screen width and wrap to 2 lines so row labels keep ~40%+; grid/icon/
   segment buttons wrap to 2 lines instead of ellipsizing on one line.
@@ -1555,8 +1565,29 @@ def apply_oem_blur_wait_patches():
     anchor = "    private volatile long lastWindowScanAtMs = 0L;"
     if txt.count(anchor) != 1:
         fail("oem-wait field anchor matched %d times" % txt.count(anchor))
-    txt = txt.replace(anchor, anchor + "\n    private int oemWaitGen = 0;"
-            + "\n    private volatile String oemBlockDesc = \"\";", 1)
+    txt = txt.replace(anchor, anchor + "\n    private volatile int oemWaitGen = 0;"
+            + "\n    private volatile String oemBlockDesc = \"\";"
+            + "\n    private volatile int pendingOemWindowId = -1;"
+            + "\n    private volatile Handler oemWaitHandler = null;", 1)
+
+    # capture the intercepted window id at both trigger sites so the
+    # wait poll can track it by id and never call win.getRoot()
+    # (node query into the force-stopping OEM process blocks ~5s).
+    wid_old = "        foregroundPkg = pkg;"
+    if txt.count(wid_old) != 1:
+        fail("oem-wait event windowId anchor matched %d times" % txt.count(wid_old))
+    txt = txt.replace(wid_old, wid_old
+            + "\n        pendingOemWindowId = event.getWindowId();", 1)
+    wid_old = 'if (tryInterceptDomesticCircleToGoogle(winPkg, winTitle, root, "圈选浮层")) {'
+    if txt.count(wid_old) != 1:
+        fail("oem-wait scan circle windowId anchor matched %d times" % txt.count(wid_old))
+    txt = txt.replace(wid_old,
+            "pendingOemWindowId = win.getId();\n                    " + wid_old, 1)
+    wid_old = 'tryInterceptDomesticAssistant(winPkg, winTitle, "语音浮层");'
+    if txt.count(wid_old) != 1:
+        fail("oem-wait scan voice windowId anchor matched %d times" % txt.count(wid_old))
+    txt = txt.replace(wid_old,
+            "pendingOemWindowId = win.getId();\n                    " + wid_old, 1)
 
     # circle path: async force-stop + fixed 180/260ms -> event wait
     old = """        // 2. 安全范围内可 force-stop 独立识屏进程以瞬间消除残影（严禁强杀 smartshot/aiengine）
@@ -1662,19 +1693,52 @@ def apply_oem_blur_wait_patches():
         return false;
     }
 
-    // 1.9.10 (code 205 speed pass): launch the replacement AI only
-    // after the intercepted OEM window is actually gone (poll 16ms
-    // starting immediately, 30ms blur settle, 500ms timeout
-    // launch-anyway). A guarded second BACK (>=200ms) and one
-    // force-stop retry (>=320ms) fire only while the window is still
-    // covering the screen, re-checked immediately beforehand, so
-    // neither can hit the user's underlying app after XiaoAI has
-    // already disappeared. The Google default-assistant hot-switch
-    // is prepared in parallel on bgExec so it overlaps the wait.
+    // 1.9.10 code 206: launch the replacement AI only after the
+    // intercepted OEM window is actually gone -- tracked BY WINDOW
+    // ID, polling getWindows() (system-server side) on a dedicated
+    // thread, NEVER win.getRoot(). Device log on 204 proved why:
+    // window-gone logged at +91..207ms (elapsed captured before the
+    // visibility check) yet launch total was +5202..5378ms, i.e.
+    // ~5.05s inside isOemWindowVisible() -- the getRoot() node
+    // query into the voiceassist process being force-stopped blocks
+    // until the accessibility interaction timeout, on the main
+    // thread, so even a deadline runnable could not fire. Poll
+    // 16ms, 30ms blur settle, guarded second BACK >=200ms,
+    // force-stop retry >=320ms, and an independent 500ms deadline
+    // on the main handler launches anyway; claimOemLaunch makes
+    // gone-path vs deadline fire exactly once. The Google
+    // default-assistant hot-switch is prepared in parallel on
+    // bgExec so it overlaps the wait.
+    private Handler oemWaitHandler() {
+        Handler h = oemWaitHandler;
+        if (h == null) {
+            synchronized (this) {
+                h = oemWaitHandler;
+                if (h == null) {
+                    android.os.HandlerThread t =
+                            new android.os.HandlerThread("gvoice-oem-wait");
+                    t.setDaemon(true);
+                    t.start();
+                    h = new Handler(t.getLooper());
+                    oemWaitHandler = h;
+                }
+            }
+        }
+        return h;
+    }
+
+    private synchronized boolean claimOemLaunch(int gen) {
+        if (gen != oemWaitGen) return false;
+        oemWaitGen++;
+        return true;
+    }
+
     private void launchAfterOemWindowGone(String oemPkg, String targetId,
                                           String sourceLabel, boolean forceStopQueued, long t0) {
         final int gen = ++oemWaitGen;
+        final int oemWindowId = pendingOemWindowId;
         LogStore.info("[拦截时序] BACK已发,等待OEM窗口消失 pkg=" + oemPkg
+                + " winId=" + oemWindowId
                 + " target=" + targetId + " forceStop=" + (forceStopQueued ? "queued" : "none"));
         if (Prefs.TARGET_CTS.equals(targetId) || Prefs.TARGET_GOOGLE_VOICE.equals(targetId)) {
             try {
@@ -1689,62 +1753,71 @@ def apply_oem_blur_wait_patches():
                 });
             } catch (Throwable ignored) {}
         }
-        handler.post(() -> pollOemWindowGone(gen, oemPkg, targetId,
+        // independent deadline: fires even if the poll thread were
+        // ever stuck in a binder call
+        handler.postDelayed(() -> {
+            if (!claimOemLaunch(gen)) return;
+            LogStore.warn("[拦截时序] 等待OEM窗口消失超时 pkg=" + oemPkg
+                    + " winId=" + oemWindowId
+                    + " +" + (SystemClock.uptimeMillis() - t0)
+                    + "ms,仍启动 " + targetId + " reason=timeout blocking=" + oemBlockDesc);
+            GoogleTriggerEngine.triggerTargetAsync(this, targetId, sourceLabel, true, null);
+        }, 500L);
+        oemWaitHandler().post(() -> pollOemWindowGone(gen, oemPkg, oemWindowId, targetId,
                 sourceLabel, forceStopQueued, t0, false, false));
     }
 
-    private void pollOemWindowGone(int gen, String oemPkg, String targetId,
+    private void pollOemWindowGone(int gen, String oemPkg, int oemWindowId, String targetId,
                                    String sourceLabel, boolean forceStopQueued, long t0,
                                    boolean secondBackDone, boolean reForceStopDone) {
         if (gen != oemWaitGen) return;
-        long elapsed = SystemClock.uptimeMillis() - t0;
-        if (!isOemWindowVisible(oemPkg, elapsed)) {
-            LogStore.info("[拦截时序] OEM窗口已消失 pkg=" + oemPkg + " +" + elapsed
+        long checkStart = SystemClock.uptimeMillis();
+        boolean visible = isOemWindowVisible(oemPkg, oemWindowId, checkStart - t0);
+        long nowMs = SystemClock.uptimeMillis();
+        long elapsed = nowMs - t0;
+        if (!visible) {
+            LogStore.info("[拦截时序] OEM窗口已消失 pkg=" + oemPkg + " winId=" + oemWindowId
+                    + " +" + elapsed + "ms check=" + (nowMs - checkStart)
                     + "ms, settle 30ms后启动 " + targetId);
             handler.postDelayed(() -> {
-                if (gen != oemWaitGen) return;
+                if (!claimOemLaunch(gen)) return;
                 LogStore.info("[拦截时序] 启动 target=" + targetId + " reason=window-gone"
                         + " 总等待+" + (SystemClock.uptimeMillis() - t0) + "ms");
                 GoogleTriggerEngine.triggerTargetAsync(this, targetId, sourceLabel, true, null);
             }, 30L);
             return;
         }
-        if (elapsed >= 500L) {
-            LogStore.warn("[拦截时序] 等待OEM窗口消失超时 pkg=" + oemPkg + " +" + elapsed
-                    + "ms,仍启动 " + targetId + " reason=timeout blocking=" + oemBlockDesc);
-            GoogleTriggerEngine.triggerTargetAsync(this, targetId, sourceLabel, true, null);
-            return;
-        }
-        if (!secondBackDone && elapsed >= 200L && isOemWindowVisible(oemPkg, elapsed)) {
+        if (elapsed >= 500L) return; // main-handler deadline launches
+        if (!secondBackDone && elapsed >= 200L
+                && isOemWindowVisible(oemPkg, oemWindowId, elapsed)) {
             secondBackDone = true;
             try { performGlobalAction(GLOBAL_ACTION_BACK); } catch (Throwable ignored) {}
             LogStore.info("[拦截时序] OEM窗口仍在,补发BACK pkg=" + oemPkg + " +" + elapsed + "ms");
         }
         if (!reForceStopDone && elapsed >= 320L && forceStopQueued
-                && isOemWindowVisible(oemPkg, elapsed)) {
+                && isOemWindowVisible(oemPkg, oemWindowId, elapsed)) {
             reForceStopDone = true;
             forceStopOemPackage(oemPkg, t0, "重试", true);
         }
         final boolean sb = secondBackDone;
         final boolean rf = reForceStopDone;
-        handler.postDelayed(() -> pollOemWindowGone(gen, oemPkg, targetId,
+        oemWaitHandler().postDelayed(() -> pollOemWindowGone(gen, oemPkg, oemWindowId, targetId,
                 sourceLabel, forceStopQueued, t0, sb, rf), 16L);
     }
 
-    // True only while a window of pkg is actually covering the
-    // screen: active, or large (>=50% width, >=33% height) and not
-    // behind the active window. Inactive / behind-the-app / small
-    // roots voiceassist keeps in getWindows() after dismissal do not
-    // count (code 204 counted any >=48px root, so the wait could run
-    // to timeout for a window covering nothing -- device verdict:
-    // too slow). Bounds/layer/type pre-filter runs before getRoot()
-    // so each 16ms poll does as few IPCs as possible. The
-    // foregroundPkg fallback (retrieve-windows flag off) is stale-
-    // prone, so it is only trusted for the first 300ms.
-    private boolean isOemWindowVisible(String pkg, long elapsedMs) {
+    // True only while the intercepted window (by id) is still in
+    // getWindows() AND actually covering the screen: active, or
+    // large (>=50% width, >=33% height) and not behind the active
+    // window. NO getRoot() anywhere here: a node query into the
+    // OEM process being force-stopped blocks ~5s (device log,
+    // code 204/205). getWindows() itself is system-server side.
+    // Unknown id (event without windowId): foregroundPkg fallback,
+    // trusted 300ms max, then treated as gone; the 500ms deadline
+    // bounds every path regardless.
+    private boolean isOemWindowVisible(String pkg, int windowId, long elapsedMs) {
         try {
             List<AccessibilityWindowInfo> windows = getWindows();
-            if (windows != null && !windows.isEmpty()) {
+            if (windows != null && !windows.isEmpty() && windowId > 0) {
                 int screenW = getResources().getDisplayMetrics().widthPixels;
                 int screenH = getResources().getDisplayMetrics().heightPixels;
                 int activeLayer = Integer.MIN_VALUE;
@@ -1755,41 +1828,35 @@ def apply_oem_blur_wait_patches():
                 }
                 Rect bounds = new Rect();
                 for (AccessibilityWindowInfo win : windows) {
-                    if (win == null) continue;
+                    if (win == null || win.getId() != windowId) continue;
                     int wType = win.getType();
                     if (wType != AccessibilityWindowInfo.TYPE_APPLICATION
                             && wType != AccessibilityWindowInfo.TYPE_SYSTEM) {
-                        continue;
+                        oemBlockDesc = "";
+                        return false;
                     }
                     boolean active = win.isActive();
                     try {
                         win.getBoundsInScreen(bounds);
                     } catch (Throwable ignored) {
-                        continue;
+                        oemBlockDesc = "";
+                        return false;
                     }
                     boolean large = bounds.width() * 2 >= screenW
                             && bounds.height() * 3 >= screenH;
-                    if (!active && !large) continue;
-                    if (!active && win.getLayer() < activeLayer) continue;
-                    AccessibilityNodeInfo root = null;
-                    try {
-                        root = win.getRoot();
-                        if (root != null && root.getPackageName() != null
-                                && pkg.equals(root.getPackageName().toString())) {
-                            oemBlockDesc = pkg + " bounds=" + bounds
-                                    + " layer=" + win.getLayer()
-                                    + " active=" + active
-                                    + " focused=" + win.isFocused()
-                                    + " type=" + wType;
-                            return true;
-                        }
-                    } catch (Throwable ignored) {
-                    } finally {
-                        recycleQuietly(root);
+                    if (!active && (!large || win.getLayer() < activeLayer)) {
+                        oemBlockDesc = "";
+                        return false;
                     }
+                    oemBlockDesc = pkg + " winId=" + windowId + " bounds=" + bounds
+                            + " layer=" + win.getLayer()
+                            + " active=" + active
+                            + " focused=" + win.isFocused()
+                            + " type=" + wType;
+                    return true;
                 }
                 oemBlockDesc = "";
-                return false;
+                return false; // window id no longer present: gone
             }
         } catch (Throwable ignored) {}
         if (pkg.equals(foregroundPkg) && elapsedMs < 300L) {
@@ -1998,7 +2065,7 @@ def main():
     print("generated Lang.java: en=%d vi=%d entries" % (len(en), len(vi)))
 
     # 2. Version + update-checker fork repoint
-    manifest = manifest.replace('android:versionCode="197"', 'android:versionCode="205"')
+    manifest = manifest.replace('android:versionCode="197"', 'android:versionCode="206"')
     manifest = manifest.replace('android:versionName="1.9.7"', 'android:versionName="1.9.10-envi"')
     write(manifest_path, manifest)
 
@@ -2126,7 +2193,7 @@ def main():
     print("remaining CJK string literals by file (detection keywords / logs / comments in code):")
     for k in sorted(remaining):
         print("  %s: %d" % (k, remaining[k]))
-    print("i18n applied OK: version 1.9.10-envi (205), default language English")
+    print("i18n applied OK: version 1.9.10-envi (206), default language English")
 
 
 if __name__ == "__main__":
