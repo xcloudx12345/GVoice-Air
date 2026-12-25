@@ -47,7 +47,7 @@ jobs:
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: GVoice-Air-1.9.7-envi
+          name: GVoice-Air-1.9.8-envi
           path: dist/*.apk
           if-no-files-found: error
 
@@ -55,23 +55,25 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="en-vi-v1.9.7"
+          TAG="en-vi-v1.9.8"
           cat > /tmp/release-notes.md <<'EOF'
-          ## GVoice Air 1.9.7 — English / Tiếng Việt build
+          ## GVoice Air 1.9.8-envi — English / Tiếng Việt
 
-          Fork build of upstream GVoice Air v1.9.7 with an in-app language menu.
+          English/Tiếng Việt fork based on upstream GVoice Air v1.9.7, with an in-app language menu.
 
+          - **New in 1.9.8:** built-in intercept packages can now be deleted too (**Settings → Manage intercept packages**). **Reset default packages** brings them back while keeping captured packages.
+          - **Mới ở 1.9.8:** xóa được cả gói chặn mặc định (**Cài đặt → Quản lý gói chặn**). **Khôi phục gói mặc định** đưa chúng quay lại và giữ nguyên gói đã bắt.
           - **Language menu:** open the **Settings** tab; the **Language / Ngôn ngữ** card at the top switches the interface between **English** (default) and **Tiếng Việt** instantly, and your choice is remembered.
           - OEM assistant detection keywords (such as 小爱同学) intentionally stay in Chinese so interception of the stock assistant (XiaoAI, Bixby-style OEM assistants, etc.) keeps working in both languages.
           - Update checks in this build point to this fork instead of upstream.
-          - Signed with a CI-generated test key: if you installed the original upstream APK, uninstall it first, then install this one (different signature).
+          - Signed with the fork's fixed public test key. It installs over 1.9.7-envi and keeps settings/permissions. If the original upstream APK is installed, uninstall it first because the signature is different.
           EOF
           if gh release view "$TAG" > /dev/null 2>&1; then
             gh release upload "$TAG" dist/*.apk --clobber
-            gh release edit "$TAG" --title "GVoice Air 1.9.7 (English / Tiếng Việt)" --notes-file /tmp/release-notes.md
+            gh release edit "$TAG" --title "GVoice Air 1.9.8 (English / Tiếng Việt)" --notes-file /tmp/release-notes.md
           else
             gh release create "$TAG" dist/*.apk \
-              --title "GVoice Air 1.9.7 (English / Tiếng Việt)" \
+              --title "GVoice Air 1.9.8 (English / Tiếng Việt)" \
               --notes-file /tmp/release-notes.md
           fi
           gh release view "$TAG" --json url,assets
