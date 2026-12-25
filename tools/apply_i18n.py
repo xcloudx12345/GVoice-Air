@@ -14,9 +14,17 @@ Design:
   at the top of the Settings page; switching rebuilds the UI immediately.
 - Default language: English. Choice persists in SharedPreferences.
 - Repoints the update checker at this fork and bumps version to
-  1.9.7-envi (versionCode 198).
+  1.9.7-envi (versionCode 199).
+- Layout guards for longer EN/VI text: status pills are capped at 56% of
+  screen width and wrap to 2 lines so row labels keep ~40%+; grid/icon/
+  segment buttons wrap to 2 lines instead of ellipsizing on one line.
+- Writes a fixed CI test keystore (scripts/gvoice-air.jks, alias
+  gvoiceair / pass gvoiceairpass, matching build.sh) so every CI build
+  shares one signature and installs over the previous CI build. This is a
+  public test key for this personal fork, not a release signing key.
 - Writes res/values (en), res/values-en and res/values-vi strings.
 """
+import base64
 import json
 import os
 import re
@@ -47,6 +55,71 @@ EXTRA_ENTRIES = {
         "vi": "Bản fork dựa trên GVoice Air v1.9.7 gốc; kiểm tra cập nhật đã trỏ về fork này.",
     },
 }
+
+# Fixed CI test keystore (PKCS12, alias "gvoiceair", password
+# "gvoiceairpass" as expected by build.sh). Public test key for this
+# personal fork only; it exists so consecutive CI builds share one
+# signature and can install over each other.
+KEYSTORE_B64 = (
+    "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"
+    "bA1llT+DQ9oBaAICJxA="
+)
+
+
+def write_ci_keystore():
+    path = os.path.join(ROOT, "scripts", "gvoice-air.jks")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "wb") as f:
+        f.write(base64.b64decode(KEYSTORE_B64))
+    print("wrote fixed CI test keystore:", os.path.relpath(path, ROOT))
+
 
 SINKS_FIRST_ARG = [
     "setText", "setHint", "setTitle", "setMessage",
@@ -451,6 +524,182 @@ CHANGELOG_REPLACEMENT = '''    private static final List<Release> RELEASES = Arr
     );'''
 
 
+# --- Layout guards -------------------------------------------------------
+# EN/VI strings are far longer than the Chinese originals. The stock rows
+# give the label weight=1 and let the status pill wrap_content without any
+# cap, so a long pill squeezed the label into a one-character column
+# (device screenshot 2026-12-25). These patches cap pills, let badges and
+# buttons wrap to two lines, and keep labels at ~40%+ of the row. Every
+# anchor must match exactly once or the build fails loudly.
+LAYOUT_PATCHES_MAIN = [
+    # addStatusRow: label keeps >=~40%, pill capped at 56% screen, wraps.
+    (
+        """        TextView left = new TextView(this);
+        left.setText(label);
+        left.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
+        left.setTextColor(theme.textPrimary);
+        row.addView(left, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+        TextView right = new TextView(this);
+        right.setText(initialVal);
+        right.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
+        right.setTypeface(Typeface.DEFAULT_BOLD);
+        right.setPadding(dp(9), dp(3), dp(9), dp(3));
+        row.addView(right);""",
+        """        TextView left = new TextView(this);
+        left.setText(label);
+        left.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
+        left.setTextColor(theme.textPrimary);
+        left.setMaxLines(2);
+        left.setEllipsize(TextUtils.TruncateAt.END);
+        LinearLayout.LayoutParams leftLp = new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        leftLp.rightMargin = dp(8);
+        row.addView(left, leftLp);
+
+        TextView right = new TextView(this);
+        right.setText(initialVal);
+        right.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
+        right.setTypeface(Typeface.DEFAULT_BOLD);
+        right.setGravity(Gravity.CENTER);
+        right.setMaxLines(2);
+        right.setEllipsize(TextUtils.TruncateAt.END);
+        right.setMaxWidth((int) (getResources().getDisplayMetrics().widthPixels * 0.56f));
+        right.setPadding(dp(9), dp(3), dp(9), dp(3));
+        row.addView(right);""",
+    ),
+    # Grid/action buttons: two lines instead of one-line ellipsis.
+    (
+        """        btn.setGravity(Gravity.CENTER);
+        btn.setSingleLine(true);
+        btn.setEllipsize(TextUtils.TruncateAt.END);
+        btn.setPadding(dp(10), 0, dp(10), 0);""",
+        """        btn.setGravity(Gravity.CENTER);
+        btn.setSingleLine(false);
+        btn.setMaxLines(2);
+        btn.setEllipsize(TextUtils.TruncateAt.END);
+        btn.setPadding(dp(8), 0, dp(8), 0);""",
+    ),
+    (
+        """    private TextView makeGridActionButton(String text, boolean primary) {
+        TextView btn = makeActionButton(text, primary);
+        btn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
+        return btn;
+    }""",
+        """    private TextView makeGridActionButton(String text, boolean primary) {
+        TextView btn = makeActionButton(text, primary);
+        btn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
+        return btn;
+    }""",
+    ),
+    # Icon action button label: wrap to two lines.
+    (
+        """        tv.setTextColor(fg);
+        tv.setSingleLine(true);
+        tv.setEllipsize(TextUtils.TruncateAt.END);
+        box.addView(tv);""",
+        """        tv.setTextColor(fg);
+        tv.setSingleLine(false);
+        tv.setMaxLines(2);
+        tv.setEllipsize(TextUtils.TruncateAt.END);
+        box.addView(tv);""",
+    ),
+    # Trailing icon button label: wrap to two lines.
+    (
+        """        tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
+        tv.setTypeface(Typeface.DEFAULT_BOLD);
+        tv.setTextColor(theme.textPrimary);
+        tv.setSingleLine(true);
+        tv.setEllipsize(TextUtils.TruncateAt.END);
+        box.addView(tv);""",
+        """        tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
+        tv.setTypeface(Typeface.DEFAULT_BOLD);
+        tv.setTextColor(theme.textPrimary);
+        tv.setSingleLine(false);
+        tv.setMaxLines(2);
+        tv.setEllipsize(TextUtils.TruncateAt.END);
+        box.addView(tv);""",
+    ),
+    # Glass card title: cap at two lines next to the header action pill.
+    (
+        """            tvTitle.setTextColor(theme.textPrimary);
+            headRow.addView(tvTitle, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));""",
+        """            tvTitle.setTextColor(theme.textPrimary);
+            tvTitle.setMaxLines(2);
+            tvTitle.setEllipsize(TextUtils.TruncateAt.END);
+            headRow.addView(tvTitle, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));""",
+    ),
+    # Glass card header action pill: cap width so it cannot squeeze title.
+    (
+        """                actTv.setTextColor(theme.textSecondary);
+                act.addView(actTv);""",
+        """                actTv.setTextColor(theme.textSecondary);
+                actTv.setSingleLine(true);
+                actTv.setEllipsize(TextUtils.TruncateAt.END);
+                actTv.setMaxWidth((int) (getResources().getDisplayMetrics().widthPixels * 0.42f));
+                act.addView(actTv);""",
+    ),
+    # Root card badge: cap + wrap.
+    (
+        """        rootBadgeTv.setPadding(dp(9), dp(3.5f), dp(9), dp(3.5f));
+        headRow.addView(rootBadgeTv);""",
+        """        rootBadgeTv.setPadding(dp(9), dp(3.5f), dp(9), dp(3.5f));
+        rootBadgeTv.setGravity(Gravity.CENTER);
+        rootBadgeTv.setMaxLines(2);
+        rootBadgeTv.setEllipsize(TextUtils.TruncateAt.END);
+        rootBadgeTv.setMaxWidth((int) (getResources().getDisplayMetrics().widthPixels * 0.45f));
+        headRow.addView(rootBadgeTv);""",
+    ),
+    # Hero model badge: cap + ellipsize so the label keeps its space.
+    (
+        """        heroModelValueBadge.setPadding(dp(10), dp(3.5f), dp(10), dp(3.5f));""",
+        """        heroModelValueBadge.setPadding(dp(10), dp(3.5f), dp(10), dp(3.5f));
+        heroModelValueBadge.setSingleLine(true);
+        heroModelValueBadge.setEllipsize(TextUtils.TruncateAt.END);
+        heroModelValueBadge.setMaxWidth((int) (getResources().getDisplayMetrics().widthPixels * 0.5f));""",
+    ),
+]
+
+LAYOUT_PATCHES_GLASS = [
+    # Pill segment labels: wrap to two lines inside the equal-width cell.
+    (
+        """                tv.setGravity(Gravity.CENTER);
+                tv.setSingleLine(true);
+                tv.setTypeface(Typeface.DEFAULT_BOLD);""",
+        """                tv.setGravity(Gravity.CENTER);
+                tv.setSingleLine(false);
+                tv.setMaxLines(2);
+                tv.setEllipsize(android.text.TextUtils.TruncateAt.END);
+                tv.setPadding(dp(ctx, 6), 0, dp(ctx, 6), 0);
+                tv.setTypeface(Typeface.DEFAULT_BOLD);""",
+    ),
+]
+
+
+def apply_layout_patches():
+    jobs = [
+        (os.path.join(ROOT, "src/com/gvoice/air/MainActivity.java"), LAYOUT_PATCHES_MAIN),
+        (os.path.join(ROOT, "src/com/gvoice/air/ui/GlassUiKit.java"), LAYOUT_PATCHES_GLASS),
+    ]
+    total = 0
+    for path, patches in jobs:
+        txt = read(path)
+        for anchor, replacement in patches:
+            if replacement in txt:
+                total += 1
+                continue
+            n = txt.count(anchor)
+            if n != 1:
+                fail("layout patch anchor matched %d times (want 1) in %s: %r"
+                     % (n, os.path.relpath(path, ROOT), anchor.splitlines()[0]))
+            txt = txt.replace(anchor, replacement, 1)
+            total += 1
+        write(path, txt)
+        print("layout patches applied in %s: %d" % (os.path.relpath(path, ROOT), len(patches)))
+    print("total layout patches:", total)
+    return total
+
+
 def main():
     en, vi = load_maps()
 
@@ -467,13 +716,13 @@ def main():
     print("generated Lang.java: en=%d vi=%d entries" % (len(en), len(vi)))
 
     # 2. Version + update-checker fork repoint
-    manifest = manifest.replace('android:versionCode="197"', 'android:versionCode="198"')
+    manifest = manifest.replace('android:versionCode="197"', 'android:versionCode="199"')
     manifest = manifest.replace('android:versionName="1.9.7"', 'android:versionName="1.9.7-envi"')
     write(manifest_path, manifest)
 
     appmeta = os.path.join(ROOT, "src/com/gvoice/air/core/AppMeta.java")
     patch_file(appmeta, replace_once('VERSION_NAME = "1.9.7"', 'VERSION_NAME = "1.9.7-envi"'))
-    patch_file(appmeta, replace_once("VERSION_CODE = 197", "VERSION_CODE = 198"))
+    patch_file(appmeta, replace_once("VERSION_CODE = 197", "VERSION_CODE = 199"))
     patch_file(appmeta, replace_once('GITHUB_OWNER = "ken-0819"', 'GITHUB_OWNER = "xcloudx12345"'))
 
     checker = os.path.join(ROOT, "src/com/gvoice/air/core/UpdateChecker.java")
@@ -521,6 +770,10 @@ def main():
         txt = txt.replace(method_anchor, LANGUAGE_CARD_METHOD + method_anchor, 1)
         return txt
     patch_file(main_activity, add_language_card)
+
+    # 5b. Layout guards for longer EN/VI text + fixed CI keystore
+    apply_layout_patches()
+    write_ci_keystore()
 
     # 6. Wrap display sinks in every app source file + add Lang import
     total_wrapped = 0
@@ -585,7 +838,7 @@ def main():
     print("remaining CJK string literals by file (detection keywords / logs / comments in code):")
     for k in sorted(remaining):
         print("  %s: %d" % (k, remaining[k]))
-    print("i18n applied OK: version 1.9.7-envi (198), default language English")
+    print("i18n applied OK: version 1.9.7-envi (199), default language English")
 
 
 if __name__ == "__main__":

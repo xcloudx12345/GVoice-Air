@@ -1,1 +1,3050 @@
-{" -> 已自动拉回无障碍 ✓":{"en":" -> accessibility auto-restored ✓","vi":" -> đã tự động khôi phục trợ năng ✓"}," -> 自动拉回未稳定":{"en":" -> auto-restore not yet stable","vi":" -> tự động khôi phục chưa ổn định"}," [已就绪]":{"en":" [Ready]","vi":" [Sẵn sàng]"}," [未安装]":{"en":" [Not installed]","vi":" [Chưa cài]"}," · Android 8–17 全品牌适配 · Root / 免 Root 双模":{"en":" · Android 8–17, all brands · Root / no-Root dual mode","vi":" · Android 8–17, mọi hãng · hai chế độ Root / không Root"}," · ECM/BAL 全适配)":{"en":" · ECM/BAL fully supported)","vi":" · hỗ trợ đầy đủ ECM/BAL)"}," · Role/手势适配)":{"en":" · Role/gesture adapted)","vi":" · đã thích ứng Role/cử chỉ)"}," · Root电源键直通中":{"en":" · Root power-key passthrough active","vi":" · Phím nguồn Root đang truyền trực tiếp"}," · 受限设置适配)":{"en":" · restricted-settings adapted)","vi":" · đã thích ứng cài đặt bị hạn chế)"}," · 后台保活运行中":{"en":" · Background keep-alive running","vi":" · Giữ hoạt động nền đang chạy"}," · 唤醒词「":{"en":" · wake phrase “","vi":" · cụm từ đánh thức “"}," · 持久直写 ✓":{"en":" · Persistent direct write ✓","vi":" · Ghi trực tiếp bền vững ✓"}," · 暂无发布":{"en":" · No releases yet","vi":" · Chưa có bản phát hành"}," · 最近任务已隐身":{"en":" · Hidden from Recents","vi":" · Đã ẩn khỏi màn hình gần đây"}," · 经典兼容模式)":{"en":" · classic compatibility mode)","vi":" · chế độ tương thích cổ điển)"}," · 自动检测 GitHub Releases":{"en":" · Auto-checks GitHub Releases","vi":" · Tự kiểm tra GitHub Releases"}," · 适配 ":{"en":" · Adapted for ","vi":" · Thích ứng với "}," 个 AI 模型，长按模型胶囊可直接试唤。":{"en":" AI models on this device. Long-press a model chip to try invoking it.","vi":" mô hình AI trên máy này. Nhấn giữ thẻ mô hình để thử gọi."}," 个包）":{"en":" package(s))","vi":" gói)"}," 个包，随时可一键恢复）":{"en":" package(s), restorable anytime with one tap)","vi":" gói, có thể khôi phục một chạm bất cứ lúc nào)"}," 个官方组件）":{"en":" official component(s))","vi":" thành phần chính hãng)"}," 包":{"en":" package detected","vi":" có thể đóng băng an toàn"}," 安全推荐":{"en":" safe pick","vi":" lựa chọn an toàn"}," 已更新至 v":{"en":" updated to v","vi":" đã cập nhật lên v"}," 息屏快捷启动/快拍/切歌":{"en":"'s screen-off quick launch / quick capture / track skip","vi":": khởi động nhanh / chụp nhanh / chuyển bài"}," 成功 (":{"en":" succeeded (","vi":" thành công ("}," 推荐 · 零冲突":{"en":" recommended · zero conflict","vi":" nên dùng · không xung đột"}," 未占用短按同时按音量±，短按 0 延迟":{"en":" doesn't use short-press Volume ± together; short press has 0 delay","vi":" không chiếm thao tác nhấn ngắn đồng thời Âm lượng ±, nhấn ngắn không có độ trễ"}," 未声明系统助理接口且本机未安装 Google App（建议切回「直唤默认 AI」走底层电源键直通）":{"en":" does not declare a system-assistant interface and Google App is not installed on this device (switch back to “Wake default AI directly” to use low-level power-key passthrough)","vi":" không khai báo giao diện trợ lý hệ thống và máy chưa cài Google App (nên chuyển lại “Gọi trực tiếp AI mặc định” để dùng phím nguồn xuyên thẳng ở tầng thấp)"}," 未成功 (":{"en":" failed (","vi":" thất bại ("}," 条":{"en":" entries","vi":" mục"}," 次强行撤回无障碍，已暂停自动拉回避免循环；请检查 Android 17「高级保护」或厂商安全中心拦截":{"en":" times within 15 seconds, so auto-restore is paused to avoid a loop; check Android 17 'Advanced Protection' or your manufacturer's security center for blocking","vi":" lần trong 15 giây, nên đã tạm dừng tự động khôi phục để tránh vòng lặp; hãy kiểm tra 'Bảo vệ nâng cao' của Android 17 hoặc trung tâm bảo mật của hãng máy xem có chặn không"}," 稳定开启 ✓":{"en":" and stable ✓","vi":" và ổn định ✓"}," 稳定连接":{"en":" and stable","vi":" và ổn định"}," 零冲突默认按键与时长 (480ms / 280ms)":{"en":" (480ms / 280ms)","vi":" cùng thời gian (480ms / 280ms)"}," 项":{"en":" item(s)","vi":" mục"},"(Root 下临时覆写为 Google)":{"en":" (temporarily overridden to Google under Root)","vi":" (tạm ghi đè thành Google khi dùng Root)"},"(Root兜底)=OK; ":{"en":" (Root fallback)=OK; ","vi":" (dự phòng Root)=OK; "},"(Shizuku兜底)=OK; ":{"en":" (Shizuku fallback)=OK; ","vi":" (dự phòng Shizuku)=OK; "},") -> 切换谷歌圈选":{"en":") -> switching to Google Circle to Search","vi":") -> chuyển sang Khoanh tròn để tìm kiếm của Google"},") -> 转接 ":{"en":") -> handing off to ","vi":") -> chuyển sang "},") 异常: ":{"en":"): ","vi":"): "},")未命中: ":{"en":") not confirmed: ","vi":") chưa khớp: "},")，请切到「设置」页看诊断日志":{"en":"), switch to the “Settings” tab to see the diagnostic log","vi":"), hãy chuyển sang thẻ “Cài đặt” để xem nhật ký chẩn đoán"},"0 条":{"en":"0 entries","vi":"0 mục"},"1. GVoice Air 为完全免费开源软件，所有功能（含 Root / 免 Root / 多 AI 唤起）均无任何限制，捐赠不会解锁任何隐藏功能或特权。\\n":{"en":"1. GVoice Air is completely free and open-source software. All features (including Root / non-Root / multiple AI wake-up options) are unrestricted, and donating does not unlock any hidden features or privileges.\\n","vi":"1. GVoice Air là phần mềm hoàn toàn miễn phí và mã nguồn mở. Mọi tính năng (gồm Root / không Root / gọi nhiều AI) đều không bị giới hạn, và quyên góp không mở khóa bất kỳ tính năng ẩn hay đặc quyền nào.\\n"},"1. 点「解锁受限设置」→ 右上角 ⋮ → 允许受限制的设置；\\n":{"en":"1. Tap “Unlock restricted settings” → ⋮ at top right → Allow restricted settings;\\n","vi":"1. Chạm “Mở khóa cài đặt bị hạn chế” → ⋮ ở góc trên bên phải → Cho phép cài đặt bị hạn chế;\\n"},"2. 捐赠完全出于您个人自愿，仅用于鼓励与支持开发者业余维护，不构成商品买卖、付费授权、定制开发或任何形式的售后义务。\\n":{"en":"2. Donations are entirely voluntary and only encourage and support the developer's spare-time maintenance. They do not constitute a sale of goods, a paid license, custom development, or any after-sales obligation.\\n","vi":"2. Quyên góp hoàn toàn do bạn tự nguyện, chỉ nhằm khích lệ và hỗ trợ nhà phát triển duy trì trong thời gian rảnh; không cấu thành mua bán hàng hóa, cấp phép trả phí, phát triển theo yêu cầu hay bất kỳ nghĩa vụ hậu mãi nào.\\n"},"2. 点「后台不限制」设为允许后台高耗电，并在最近任务加锁。":{"en":"2. Tap “Unrestricted background”, set it to allow high background power usage, and lock the app in Recents.","vi":"2. Chạm “Không giới hạn chạy nền”, đặt cho phép dùng điện nền cao và khóa ứng dụng trong màn hình Gần đây."},"3. 捐赠款项一经支付视为无偿赠与，不支持退还；请未成年人及无独立经济来源者切勿捐赠，请理性量力而行。":{"en":"3. Once paid, a donation is deemed a gratuitous gift and is non-refundable. Minors and those without an independent income must not donate; please give rationally and within your means.","vi":"3. Khoản quyên góp sau khi thanh toán được coi là tặng cho không hoàn lại và không được hoàn tiền; trẻ vị thành niên và người không có nguồn thu nhập độc lập tuyệt đối không quyên góp, hãy cân nhắc hợp lý và trong khả năng của mình."},"A11y未连接(直开主界面); ":{"en":"A11y not connected (opening main screen directly); ","vi":"A11y chưa kết nối (mở thẳng màn hình chính); "},"A11y自动点语音=已武装(4.5s); ":{"en":"A11y auto-tap voice=armed (4.5s); ","vi":"A11y tự chạm thoại=đã sẵn sàng (4.5s); "},"AI 快捷唤起":{"en":"AI Quick Wake","vi":"Gọi nhanh AI"},"Aicy 识屏":{"en":"Aicy screen recognition (Aicy 识屏)","vi":"Nhận diện màn hình Aicy (Aicy 识屏)"},"Aicy 语音":{"en":"Aicy voice assistant","vi":"Trợ lý giọng nói Aicy"},"CSService 原生圈选 (免切助理)":{"en":"CSService native Circle to Search (no assistant switch)","vi":"Khoanh vùng tìm kiếm gốc qua CSService (không đổi trợ lý)"},"CSService 圈选 (Android 15+ UID 0)":{"en":"CSService Circle to Search (Android 15+ UID 0)","vi":"CSService Circle to Search (Android 15+ UID 0)"},"CSService 就绪：Root UID 0 通道 · 默认包 ":{"en":"CSService ready: Root UID 0 channel · default package ","vi":"CSService sẵn sàng: kênh Root UID 0 · gói mặc định "},"CSService 就绪：Shizuku UID 0 直连 · 默认包 ":{"en":"CSService ready: direct Shizuku UID 0 connection · default package ","vi":"CSService sẵn sàng: kết nối thẳng Shizuku UID 0 · gói mặc định "},"CSService 探测：当前 Android ":{"en":"CSService check: current Android ","vi":"Kiểm tra CSService: Android hiện tại "},"CSService 探测：当前 ROM 未注册 contextual_search 服务，圈选自动走 VIS + 冷启动重试":{"en":"CSService check: this ROM has no registered contextual_search service; Circle to Search will automatically use VIS + cold-start retry","vi":"Kiểm tra CSService: ROM này chưa đăng ký dịch vụ contextual_search; Khoanh vùng tìm kiếm sẽ tự dùng VIS + thử lại khi khởi động nguội"},"CSService 服务已注册（默认包 ":{"en":"CSService service registered (default package ","vi":"Dịch vụ CSService đã đăng ký (gói mặc định "},"CSService:无contextual_search服务; ":{"en":"CSService: no contextual_search service; ","vi":"CSService: không có dịch vụ contextual_search; "},"CSService:目标包为空且临时覆写失败; ":{"en":"CSService: target package empty and temporary override failed; ","vi":"CSService: gói đích trống và ghi đè tạm thời thất bại; "},"CSService:需Android15+; ":{"en":"CSService: Android 15+ required; ","vi":"CSService: cần Android 15+; "},"CSService:需UID0(当前非Root); ":{"en":"CSService: UID 0 required (currently not Root); ","vi":"CSService: cần UID 0 (hiện không phải Root); "},"CSService仅用于圈选,语音自动走VIS; ":{"en":"CSService only for Circle to Search; voice automatically uses VIS; ","vi":"CSService chỉ dùng cho Khoanh vùng tìm kiếm; thoại tự đi qua VIS; "},"ChatGPT (已就绪)":{"en":"ChatGPT (ready)","vi":"ChatGPT (sẵn sàng)"},"ChatGPT 主界面":{"en":"ChatGPT main screen","vi":"Màn hình chính ChatGPT"},"ChatGPT 导出语音入口":{"en":"ChatGPT exported voice entry point","vi":"Lối vào thoại exported của ChatGPT"},"ChatGPT 悬浮语音球":{"en":"ChatGPT floating voice orb","vi":"Bong bóng thoại nổi ChatGPT"},"ChatGPT 悬浮语音球 (Assist)":{"en":"ChatGPT floating voice orb (Assist)","vi":"Bong bóng thoại nổi ChatGPT (Assist)"},"ChatGPT 悬浮语音球 (Shizuku)":{"en":"ChatGPT floating voice orb (Shizuku)","vi":"Bong bóng thoại nổi ChatGPT (Shizuku)"},"ChatGPT 悬浮语音球 (VIS)":{"en":"ChatGPT floating voice orb (VIS)","vi":"Bong bóng thoại nổi ChatGPT (VIS)"},"ChatGPT 文字对话":{"en":"ChatGPT text chat","vi":"Trò chuyện văn bản ChatGPT"},"ChatGPT 语音":{"en":"ChatGPT Voice","vi":"Thoại ChatGPT"},"ChatGPT 语音入口":{"en":"ChatGPT voice entry point","vi":"Lối vào thoại ChatGPT"},"ChatGPT 语音对话":{"en":"ChatGPT voice chat","vi":"Trò chuyện thoại ChatGPT"},"Folax AI 助手":{"en":"Folax AI assistant","vi":"Trợ lý AI Folax"},"GVoice Air 保活运行中":{"en":"GVoice Air keep-alive running","vi":"GVoice Air đang giữ hoạt động"},"GVoice Air 快捷助手":{"en":"GVoice Air Quick Assistant","vi":"Trợ lý nhanh GVoice Air"},"GVoice Air 捕获到异常（请复制发我修复）":{"en":"GVoice Air caught an exception (please copy and send it to me for a fix)","vi":"GVoice Air đã bắt được một ngoại lệ (vui lòng sao chép và gửi cho tôi để sửa)"},"Gemini 独立应用":{"en":"Gemini app","vi":"Ứng dụng Gemini độc lập"},"Gemini 直达":{"en":"Gemini direct","vi":"Gemini trực tiếp"},"GitHub API 访问受限，正在尝试备用通道":{"en":"GitHub API access is limited; trying the fallback channel","vi":"Truy cập GitHub API bị giới hạn, đang thử kênh dự phòng"},"GitHub 仓库已连接，暂未发布正式 Release":{"en":"GitHub repository connected; no official Release has been published yet","vi":"Đã kết nối kho GitHub, chưa có bản Release chính thức nào được phát hành"},"GitHub 已发布 ":{"en":"GitHub has released ","vi":"GitHub đã phát hành "},"GitHub 已发布 v":{"en":"GitHub released v","vi":"GitHub đã phát hành v"},"GitHub 自动更新":{"en":"GitHub auto-update","vi":"Tự động cập nhật GitHub"},"Google (已就绪)":{"en":"Google (ready)","vi":"Google (sẵn sàng)"},"Google / Gemini 组件":{"en":"Google / Gemini components","vi":"Thành phần Google / Gemini"},"Google / 系统默认助理":{"en":"Google / system default assistant","vi":"Google / trợ lý mặc định của hệ thống"},"Google Lens 兜底":{"en":"Google Lens fallback","vi":"Dự phòng Google Lens"},"Google 底层通道与行为":{"en":"Google low-level channel & behavior","vi":"Kênh cấp thấp và hành vi Google"},"Google 语音":{"en":"Google Voice","vi":"Google Voice"},"Google 语音 / Gemini 浮层":{"en":"Google Voice / Gemini overlay","vi":"Google Voice / lớp phủ Gemini"},"Google 通道设为: ":{"en":"Google channel set to: ","vi":"Đã đặt kênh Google thành: "},"Grok (已就绪)":{"en":"Grok (ready)","vi":"Grok (sẵn sàng)"},"Grok 主界面":{"en":"Grok main screen","vi":"Màn hình chính Grok"},"Grok 导出语音(":{"en":"Grok exported voice (","vi":"Thoại exported của Grok ("},"Grok 语音":{"en":"Grok Voice","vi":"Thoại Grok"},"Grok 语音 (ACTION_ASSIST)":{"en":"Grok voice (ACTION_ASSIST)","vi":"Thoại Grok (ACTION_ASSIST)"},"Grok 语音对话":{"en":"Grok voice chat","vi":"Trò chuyện thoại Grok"},"Grok 语音指令入口":{"en":"Grok voice-command entry point","vi":"Lối vào lệnh thoại Grok"},"Grok 语音浮层 (Shizuku)":{"en":"Grok voice overlay (Shizuku)","vi":"Lớp phủ thoại Grok (Shizuku)"},"Grok 语音浮层 (VIS)":{"en":"Grok voice overlay (VIS)","vi":"Lớp phủ thoại Grok (VIS)"},"Grok 语音直达":{"en":"Grok voice direct","vi":"Vào thẳng thoại Grok"},"Grok探测[pkg=":{"en":"Grok probe [pkg=","vi":"Thăm dò Grok [pkg="},"HTTPS 安全连接异常":{"en":"HTTPS secure connection error","vi":"Lỗi kết nối bảo mật HTTPS"},"HyperOS 安全可用":{"en":"HyperOS safe to use","vi":"HyperOS an toàn, dùng được"},"HyperOS 安全推荐":{"en":"HyperOS safe pick","vi":"HyperOS lựa chọn an toàn"},"HyperOS 推荐 · 零冲突":{"en":"HyperOS recommended · zero conflict","vi":"HyperOS nên dùng · không xung đột"},"Jovi / 系统语音助手":{"en":"Jovi / system voice assistant","vi":"Jovi / trợ lý giọng nói hệ thống"},"Jovi 智慧识屏":{"en":"Jovi smart screen recognition (Jovi 智慧识屏)","vi":"Nhận diện màn hình thông minh Jovi (Jovi 智慧识屏)"},"Kimi 智能助手":{"en":"Kimi AI assistant","vi":"Trợ lý thông minh Kimi"},"Muse (已就绪)":{"en":"Muse (ready)","vi":"Muse (sẵn sàng)"},"Muse 主界面":{"en":"Muse main screen","vi":"Màn hình chính Muse"},"Muse 导出语音(":{"en":"Muse exported voice (","vi":"Thoại exported của Muse ("},"Muse 已处于语音通话界面，跳过自动点击":{"en":"Muse is already on the voice-call screen; skipping auto-tap","vi":"Muse đã ở màn hình gọi thoại; bỏ qua tự động chạm"},"Muse 文字对话":{"en":"Muse text chat","vi":"Trò chuyện văn bản Muse"},"Muse 语音":{"en":"Muse Voice","vi":"Thoại Muse"},"Muse 语音 (ACTION_ASSIST)":{"en":"Muse voice (ACTION_ASSIST)","vi":"Thoại Muse (ACTION_ASSIST)"},"Muse 语音 (Assist)":{"en":"Muse voice (Assist)","vi":"Thoại Muse (Assist)"},"Muse 语音对话":{"en":"Muse voice chat","vi":"Trò chuyện thoại Muse"},"Muse 语音指令入口":{"en":"Muse voice-command entry point","vi":"Lối vào lệnh thoại Muse"},"Muse 语音未匹配按钮，保持主界面 | 候选控件: ":{"en":"Muse voice matched no button; staying on the main screen | candidate controls: ","vi":"Giọng nói Muse không khớp nút nào; giữ nguyên màn hình chính | điều khiển ứng viên: "},"Muse 语音浮层 (Shizuku)":{"en":"Muse voice overlay (Shizuku)","vi":"Lớp phủ thoại Muse (Shizuku)"},"Muse 语音浮层 (VIS)":{"en":"Muse voice overlay (VIS)","vi":"Lớp phủ thoại Muse (VIS)"},"Muse 语音直达":{"en":"Muse voice direct","vi":"Vào thẳng thoại Muse"},"Muse 语音自动点击命中 ":{"en":"Muse voice auto-tap hit ","vi":"Tự động chạm giọng nói Muse trúng "},"Muse 语音自动点击超时（窗口未就绪），保持主界面":{"en":"Muse voice auto-tap timed out (window not ready); staying on the main screen","vi":"Tự động chạm giọng nói Muse quá thời gian chờ (cửa sổ chưa sẵn sàng); giữ nguyên màn hình chính"},"OPPO/一加/realme 息屏双击音量- 默认启动相机":{"en":"OPPO/OnePlus/realme defaults to double-press Volume − with screen off to launch the camera","vi":"OPPO/OnePlus/realme mặc định nhấn đúp Âm lượng − khi tắt màn hình để mở camera"},"One UI 安全可用":{"en":"One UI safe to use","vi":"One UI an toàn, dùng được"},"One UI 推荐":{"en":"One UI recommended","vi":"One UI nên dùng"},"Root / 免 Root 全品牌多 AI 直唤 · 官方助手拦截":{"en":"Root / no-Root, all brands, multi-AI direct invoke · official assistant interception","vi":"Root / không Root, mọi hãng, gọi trực tiếp nhiều AI · chặn trợ lý chính hãng"},"Root 已授权：":{"en":"Root authorized: ","vi":"Root đã được cấp quyền: "},"Root 已直改为 ":{"en":"Root set it directly to ","vi":"Root đã đổi thẳng thành "},"Root 已直改默认助理为 ":{"en":"Root set the default assistant directly to ","vi":"Root đã đổi thẳng trợ lý mặc định thành "},"Root 强开无障碍":{"en":"Force-enable Accessibility with Root","vi":"Dùng Root bật cưỡng bức quyền trợ năng"},"Root 执行超时或授权未响应":{"en":"Root execution timed out or authorization did not respond","vi":"Thực thi Root hết thời gian chờ hoặc yêu cầu cấp quyền không phản hồi"},"Root 检测结果：当前设备未 Root 或未授予 su 权限":{"en":"Root check result: this device is not rooted or su permission was not granted","vi":"Kết quả kiểm tra Root: máy chưa Root hoặc chưa cấp quyền su"},"Root 模式已启用：":{"en":"Root mode enabled: ","vi":"Đã bật chế độ Root: "},"Root 模式已开启：":{"en":"Root mode turned on: ","vi":"Chế độ Root đã bật: "},"Root 申请未通过或设备未 Root，保持免 Root 模式":{"en":"Root request not approved or device not rooted; staying in no-Root mode","vi":"Yêu cầu Root không được duyệt hoặc máy chưa Root; giữ chế độ không Root"},"Root 电源键底层直通已生效 → 长按电源键直唤 ":{"en":"Root low-level power-key passthrough is active → long-press the power key to wake ","vi":"Phím nguồn xuyên thẳng tầng thấp bằng Root đã có hiệu lực → nhấn giữ phím nguồn để gọi thẳng "},"Root 电源键策略设为: ":{"en":"Root power key policy set to: ","vi":"Đã đặt chính sách phím nguồn Root thành: "},"Root 穿透 ChatGPT 语音":{"en":"Root passthrough to ChatGPT voice","vi":"Root mở thẳng thoại ChatGPT"},"Root 穿透 Grok 语音":{"en":"Root passthrough to Grok voice","vi":"Root mở thẳng thoại Grok"},"Root 穿透 Muse 语音":{"en":"Root passthrough to Muse voice","vi":"Root mở thẳng thoại Muse"},"Root 系统层模式":{"en":"Root system-level mode","vi":"Chế độ Root cấp hệ thống"},"Root 系统层通道":{"en":"Root system-level channel","vi":"Kênh Root cấp hệ thống"},"Root 自检通过：":{"en":"Root check passed: ","vi":"Kiểm tra Root đạt: "},"Root 设默认助理":{"en":"Set default assistant via Root","vi":"Đặt trợ lý mặc định qua Root"},"Root/Shizuku 按键(219)":{"en":"Root/Shizuku key event (219)","vi":"Sự kiện phím qua Root/Shizuku (219)"},"Root长按电源键":{"en":"Root long-press power key","vi":"Nhấn giữ phím nguồn (Root)"},"Shizuku / Root 强力释麦与减闪屏":{"en":"Shizuku / Root force mic release and flash reduction","vi":"Shizuku / Root cưỡng bức nhả micrô và giảm chớp màn hình"},"Shizuku / Root 未授权":{"en":"Shizuku / Root not authorized","vi":"Shizuku / Root chưa được cấp quyền"},"Shizuku Binder 为空":{"en":"Shizuku Binder is null","vi":"Binder của Shizuku trống (null)"},"Shizuku Binder 未连接：请安装并启动 Shizuku（无线调试）或启用 Root 模式":{"en":"Shizuku Binder not connected: install and start Shizuku (wireless debugging) or enable Root mode","vi":"Binder Shizuku chưa kết nối: hãy cài và khởi động Shizuku (gỡ lỗi không dây) hoặc bật chế độ Root"},"Shizuku 就绪":{"en":"Shizuku ready","vi":"Shizuku sẵn sàng"},"Shizuku 就绪自动恢复默认助理":{"en":"Auto-restore default assistant when Shizuku is ready","vi":"Tự khôi phục trợ lý mặc định khi Shizuku sẵn sàng"},"Shizuku 已授权":{"en":"Shizuku authorized","vi":"Shizuku đã được cấp quyền"},"Shizuku 按键(219)":{"en":"Shizuku key event (219)","vi":"Sự kiện phím qua Shizuku (219)"},"Shizuku 授权已通过 (UID ":{"en":"Shizuku authorized (UID ","vi":"Shizuku đã được cấp quyền (UID "},"Shizuku 授权被拒绝":{"en":"Shizuku authorization denied","vi":"Shizuku bị từ chối cấp quyền"},"Shizuku 无线调试通道":{"en":"Shizuku wireless debugging channel","vi":"Kênh gỡ lỗi không dây Shizuku"},"Shizuku 未授权":{"en":"Shizuku not authorized","vi":"Shizuku chưa được cấp quyền"},"Shizuku 未运行：可开启 Root 模式、点「解锁受限设置」手动放行，或启动 Shizuku":{"en":"Shizuku is not running: enable Root mode, tap “Unlock restricted settings” to allow manually, or start Shizuku","vi":"Shizuku chưa chạy: hãy bật chế độ Root, chạm “Mở khóa cài đặt bị hạn chế” để cho phép thủ công, hoặc khởi động Shizuku"},"Shizuku 未连接或未授权":{"en":"Shizuku is not connected or not authorized","vi":"Shizuku chưa kết nối hoặc chưa được cấp quyền"},"Shizuku 设默认助理":{"en":"Set default assistant via Shizuku","vi":"Đặt trợ lý mặc định qua Shizuku"},"UID 0 就绪":{"en":"UID 0 ready","vi":"UID 0 sẵn sàng"},"UID 0 已授权":{"en":"UID 0 authorized","vi":"UID 0 đã được cấp quyền"},"UID 0 直改默认助理与电源键 · 自动备份无损还原":{"en":"UID 0 directly changes the default assistant and power key · automatic backup, lossless restore","vi":"UID 0 sửa trực tiếp trợ lý mặc định và phím nguồn · tự sao lưu, khôi phục không mất dữ liệu"},"VIS (Shizuku 代理)":{"en":"VIS (Shizuku proxy)","vi":"VIS (qua Shizuku)"},"VIS 原生直调":{"en":"VIS native direct call","vi":"Gọi trực tiếp gốc VIS"},"VIS 原生直调 (CSService 仅用于圈选)":{"en":"VIS native direct call (CSService only for Circle to Search)","vi":"Gọi trực tiếp VIS gốc (CSService chỉ dùng cho Khoanh vùng tìm kiếm)"},"VIS 圈选(Shizuku)":{"en":"VIS Circle to Search (Shizuku)","vi":"Khoanh vùng tìm kiếm qua VIS (Shizuku)"},"VIS 圈选直调":{"en":"VIS Circle to Search direct call","vi":"Gọi trực tiếp Khoanh vùng tìm kiếm qua VIS"},"VIS 直调":{"en":"VIS direct call","vi":"Gọi trực tiếp VIS"},"VIS_Shizuku:未授权; ":{"en":"VIS_Shizuku: not authorized; ","vi":"VIS_Shizuku: chưa được cấp quyền; "},"VIS重绑重试#":{"en":"VIS rebind retry #","vi":"Thử gắn lại VIS lần #"},"YOYO 助理":{"en":"YOYO Assistant","vi":"Trợ lý YOYO"},"YOYO 识屏 / 任意门":{"en":"YOYO screen recognition / Anywhere Door (YOYO 识屏 / 任意门)","vi":"Nhận diện màn hình YOYO / Anywhere Door (YOYO 识屏 / 任意门)"},"[Root 电源键直通] getevent -p 未发现可用 KEY_POWER 实体按键节点":{"en":"[Root power-key passthrough] getevent -p found no usable KEY_POWER physical key node","vi":"[Phím nguồn xuyên thẳng Root] getevent -p không phát hiện nút phím vật lý KEY_POWER dùng được"},"[Root 电源键直通] 启动 getevent(":{"en":"[Root power-key passthrough] Error starting getevent (","vi":"[Phím nguồn xuyên thẳng Root] Lỗi khi khởi động getevent ("},"[Root 电源键直通] 已挂载实体按键节点: ":{"en":"[Root power-key passthrough] Attached to physical key node: ","vi":"[Phím nguồn xuyên thẳng Root] Đã gắn nút phím vật lý: "},"[Root 电源键直通] 底层 getevent 连续异常退出，已暂停自动重连":{"en":"[Root power-key passthrough] Low-level getevent kept exiting abnormally; auto-reconnect paused","vi":"[Phím nguồn xuyên thẳng Root] getevent tầng thấp liên tục thoát bất thường, đã tạm dừng tự kết nối lại"},"[Root 电源键直通] 检测到长按电源键 -> 直唤 ":{"en":"[Root power-key passthrough] Long-press power key detected -> waking ","vi":"[Phím nguồn xuyên thẳng Root] Đã phát hiện nhấn giữ phím nguồn -> gọi thẳng "},"[Root 系统层] ":{"en":"[Root system layer] ","vi":"[Tầng hệ thống Root] "},"[Root 系统层] 写入未完全命中：":{"en":"[Root system layer] Write did not fully take effect: ","vi":"[Tầng hệ thống Root] Ghi chưa khớp hoàn toàn: "},"[Root 系统层] 冻结官方助手失败: ":{"en":"[Root system layer] Failed to freeze official assistant: ","vi":"[Tầng hệ thống Root] Đóng băng trợ lý chính thức thất bại: "},"[Root 系统层] 已一键还原全部系统改动":{"en":"[Root system layer] Restored all system changes with one tap","vi":"[Tầng hệ thống Root] Đã khôi phục một chạm toàn bộ thay đổi hệ thống"},"[Root 系统层] 已安全冻结官方助手(":{"en":"[Root system layer] Safely froze official assistant(s) (","vi":"[Tầng hệ thống Root] Đã đóng băng an toàn trợ lý chính thức ("},"[Root 系统层] 已恢复全部已冻结官方助手: ":{"en":"[Root system layer] Restored all frozen official assistants: ","vi":"[Tầng hệ thống Root] Đã khôi phục toàn bộ trợ lý chính thức đã đóng băng: "},"[无障碍守护] ":{"en":"[Accessibility guard] ","vi":"[Bảo vệ trợ năng] "},"\\n圈选替换包（":{"en":"\\nCircle-search replacement packages (","vi":"\\nGói thay thế khoanh vùng ("},"\\n已冻结官方包：":{"en":"\\nFrozen official packages: ","vi":"\\nGói chính hãng đã đóng băng: "},"\\n已自动备份原系统配置，随时可一键无损还原。":{"en":"\\nOriginal system configuration backed up automatically; one-tap lossless restore anytime.","vi":"\\nĐã tự sao lưu cấu hình hệ thống gốc; khôi phục không mất dữ liệu một chạm bất cứ lúc nào."},"\\n电源键底层直通：":{"en":"\\nPower key low-level passthrough: ","vi":"\\nTruyền thẳng phím nguồn cấp thấp: "},"\\n电源键底层直通：运行中 · ":{"en":"\\nPower key low-level passthrough: running · ","vi":"\\nTruyền thẳng phím nguồn cấp thấp: đang chạy · "},"\\n系统现场: ":{"en":"\\nSystem state: ","vi":"\\nHiện trạng hệ thống: "},"] 加入国产圈选替换列表":{"en":"] to the Chinese OEM circle-search replacement list","vi":"] vào danh sách thay thế khoanh vùng của hãng Trung Quốc"},"] 加入语音/官方助手拦截列表":{"en":"] to the voice / official assistant interception list","vi":"] vào danh sách chặn giọng nói / trợ lý chính hãng"},"] 在 10 秒内连续触发多次，已静默暂停该包拦截 25 秒以防卡屏":{"en":"] triggered repeatedly within 10 seconds; interception for this package is silently paused for 25 seconds to prevent screen freeze","vi":"] kích hoạt liên tục trong 10 giây; đã tạm dừng chặn gói này 25 giây để tránh treo màn hình"},"newProcess 返回空":{"en":"newProcess returned null","vi":"newProcess trả về null"},"vivo/iQOO 息屏长按音量- 为快捷启动(手电筒等)，已自动息屏放行 + 防截屏误触":{"en":"On vivo/iQOO, long-pressing Volume − with the screen off is quick launch (flashlight, etc.); it is auto-passed through with screen off + guarded against accidental screenshots","vi":"Trên vivo/iQOO, nhấn giữ Âm lượng − khi tắt màn hình là khởi động nhanh (đèn pin...); đã tự cho qua khi tắt màn hình + chống chụp màn hình nhầm"},"● 正在捕捉中… 请喊「":{"en":"● Capturing… Say “","vi":"● Đang bắt… Hãy nói “"},"✓ 刚捕捉到窗口：":{"en":"✓ Just captured window: ","vi":"✓ Vừa bắt được cửa sổ: "},"✓ 无障碍已运行":{"en":"✓ Accessibility running","vi":"✓ Trợ năng đang chạy"},"✓ 无障碍运行中":{"en":"✓ Accessibility running","vi":"✓ Trợ năng đang chạy"},"」、长按电源键或触发一次「":{"en":"”, long-press the power key, or trigger “","vi":"”, nhấn giữ phím nguồn, hoặc kích hoạt một lần “"},"」或长按电源键唤起":{"en":"” or long-press the power key to invoke ","vi":"” hoặc nhấn giữ phím nguồn để gọi "},"」或长按电源键弹出时，自动退窗释麦并拉起默认 AI":{"en":"” or it pops up on long-press power key, automatically close its window, release the mic and launch the default AI","vi":"” hoặc nó bật lên khi nhấn giữ phím nguồn, tự đóng cửa sổ, nhả micrô và mở AI mặc định"},"」自动拦截并切换为谷歌圈选":{"en":"” is auto-intercepted and switched to Google Circle to Search","vi":"” trên máy sẽ bị tự chặn và chuyển sang Circle to Search của Google"},"」（可点下方 15 秒语音捕捉精准录入）":{"en":"” (tap the 15-second voice capture below to record it precisely)","vi":"” (chạm mục bắt giọng nói 15 giây bên dưới để ghi chính xác)"},"」（命中 ":{"en":"” (matched ","vi":"” (khớp "},"」（随时可一键恢复或还原）。":{"en":"” (restore or roll back in one tap anytime).","vi":"” (khôi phục hoặc hoàn nguyên một chạm bất cứ lúc nào)."},"」，再返回本页":{"en":"”, then return to this page","vi":"”, rồi quay lại trang này"},"」，点击上方主按钮或手势即可唤起":{"en":"”, tap the main button above or use a gesture to invoke it","vi":"”, chạm nút chính ở trên hoặc dùng cử chỉ để gọi"},"一加":{"en":"OnePlus","vi":"OnePlus"},"一键复制全部诊断日志":{"en":"Copy all diagnostic logs in one tap","vi":"Sao chép toàn bộ nhật ký chẩn đoán một chạm"},"一键复制报错堆栈":{"en":"Copy error stack trace","vi":"Sao chép ngăn xếp lỗi"},"一键开启无障碍":{"en":"Enable Accessibility in one tap","vi":"Bật trợ năng một chạm"},"一键无损还原":{"en":"One-tap lossless restore","vi":"Khôi phục không mất dữ liệu một chạm"},"一键还原全部系统改动？":{"en":"Restore all system changes in one tap?","vi":"Khôi phục mọi thay đổi hệ thống một chạm?"},"一键重连无障碍":{"en":"Reconnect Accessibility in one tap","vi":"Kết nối lại trợ năng một chạm"},"三星":{"en":"Samsung","vi":"Samsung"},"上次检查失败：":{"en":"Last check failed: ","vi":"Lần kiểm tra trước thất bại: "},"下载 v":{"en":"Download v","vi":"Tải v"},"不与小爱和街拍冲突":{"en":"No conflict with XiaoAI or street camera","vi":"Không xung đột với Tiểu Ái và camera đường phố"},"不与系统单键冲突":{"en":"No conflict with system single keys","vi":"Không xung đột với phím đơn của hệ thống"},"个): ":{"en":"): ","vi":" gói): "},"中兴":{"en":"ZTE","vi":"ZTE"},"主按钮、语音拦截、音量键与快捷磁贴统一联动当前默认 AI":{"en":"Main button, voice interception, volume keys and Quick Settings tile all follow the current default AI","vi":"Nút chính, chặn giọng nói, phím âm lượng và ô Cài đặt nhanh đều liên kết với AI mặc định hiện tại"},"主界面实测":{"en":"Main screen test","vi":"Thử từ màn hình chính"},"亮屏双击音量- 需注意避免与快速连按减音量混淆":{"en":"With the screen on, double-press Volume − can be confused with rapidly pressing to lower the volume","vi":"Khi sáng màn hình, nhấn đúp Âm lượng − dễ nhầm với nhấn nhanh liên tục để giảm âm lượng"},"仅作用于 Google 语音与圈选搜索，其余所选 AI 会自动匹配悬浮语音或直达最佳入口":{"en":"Only affects Google voice and Circle to Search; other selected AIs automatically match floating voice or the best direct entry","vi":"Chỉ tác động giọng nói Google và Circle to Search; các AI khác đã chọn sẽ tự khớp giọng nói nổi hoặc lối vào trực tiếp tốt nhất"},"仅写入默认助理":{"en":"Write default assistant only","vi":"Chỉ ghi trợ lý mặc định"},"仅当默认 AI 为 Google / Gemini 时生效：触发本机「":{"en":"Only works when the default AI is Google / Gemini: triggering this device's “","vi":"Chỉ có tác dụng khi AI mặc định là Google / Gemini: kích hoạt “"},"仅改默认助理":{"en":"Change default assistant only","vi":"Chỉ đổi trợ lý mặc định"},"仅改默认助理(保留原厂电源键)":{"en":"Change default assistant only (keep stock power key)","vi":"Chỉ đổi trợ lý mặc định (giữ phím nguồn gốc)"},"从多任务后台隐藏本应用卡片防误清，同时以前台级权限常驻保活并自动拉回被系统关闭的无障碍":{"en":"Hides this app's card from Recents to prevent accidental clearing, while keeping it alive at foreground priority and automatically restoring Accessibility if the system turns it off","vi":"Ẩn thẻ ứng dụng khỏi mục Gần đây để tránh xóa nhầm, đồng thời giữ sống ở mức ưu tiên tiền cảnh và tự bật lại trợ năng nếu hệ thống tắt"},"仓库：github.com/":{"en":"Repository: github.com/","vi":"Kho: github.com/"},"优先直达 ChatGPT Voice 模式（不可用时自动进主界面）":{"en":"Go straight to ChatGPT Voice mode first (falls back to the main screen if unavailable)","vi":"Ưu tiên vào thẳng chế độ ChatGPT Voice (không dùng được thì tự vào màn hình chính)"},"传音":{"en":"Transsion","vi":"Transsion"},"保存失败，请直接截屏后使用微信或支付宝扫一扫":{"en":"Save failed. Take a screenshot and scan it with WeChat or Alipay.","vi":"Lưu thất bại. Hãy chụp màn hình rồi dùng WeChat hoặc Alipay quét."},"保存收款码到相册":{"en":"Save payment codes to gallery","vi":"Lưu mã nhận tiền vào thư viện ảnh"},"保持该按键系统原生行为":{"en":"Keep this key's stock system behavior","vi":"Giữ hành vi gốc của hệ thống cho phím này"},"保活服务拉起降级: ":{"en":"Keep-alive service start degraded: ","vi":"Dịch vụ giữ hoạt động khởi động ở chế độ giảm cấp: "},"保活运行 · 建议电池放行":{"en":"Keep-alive running · battery allowance recommended","vi":"Giữ sống đang chạy · nên cho phép pin"},"保活运行 ✓":{"en":"Keep-alive running ✓","vi":"Giữ sống đang chạy ✓"},"保留原厂电源":{"en":"Keep stock power key","vi":"Giữ phím nguồn gốc"},"允许音量键正常调节音量":{"en":"Allow volume keys to adjust volume normally","vi":"Cho phép phím âm lượng chỉnh âm lượng bình thường"},"允许音量键正常调节音量: ":{"en":"Allow volume keys to adjust volume normally: ","vi":"Cho phép phím âm lượng chỉnh âm lượng bình thường: "},"免 Root":{"en":"No Root","vi":"Không Root"},"免 Root 设备无需开启，可直接使用下方官方拦截、音量键与 Shizuku 通道":{"en":"No-Root devices don't need this; use official-assistant interception, volume keys and the Shizuku channel below directly.","vi":"Máy không Root không cần bật; cứ dùng chặn trợ lý chính hãng, phím âm lượng và kênh Shizuku bên dưới."},"全部日志":{"en":"Full changelog","vi":"Toàn bộ nhật ký thay đổi"},"全部通道未成功":{"en":"All channels failed","vi":"Mọi kênh đều không thành công"},"关闭":{"en":"Close","vi":"Đóng"},"关闭（不触发）":{"en":"Off (no trigger)","vi":"Tắt (không kích hoạt)"},"兼容 Android 8–17 与全主流手机系统；支持 Root、Shizuku 与免 Root 独立运行":{"en":"Compatible with Android 8–17 and all major phone systems; supports Root, Shizuku and standalone no-Root operation","vi":"Tương thích Android 8–17 và mọi hệ điều hành điện thoại phổ biến; hỗ trợ Root, Shizuku và chạy độc lập không Root"},"兼容 Magisk / KernelSU / APatch，关闭时自动无缝回退免 Root / Shizuku":{"en":"Compatible with Magisk / KernelSU / APatch. Turning it off seamlessly falls back to no-Root / Shizuku.","vi":"Tương thích Magisk / KernelSU / APatch. Tắt đi sẽ tự chuyển về chế độ không Root / Shizuku."},"写入助理与电源键":{"en":"Write assistant and power key","vi":"Ghi trợ lý và phím nguồn"},"写入无障碍列表(":{"en":"Writing Accessibility list (","vi":"Ghi danh sách Trợ năng ("},"写入默认助理后校验未命中 Google: ":{"en":"After writing the default assistant, verification did not match Google: ","vi":"Sau khi ghi trợ lý mặc định, kiểm tra không khớp Google: "},"冻结「":{"en":"Freeze “","vi":"Đóng băng “"},"冻结失败：":{"en":"Freeze failed: ","vi":"Đóng băng thất bại: "},"冻结自带官方助手":{"en":"Freeze the built-in official assistant","vi":"Đóng băng trợ lý chính hãng tích hợp"},"切换":{"en":"Switch","vi":"Đổi"},"前台保活通知受限: ":{"en":"Foreground keep-alive notification restricted: ","vi":"Thông báo giữ hoạt động ở nền trước bị hạn chế: "},"前台常驻保活已启动":{"en":"Foreground keep-alive started","vi":"Đã khởi động giữ sống tiền cảnh"},"前台常驻保活服务":{"en":"Foreground keep-alive service","vi":"Dịch vụ giữ sống tiền cảnh"},"前台常驻保活服务: ":{"en":"Foreground keep-alive service: ","vi":"Dịch vụ giữ sống tiền cảnh: "},"功能":{"en":"Features","vi":"Tính năng"},"加入圈选替换":{"en":"Add to circle-search replacement","vi":"Thêm vào thay thế khoanh vùng"},"加入语音拦截":{"en":"Add to voice interception","vi":"Thêm vào chặn giọng nói"},"努比亚":{"en":"nubia","vi":"nubia"},"勾选上方免责声明后将显示微信 / 支付宝付款码":{"en":"Tick the disclaimer above to show the WeChat / Alipay payment codes","vi":"Đánh dấu vào tuyên bố miễn trừ ở trên để hiển thị mã thanh toán WeChat / Alipay"},"华为":{"en":"Huawei","vi":"Huawei"},"华硕 / ROG":{"en":"ASUS / ROG","vi":"ASUS / ROG"},"单击原生调音量":{"en":"Single press adjusts volume natively","vi":"Nhấn một lần chỉnh âm lượng như gốc"},"原厂未改动":{"en":"Stock, unchanged","vi":"Gốc, chưa thay đổi"},"双击 音量上键":{"en":"Double-tap Volume Up","vi":"Nhấn đúp Tăng âm lượng"},"双击 音量下键":{"en":"Double-tap Volume Down","vi":"Nhấn đúp Giảm âm lượng"},"双击判定间隔":{"en":"Double-tap detection interval","vi":"Khoảng nhận diện nhấn đúp"},"双击音量+":{"en":"Double-press Volume +","vi":"Nhấn đúp Âm lượng +"},"双击音量-":{"en":"Double-press Volume −","vi":"Nhấn đúp Âm lượng −"},"发现 GitHub 新版本":{"en":"New GitHub version available","vi":"Có phiên bản GitHub mới"},"发现 GitHub 新版本 v":{"en":"New GitHub version v","vi":"Có bản GitHub mới v"},"发现新版":{"en":"New version found","vi":"Có bản mới"},"取消":{"en":"Cancel","vi":"Hủy"},"受限（建议放行防断开）":{"en":"Restricted (allowance recommended to prevent disconnects)","vi":"Bị hạn chế (nên cho phép để tránh ngắt kết nối)"},"可用":{"en":"Available","vi":"Dùng được"},"同时按 音量+ 与 音量-":{"en":"Press Volume+ and Volume- together","vi":"Nhấn đồng thời Tăng âm lượng và Giảm âm lượng"},"后台不限制(防断)":{"en":"Unrestricted background (anti-disconnect)","vi":"Nền không giới hạn (chống ngắt)"},"后台保活与无障碍守护":{"en":"Background keep-alive & accessibility guard","vi":"Giữ hoạt động nền & bảo vệ trợ năng"},"后台防杀（电池白名单）":{"en":"Background anti-kill (battery whitelist)","vi":"Chống bị tắt nền (danh sách trắng pin)"},"后台隐藏卡片(最近任务隐身): ":{"en":"Hide background card (Recents stealth): ","vi":"Ẩn thẻ nền (ẩn khỏi Gần đây): "},"后台隐藏卡片（最近任务隐身）":{"en":"Hide background card (Recents stealth)","vi":"Ẩn thẻ nền (ẩn khỏi Gần đây)"},"后台隐身与无障碍保活":{"en":"Background stealth & Accessibility keep-alive","vi":"Ẩn nền và giữ sống trợ năng"},"听歌/看视频时放行音量键专心调音量":{"en":"Yields volume keys while listening to music / watching video so you can focus on volume","vi":"Nhường phím âm lượng khi nghe nhạc / xem video để tập trung chỉnh âm lượng"},"启动时自动检查 GitHub 更新":{"en":"Auto-check GitHub updates at startup","vi":"Tự kiểm tra cập nhật GitHub khi khởi động"},"启动自动检查更新: ":{"en":"Auto-check updates at startup: ","vi":"Tự kiểm tra cập nhật khi khởi động: "},"启用 Root 系统层直改":{"en":"Enable Root system-level direct changes","vi":"Bật sửa trực tiếp cấp hệ thống bằng Root"},"启用实体音量键触发":{"en":"Enable physical volume key trigger","vi":"Bật kích hoạt bằng phím âm lượng cứng"},"唤起 Google 圈选搜索":{"en":"Wake Google Circle to Search","vi":"Gọi Khoanh để tìm kiếm của Google"},"唤起失败：":{"en":"Wake-up failed: ","vi":"Gọi trợ lý thất bại: "},"唤起当前默认 AI 助手":{"en":"Wake current default AI assistant","vi":"Gọi trợ lý AI mặc định hiện tại"},"唤起瞬间给予细腻线性微震确认":{"en":"A fine linear micro-vibration confirms the moment of invocation","vi":"Rung nhẹ tuyến tính tinh tế xác nhận khoảnh khắc gọi"},"唤起首选 AI":{"en":"Wake preferred AI","vi":"Gọi AI ưu tiên"},"喊「":{"en":"Say “","vi":"Nói “"},"四层引擎智能唤起 Google 语音或 Gemini 浮层":{"en":"Four-layer engine smartly wakes Google Voice or the Gemini overlay","vi":"Engine bốn lớp gọi thông minh Google Voice hoặc lớp phủ Gemini"},"国产圈选自动换谷歌圈选":{"en":"Auto-replace Chinese OEM circle search with Google Circle to Search","vi":"Tự thay khoanh vùng tìm kiếm của hãng Trung Quốc bằng Circle to Search của Google"},"国产圈选自动换谷歌圈选: ":{"en":"Auto-replace OEM circle search with Google Circle to Search: ","vi":"Tự thay khoanh vùng của hãng bằng Circle to Search của Google: "},"圈选替换":{"en":"Circle-replace ","vi":"Thay khoanh tròn: "},"圈选未触发(需设为默认助理)":{"en":"Circle to Search not triggered (must be set as default assistant)","vi":"Chưa kích hoạt được Khoanh vùng tìm kiếm (cần đặt làm trợ lý mặc định)"},"圈选浮层":{"en":"circle-search overlay","vi":"lớp phủ khoanh tròn tìm kiếm"},"备用通道":{"en":"fallback channel","vi":"kênh dự phòng"},"备用通道返回 HTTP ":{"en":"fallback channel returned HTTP ","vi":"kênh dự phòng trả về HTTP "},"多级探测直达 Meta Muse 语音通话（不可用时自动兜底进主界面）":{"en":"Multi-level probing goes straight to a Meta Muse voice call (falls back to the main screen if unavailable)","vi":"Thăm dò nhiều cấp để vào thẳng cuộc gọi thoại Meta Muse (không dùng được thì tự dự phòng vào màn hình chính)"},"多级探测直达 xAI Grok 语音模式（支持默认助理热切与兜底进主界面）":{"en":"Multi-level probing goes straight to xAI Grok voice mode (supports default-assistant hot-switching and main-screen fallback)","vi":"Thăm dò nhiều cấp để vào thẳng chế độ thoại xAI Grok (hỗ trợ chuyển nhanh trợ lý mặc định và dự phòng vào màn hình chính)"},"天禧 AI / 乐语音":{"en":"Tianxi AI / Le voice (天禧 AI / 乐语音)","vi":"AI Thiên Hy / giọng nói Lạc (天禧 AI / 乐语音)"},"媒体播放中":{"en":"Media playing","vi":"Đang phát media"},"媒体播放时自动避让":{"en":"Auto-yield during media playback","vi":"Tự nhường khi phát media"},"安全可用":{"en":"Safe to use","vi":"An toàn, dùng được"},"安全推荐":{"en":"Safe pick","vi":"Lựa chọn an toàn"},"完全免费开源 · 自愿赞赏助力持续维护":{"en":"Completely free & open source · Voluntary tips help ongoing maintenance","vi":"Hoàn toàn miễn phí & mã nguồn mở · Ủng hộ tự nguyện giúp duy trì phát triển"},"完全免费开源 · 通过免责声明后可查看付款码":{"en":"Completely free and open source · view payment codes after the disclaimer","vi":"Hoàn toàn miễn phí và mã nguồn mở · xem mã thanh toán sau tuyên bố miễn trừ"},"完美避开熄屏快拍与快呼":{"en":"Cleanly avoids screen-off snapshot and quick-dial","vi":"Né hoàn toàn chụp nhanh và gọi nhanh khi tắt màn hình"},"定时保活巡检":{"en":"Scheduled keep-alive check","vi":"Kiểm tra giữ hoạt động định kỳ"},"实体按键手势":{"en":"Physical key gestures","vi":"Cử chỉ phím cứng"},"实体音量键总开关: ":{"en":"Physical volume key master switch: ","vi":"Công tắc tổng phím âm lượng cứng: "},"实时诊断日志":{"en":"Live diagnostic log","vi":"Nhật ký chẩn đoán trực tiếp"},"将恢复所有被冻结的官方语音助手，并将系统默认助理与长按电源键还原至修改前的备份值。":{"en":"This will restore all frozen official voice assistants and return the system default assistant and long-press power key to their backed-up values from before the changes.","vi":"Sẽ khôi phục mọi trợ lý giọng nói chính hãng đã đóng băng, đồng thời đưa trợ lý mặc định của hệ thống và nhấn giữ phím nguồn về giá trị sao lưu trước khi sửa."},"将通过可逆的 pm disable-user 冻结官方自带语音助手弹窗（不删包、不影响系统底层 AI 引擎），彻底消除长按电源键闪屏。\\n\\n":{"en":"This will freeze the built-in official voice assistant popup via reversible pm disable-user (no package removal, no effect on the low-level system AI engine), fully eliminating the long-press power key screen flash.\\n\\n","vi":"Sẽ đóng băng cửa sổ bật lên của trợ lý giọng nói chính hãng tích hợp bằng pm disable-user có thể đảo ngược (không xóa gói, không ảnh hưởng động cơ AI cấp thấp của hệ thống), loại bỏ hẳn hiện tượng chớp màn hình khi nhấn giữ phím nguồn.\\n\\n"},"小V圈搜 / 蓝心识屏":{"en":"Xiao V Circle Search / BlueLM screen recognition (小V圈搜 / 蓝心识屏)","vi":"Khoanh tròn tìm kiếm Tiểu V / nhận diện màn hình Lam Tâm (小V圈搜 / 蓝心识屏)"},"小布助手 (":{"en":"Xiaobu Assistant (小布助手) (","vi":"Trợ lý Xiaobu (小布助手) ("},"小布助手 (Breeno)":{"en":"Xiaobu Assistant / Breeno (小布助手)","vi":"Trợ lý Tiểu Bố / Breeno (小布助手)"},"小布识屏 / 圈搜":{"en":"Xiaobu screen recognition / Circle Search (小布识屏 / 圈搜)","vi":"Nhận diện màn hình Tiểu Bố / khoanh tròn tìm kiếm (小布识屏 / 圈搜)"},"小爱同学 (":{"en":"Xiaoai (小爱同学) (","vi":"Xiaoai (小爱同学) ("},"小米":{"en":"Xiaomi","vi":"Xiaomi"},"小米/Redmi 未占用亮屏长按音量+":{"en":"Xiaomi/Redmi doesn't use long-press Volume + with the screen on","vi":"Xiaomi/Redmi không chiếm nhấn giữ Âm lượng + khi sáng màn hình"},"小米/Redmi 默认息屏双击音量- 启动相机/街拍，息屏已放行":{"en":"Xiaomi/Redmi defaults to double-press Volume − with screen off for camera/street photography; passed through when screen is off","vi":"Xiaomi/Redmi mặc định nhấn đúp Âm lượng − khi tắt màn hình để mở camera/chụp đường phố; đã cho qua khi tắt màn hình"},"小艺 (":{"en":"Xiaoyi (小艺) (","vi":"Xiaoyi (小艺) ("},"小艺 (Celia)":{"en":"Xiaoyi / Celia (小艺)","vi":"Tiểu Nghệ / Celia (小艺)"},"小艺智慧识屏":{"en":"Xiaoyi smart screen recognition (小艺智慧识屏)","vi":"Nhận diện màn hình thông minh Tiểu Nghệ (小艺智慧识屏)"},"左：微信支付  ·  右：支付宝\\n可使用另一台设备扫码，或保存到相册后在微信 / 支付宝扫一扫中选取":{"en":"Left: WeChat Pay  ·  Right: Alipay\\nScan with another device, or save it to your gallery and select it in WeChat / Alipay Scan","vi":"Trái: WeChat Pay  ·  Phải: Alipay\\nCó thể dùng thiết bị khác quét mã, hoặc lưu vào thư viện ảnh rồi chọn trong mục Quét của WeChat / Alipay"},"已从最近任务隐藏卡片，进程将在后台持续保活":{"en":"Card hidden from Recents; the process will stay alive in the background","vi":"Đã ẩn thẻ khỏi Gần đây; tiến trình sẽ tiếp tục sống ở nền"},"已保存至系统相册（Pictures/GVoice Air）":{"en":"Saved to gallery (Pictures/GVoice Air)","vi":"Đã lưu vào thư viện ảnh (Pictures/GVoice Air)"},"已保存至系统相册（Pictures/GVoice Air），可前往微信或支付宝扫一扫选取":{"en":"Saved to your gallery (Pictures/GVoice Air); open WeChat or Alipay Scan to select it","vi":"Đã lưu vào thư viện ảnh hệ thống (Pictures/GVoice Air), bạn có thể vào mục Quét của WeChat hoặc Alipay để chọn"},"已停止前台常驻保活":{"en":"Foreground keep-alive stopped","vi":"Đã dừng giữ sống tiền cảnh"},"已关闭":{"en":"Off","vi":"Đã tắt"},"已关闭 Root 系统层模式，切回免 Root / Shizuku 通道":{"en":"Root system-level mode turned off; switched back to no-Root / Shizuku channel","vi":"Đã tắt chế độ Root cấp hệ thống, chuyển về kênh không Root / Shizuku"},"已关闭（对应按键不再调音量）":{"en":"Off (those keys no longer adjust volume)","vi":"Đã tắt (các phím đó không còn chỉnh âm lượng)"},"已冻结":{"en":"Frozen","vi":"Đã đóng băng"},"已冻结 ":{"en":"Frozen ","vi":"Đã đóng băng "},"已切换默认 AI 为「":{"en":"Default AI switched to “","vi":"Đã đổi AI mặc định thành “"},"已加入圈选替换: ":{"en":"Added to circle-search replacement: ","vi":"Đã thêm vào thay thế khoanh vùng: "},"已加入语音拦截: ":{"en":"Added to voice interception: ","vi":"Đã thêm vào chặn giọng nói: "},"已勾选，未连接":{"en":"Checked, not connected","vi":"Đã chọn, chưa kết nối"},"已启用 · ":{"en":"Enabled · ","vi":"Đã bật · "},"已备份可还原":{"en":"Backed up, restorable","vi":"Đã sao lưu, khôi phục được"},"已复制报错堆栈":{"en":"Error stack trace copied","vi":"Đã sao chép ngăn xếp lỗi"},"已复制诊断日志":{"en":"Diagnostic log copied","vi":"Đã sao chép nhật ký chẩn đoán"},"已安全冻结 ":{"en":"Safely froze ","vi":"Đã đóng băng an toàn "},"已安装 · 未启动":{"en":"Installed · not started","vi":"Đã cài · chưa khởi động"},"已将 [":{"en":"Added [","vi":"Đã thêm ["},"已将系统默认数字助理切换为 Google (":{"en":"Switched the system default digital assistant to Google (","vi":"Đã chuyển trợ lý số mặc định của hệ thống thành Google ("},"已开启":{"en":"On","vi":"Đã bật"},"已开启官方助手窗口捕捉模式（15秒内请长按电源键唤起官方助手）":{"en":"Official-assistant window capture mode is on (long-press the power button within 15 seconds to bring up the official assistant)","vi":"Đã bật chế độ bắt cửa sổ trợ lý hãng (trong 15 giây hãy nhấn giữ phím nguồn để gọi trợ lý hãng)"},"已开始捕捉：请喊「":{"en":"Capture started: say “","vi":"Đã bắt đầu bắt: hãy nói “"},"已忽略 v":{"en":"Ignored v","vi":"Đã bỏ qua v"},"已恢复":{"en":"Restored","vi":"Đã khôi phục"},"已恢复在最近任务显示卡片":{"en":"Card shown in Recents again","vi":"Đã hiện lại thẻ trong Gần đây"},"已恢复官方自带语音助手（":{"en":"Restored the stock voice assistant (","vi":"Đã khôi phục trợ lý thoại gốc của hãng ("},"已恢复本机默认按键与时长 (480ms / 280ms)":{"en":"Restored this device's default keys and timings (480ms / 280ms)","vi":"Đã khôi phục phím và thời gian mặc định của máy này (480ms / 280ms)"},"已恢复默认冲突避让配置":{"en":"Default conflict-avoidance settings restored","vi":"Đã khôi phục cấu hình tránh xung đột mặc định"},"已恢复默认玻璃外观（液态 72% / 磨砂 65%）":{"en":"Default glass appearance restored (liquid 72% / frosted 65%)","vi":"Đã khôi phục giao diện kính mặc định (lỏng 72% / mờ 65%)"},"已打开 ChatGPT（开启 Shizuku/Root 可弹悬浮语音球）":{"en":"Opened ChatGPT (enable Shizuku/Root for the floating voice orb)","vi":"Đã mở ChatGPT (bật Shizuku/Root để hiện bong bóng thoại nổi)"},"已打开 Grok 主界面":{"en":"Opened Grok main screen","vi":"Đã mở màn hình chính Grok"},"已打开 Muse 主界面":{"en":"Opened Muse main screen","vi":"Đã mở màn hình chính Muse"},"已打开 Muse（自动点进语音）":{"en":"Opened Muse (auto-tapping into voice)","vi":"Đã mở Muse (tự chạm vào thoại)"},"已打开后台电池白名单设置（建议设为允许后台高耗电/无限制）":{"en":"Opened background battery whitelist settings (recommended: allow high background power usage / unrestricted)","vi":"Đã mở cài đặt danh sách trắng pin chạy nền (nên đặt cho phép dùng điện nền cao / không giới hạn)"},"已打开应用信息页：点右上角 ⋮ -> 允许受限制的设置":{"en":"Opened App info: tap ⋮ at top right -> Allow restricted settings","vi":"Đã mở trang Thông tin ứng dụng: chạm ⋮ ở góc trên bên phải -> Cho phép cài đặt bị hạn chế"},"已打开系统默认助理设置页: ":{"en":"Opened system default-assistant settings: ","vi":"Đã mở trang cài đặt trợ lý mặc định của hệ thống: "},"已授":{"en":"granted","vi":"đã cấp"},"已授权 (UID ":{"en":"Authorized (UID ","vi":"Đã cấp quyền (UID "},"已放行 ✓":{"en":"Allowed ✓","vi":"Đã cho phép ✓"},"已是最新":{"en":"Up to date","vi":"Đã mới nhất"},"已是最新 v":{"en":"Up to date v","vi":"Đã mới nhất v"},"已自动检测 ":{"en":"Auto-detected ","vi":"Đã tự phát hiện "},"已识别 ":{"en":"Detected ","vi":"Đã nhận diện "},"已识别 Nothing ":{"en":"Detected Nothing ","vi":"Đã nhận diện Nothing "},"已识别三星 ":{"en":"Detected Samsung ","vi":"Đã nhận diện Samsung "},"已识别华硕 ":{"en":"Detected ASUS ","vi":"Đã nhận diện ASUS "},"已识别索尼 ":{"en":"Detected Sony ","vi":"Đã nhận diện Sony "},"已识别魅族 ":{"en":"Detected Meizu ","vi":"Đã nhận diện Meizu "},"已还原全部 Root 系统改动与官方助手":{"en":"Restored all Root system changes and the official assistant","vi":"Đã khôi phục toàn bộ thay đổi hệ thống bằng Root và trợ lý chính thức"},"已连接 GitHub 仓库，暂未发布正式 Release（当前 v":{"en":"Connected to the GitHub repository; no official Release published yet (current v","vi":"Đã kết nối kho GitHub; chưa phát hành Release chính thức (hiện tại v"},"已连接 GitHub（":{"en":"Connected to GitHub (","vi":"Đã kết nối GitHub ("},"已连接 github.com/":{"en":"Connected to github.com/","vi":"Đã kết nối github.com/"},"已连接仓库 github.com/":{"en":"Connected to repository github.com/","vi":"Đã kết nối kho github.com/"},"已适配 ":{"en":"Adapted for ","vi":"Đã thích ứng với "},"已重置 ":{"en":"Reset the zero-conflict default keys and timings for ","vi":"Đã đặt lại phím mặc định không xung đột của "},"已重置为 ":{"en":" reset to ","vi":" đã đặt lại thành "},"已防截屏误触":{"en":"Guarded against accidental screenshots","vi":"Đã chống chụp màn hình nhầm"},"已防电源+音量- 截屏":{"en":"Guarded against Power + Volume − screenshot","vi":"Đã chống chụp màn hình Nguồn + Âm lượng −"},"已防电源+音量-截屏":{"en":"Guarded against Power + Volume − screenshot","vi":"Đã chống chụp màn hình Nguồn + Âm lượng −"},"常驻保护：对称按键绝不拖住音量条 · 电源+音量-截屏防误触 · 来电/通话自动放行":{"en":"Always-on protection: symmetric keys never hold up the volume slider · Power+Volume- screenshot anti-mistrigger · auto-yield on incoming/in-progress calls","vi":"Bảo vệ thường trực: phím đối xứng không bao giờ giữ thanh âm lượng · chống kích hoạt nhầm chụp màn hình Nguồn+Giảm âm lượng · tự nhường khi có cuộc gọi đến/đang gọi"},"应对国行系统重启后重置默认助理回自带助手":{"en":"Counters Chinese-market systems resetting the default assistant back to the built-in one after reboot","vi":"Đối phó hệ thống bản Trung Quốc đặt lại trợ lý mặc định về trợ lý tích hợp sau khi khởi động lại"},"底层监听启动失败":{"en":"Low-level listener failed to start","vi":"Khởi động lắng nghe tầng thấp thất bại"},"底层直通中":{"en":"Low-level passthrough active","vi":"Đang truyền thẳng cấp thấp"},"开启后本应用将从最近任务列表消失，一键清理后台也不会扫掉进程，桌面图标随时可重新打开":{"en":"When on, this app disappears from Recents and one-tap background clearing won't sweep its process; reopen anytime from the home screen icon","vi":"Khi bật, ứng dụng biến mất khỏi Gần đây và dọn nền một chạm sẽ không quét mất tiến trình; mở lại bất cứ lúc nào bằng biểu tượng màn hình chính"},"开启无障碍":{"en":"Enable Accessibility","vi":"Bật trợ năng"},"开始使用":{"en":"Get started","vi":"Bắt đầu sử dụng"},"开始检查 GitHub 更新 (current=v":{"en":"Checking GitHub for updates (current=v","vi":"Bắt đầu kiểm tra cập nhật GitHub (current=v"},"当前 ":{"en":"Current ","vi":"Hiện tại "},"当前已是最新版本 v":{"en":"You're on the latest version v","vi":"Bạn đang dùng bản mới nhất v"},"当前没有被冻结的官方助手":{"en":"No official assistant is currently frozen","vi":"Hiện không có trợ lý chính thức nào đang bị đóng băng"},"当前系统未开放默认助理设置入口":{"en":"This system does not expose a default-assistant settings entry point","vi":"Hệ thống hiện tại không mở lối vào cài đặt trợ lý mặc định"},"当前联动目标：":{"en":"Current linked target: ","vi":"Mục tiêu liên kết hiện tại: "},"当前锁定：":{"en":"Currently locked: ","vi":"Đang khóa: "},"待授权 su":{"en":"su authorization pending","vi":"Chờ cấp quyền su"},"待校验 Root":{"en":"Root to be verified","vi":"Root chờ kiểm chứng"},"待检查":{"en":"Not checked yet","vi":"Chưa kiểm tra"},"快捷入口":{"en":"Shortcut","vi":"Lối tắt"},"快捷磁贴":{"en":"Quick Settings tile","vi":"Ô Cài đặt nhanh"},"快速打开 Anthropic Claude":{"en":"Quickly open Anthropic Claude","vi":"Mở nhanh Anthropic Claude"},"快速打开 ChatGPT 应用":{"en":"Quickly open the ChatGPT app","vi":"Mở nhanh ứng dụng ChatGPT"},"快速打开 DeepSeek 对话":{"en":"Quickly open DeepSeek chat","vi":"Mở nhanh trò chuyện DeepSeek"},"快速打开 Meta Muse 主界面":{"en":"Quickly open the Meta Muse main screen","vi":"Mở nhanh màn hình chính Meta Muse"},"快速打开 Microsoft Copilot":{"en":"Quickly open Microsoft Copilot","vi":"Mở nhanh Microsoft Copilot"},"快速打开 Moonshot Kimi":{"en":"Quickly open Moonshot Kimi","vi":"Mở nhanh Moonshot Kimi"},"快速打开 Operit AI 助手":{"en":"Quickly open the Operit AI assistant","vi":"Mở nhanh trợ lý AI Operit"},"快速打开 Perplexity AI 搜索":{"en":"Quickly open Perplexity AI Search","vi":"Mở nhanh Perplexity AI Search"},"快速打开 xAI Grok 应用主界面":{"en":"Quickly open the xAI Grok app main screen","vi":"Mở nhanh màn hình chính ứng dụng xAI Grok"},"快速打开腾讯元宝 AI":{"en":"Quickly open Tencent Yuanbao (腾讯元宝) AI","vi":"Mở nhanh Tencent Yuanbao (腾讯元宝) AI"},"忽略此版本":{"en":"Ignore this version","vi":"Bỏ qua phiên bản này"},"总开关：关闭后收起全部分项并将音量键交还系统":{"en":"Master switch: turning it off collapses all sub-options and returns the volume keys to the system","vi":"Công tắc tổng: tắt sẽ thu gọn mọi mục con và trả phím âm lượng cho hệ thống"},"恢复已冻结助手(":{"en":"Restore frozen assistant(s) (","vi":"Khôi phục trợ lý đã đóng băng ("},"恢复默认":{"en":"Restore defaults","vi":"Khôi phục mặc định"},"恢复默认设置":{"en":"Restore default settings","vi":"Khôi phục cài đặt mặc định"},"息屏快捷启动 · 已隔离":{"en":"Screen-off quick launch · isolated","vi":"Khởi động nhanh khi tắt màn hình · đã cách ly"},"息屏时放行音量键，保留 ":{"en":"Yields volume keys while the screen is off, keeping ","vi":"Nhường phím âm lượng khi tắt màn hình, giữ các tính năng tắt màn hình của "},"息屏状态":{"en":"Screen off","vi":"Màn hình đang tắt"},"息屏自动放行系统切歌/快拍":{"en":"With screen off, system track-skip/snapshot passes through automatically","vi":"Khi tắt màn hình, tự cho qua chuyển bài/chụp nhanh của hệ thống"},"息屏自动避让":{"en":"Auto-yield when screen off","vi":"Tự nhường khi tắt màn hình"},"息屏街拍键 · 已隔离":{"en":"Screen-off street-camera key · isolated","vi":"Phím camera đường phố khi tắt màn hình · đã cách ly"},"息屏长按音量- 可能触发语音拨号":{"en":"Long-pressing Volume − with the screen off may trigger voice dialing","vi":"Nhấn giữ Âm lượng − khi tắt màn hình có thể kích hoạt quay số bằng giọng nói"},"息屏闪拍键 · 已隔离":{"en":"Screen-off flash-camera key · isolated","vi":"Phím chụp nhanh khi tắt màn hình · đã cách ly"},"悬浮语音窗深度扫描（语音唤醒推荐）":{"en":"Floating voice window deep scan (recommended for voice wake)","vi":"Quét sâu cửa sổ giọng nói nổi (khuyên dùng cho đánh thức giọng nói)"},"我已仔细阅读并同意上述免责声明，系本人自愿无偿捐赠":{"en":"I have carefully read and agree to the above disclaimer, and I am donating voluntarily without expecting anything in return","vi":"Tôi đã đọc kỹ và đồng ý với tuyên bố miễn trừ trên, và tôi tự nguyện quyên góp không hoàn lại"},"打开无障碍页":{"en":"Open Accessibility settings","vi":"Mở trang trợ năng"},"打开相机时自动放行音量键，照常作为快门或变焦":{"en":"Automatically yields volume keys when the camera is open, so they work as shutter or zoom as usual","vi":"Tự nhường phím âm lượng khi mở máy ảnh, để dùng làm nút chụp hoặc thu phóng như thường"},"执行超时":{"en":"Execution timed out","vi":"Thực thi hết thời gian chờ"},"折射强度":{"en":"Refraction intensity","vi":"Cường độ khúc xạ"},"拦截国产圈选 [":{"en":"Intercepted OEM Circle Search [","vi":"Đã chặn khoanh tròn tìm kiếm của hãng ["},"拦截国产语音助手 [":{"en":"Intercepted OEM voice assistant [","vi":"Đã chặn trợ lý giọng nói của hãng ["},"拦截熔断保护：[":{"en":"Intercept circuit breaker: [","vi":"Bảo vệ ngắt mạch chặn: ["},"拦截瞬间 force-stop 国产助手，避免占用麦克风并显著减少闪屏":{"en":"Force-stop the Chinese OEM assistant the moment it's intercepted, so it doesn't hold the microphone and screen flash is greatly reduced","vi":"Force-stop trợ lý hãng Trung Quốc ngay khi chặn, tránh chiếm micrô và giảm mạnh chớp màn hình"},"按场景自动放行音量键给系统，避免与截屏、息屏手电筒/快拍、相机或通话打架":{"en":"Automatically yields the volume keys to the system by scenario, avoiding clashes with screenshots, screen-off flashlight/quick capture, camera or calls","vi":"Tự nhường phím âm lượng cho hệ thống theo tình huống, tránh đụng chụp màn hình, đèn pin/chụp nhanh khi tắt màn hình, máy ảnh hoặc cuộc gọi"},"按键 219":{"en":"Key 219","vi":"Phím 219"},"捐赠前免责声明":{"en":"Disclaimer before donating","vi":"Tuyên bố miễn trừ trước khi quyên góp"},"捐赠支持":{"en":"Donate & support","vi":"Ủng hộ"},"捐赠支持 GVoice Air":{"en":"Donate to support GVoice Air","vi":"Quyên góp ủng hộ GVoice Air"},"捕捉到候选窗口: ":{"en":"Captured candidate window: ","vi":"Đã bắt được cửa sổ ứng viên: "},"捕获底部语音条 / 悬浮球 / 圈选遮罩等非全屏窗口，显著提升拦截命中率":{"en":"Captures non-full-screen windows such as the bottom voice bar / floating ball / circle-search overlay, greatly improving interception hit rate","vi":"Bắt các cửa sổ không toàn màn hình như thanh giọng nói dưới cùng / bóng nổi / lớp phủ khoanh vùng, tăng mạnh tỉ lệ chặn trúng"},"探测[VIS=":{"en":"Probe [VIS=","vi":"Thăm dò [VIS="},"提权通道":{"en":"Elevation channel","vi":"Kênh nâng quyền"},"摩托罗拉":{"en":"Motorola","vi":"Motorola"},"收起":{"en":"Collapse","vi":"Thu gọn"},"放行: ":{"en":" allowlist: ","vi":" cho phép: "},"新版 v":{"en":"New v","vi":"Bản mới v"},"无":{"en":"none","vi":"không có"},"无Shizuku/Root且非默认助理(跳过静默秒退的ACTION_ASSIST); ":{"en":"No Shizuku/Root and not the default assistant (skipping ACTION_ASSIST, which exits silently); ","vi":"Không có Shizuku/Root và không phải trợ lý mặc định (bỏ qua ACTION_ASSIST vì sẽ thoát lặng ngay); "},"无堆栈记录":{"en":"No stack trace recorded","vi":"Không có bản ghi ngăn xếp"},"无带标签按钮":{"en":"no labelled buttons","vi":"không có nút nào có nhãn"},"无法启动 ":{"en":"Could not launch ","vi":"Không thể khởi chạy "},"无法启动 ChatGPT":{"en":"Could not launch ChatGPT","vi":"Không thể khởi chạy ChatGPT"},"无法启动 Grok":{"en":"Could not launch Grok","vi":"Không thể khởi chạy Grok"},"无法启动 Muse":{"en":"Could not launch Muse","vi":"Không thể khởi chạy Muse"},"无法打开浏览器，请手动访问：":{"en":"Couldn't open the browser; please visit manually: ","vi":"Không mở được trình duyệt; hãy tự truy cập: "},"无法解析 GitHub 域名，请检查网络或代理":{"en":"Cannot resolve the GitHub domain. Check your network or proxy","vi":"Không thể phân giải tên miền GitHub, hãy kiểm tra mạng hoặc proxy"},"无法读取无障碍状态：":{"en":"Could not read Accessibility status: ","vi":"Không đọc được trạng thái Trợ năng: "},"无障碍刚连上即被系统主动断开（Android 13–17 侧载受限设置 / 厂商后台安全拦截）。\\n":{"en":"Accessibility connected, then the system immediately disconnected it (Android 13–17 sideload restricted-settings / OEM background security blocking).\\n","vi":"Trợ năng vừa kết nối đã bị hệ thống chủ động ngắt (cài đặt bị hạn chế với ứng dụng cài ngoài trên Android 13–17 / hãng chặn bảo mật chạy nền).\\n"},"无障碍守护待命":{"en":"Accessibility guard on standby","vi":"Bảo vệ trợ năng đang chờ"},"无障碍尚未稳定连接":{"en":"Accessibility is not stably connected yet","vi":"Trợ năng chưa kết nối ổn định"},"无障碍已运行中 ✓":{"en":"Accessibility is running ✓","vi":"Trợ năng đang chạy ✓"},"无障碍已通过 ":{"en":"Accessibility enabled via ","vi":"Trợ năng đã bật qua "},"无障碍开启未稳定：":{"en":"Accessibility did not stay enabled: ","vi":"Trợ năng bật chưa ổn định: "},"无障碍掉线自动守护":{"en":"Accessibility drop auto-guard","vi":"Tự bảo vệ khi trợ năng bị ngắt"},"无障碍掉线自动守护: ":{"en":"Accessibility drop auto-guard: ","vi":"Tự bảo vệ khi trợ năng bị ngắt: "},"无障碍服务已断开（已被系统移出列表，无障碍守护将尝试自动拉回）":{"en":"Accessibility service disconnected (removed from the system list; the accessibility guard will try to restore it automatically)","vi":"Dịch vụ trợ năng đã ngắt kết nối (đã bị hệ thống loại khỏi danh sách; trình canh trợ năng sẽ thử tự khôi phục)"},"无障碍服务已解绑（系统列表仍勾选，多为后台清理或覆盖安装待重连）":{"en":"Accessibility service unbound (still checked in the system list; usually background cleanup or an overlay install awaiting reconnect)","vi":"Dịch vụ trợ năng đã bị gỡ liên kết (vẫn còn tích trong danh sách hệ thống; thường do dọn nền hoặc cài đè đang chờ kết nối lại)"},"无障碍服务已连接 · 自动识别 ":{"en":"Accessibility service connected · auto-detected ","vi":"Dịch vụ trợ năng đã kết nối · tự nhận diện "},"无障碍服务已通过 ":{"en":"Accessibility service connected via ","vi":"Dịch vụ Trợ năng đã kết nối qua "},"无障碍权限（按键与拦截）":{"en":"Accessibility permission (keys & interception)","vi":"Quyền trợ năng (phím và chặn)"},"无障碍运行中":{"en":"Accessibility running","vi":"Trợ năng đang chạy"},"日志已清空":{"en":"Log cleared","vi":"Đã xóa nhật ký"},"时，自动检测拦截、释放麦克风并秒切首选 AI（无需音量键）":{"en":", and it auto-detects and intercepts, releases the microphone and instantly switches to your preferred AI (no volume keys needed)","vi":", ứng dụng sẽ tự phát hiện và chặn, nhả micrô rồi chuyển ngay sang AI ưu tiên (không cần phím âm lượng)"},"星云 AI / 小兴语音":{"en":"Nebula AI / Xiaoxing voice (星云 AI / 小兴语音)","vi":"AI Tinh Vân / giọng nói Tiểu Hưng (星云 AI / 小兴语音)"},"暂无发布":{"en":"No releases yet","vi":"Chưa có bản phát hành"},"暂无记录，点击查看详情":{"en":"No records yet, tap to view details","vi":"Chưa có bản ghi, chạm để xem chi tiết"},"暂无运行日志，点击上方按钮即可实测 Google 语音或圈选搜索。":{"en":"No runtime logs yet. Tap a button above to test Google voice or Circle to Search.","vi":"Chưa có nhật ký chạy nào, nhấn nút ở trên để thử giọng nói Google hoặc Khoanh để tìm kiếm."},"更新日志与检查更新":{"en":"Changelog & update check","vi":"Nhật ký thay đổi và kiểm tra cập nhật"},"最近：":{"en":"Latest: ","vi":"Mới nhất: "},"未 Root（可选）":{"en":"Not rooted (optional)","vi":"Chưa Root (tùy chọn)"},"未占用双击音量+":{"en":"Double-press Volume + is free","vi":"Nhấn đúp Âm lượng + còn trống"},"未占用双击音量+，单击原生调音量":{"en":"Double-press Volume + is free; single press adjusts volume natively","vi":"Nhấn đúp Âm lượng + còn trống; nhấn một lần chỉnh âm lượng như gốc"},"未占用双击音量-":{"en":"Double-press Volume − is free","vi":"Nhấn đúp Âm lượng − còn trống"},"未占用音量上键":{"en":"Volume Up key is free","vi":"Phím tăng âm lượng còn trống"},"未占用音量上键，短按原生调音量，长按不冲突":{"en":"Volume Up key is free; short press adjusts volume natively, long press doesn't conflict","vi":"Phím tăng âm lượng còn trống; nhấn ngắn chỉnh âm lượng như gốc, nhấn giữ không xung đột"},"未启用 Root/Shizuku 且无直写权限":{"en":"Root/Shizuku not enabled and no direct-write permission","vi":"Chưa bật Root/Shizuku và không có quyền ghi trực tiếp"},"未安装 ":{"en":"Not installed: ","vi":"Chưa cài "},"未安装 ChatGPT":{"en":"ChatGPT not installed","vi":"Chưa cài ChatGPT"},"未安装 Google App":{"en":"Google App not installed","vi":"Chưa cài Google App"},"未安装 Grok":{"en":"Grok not installed","vi":"Chưa cài Grok"},"未安装 Muse":{"en":"Muse not installed","vi":"Chưa cài Muse"},"未安装 ai.x.grok; ":{"en":"ai.x.grok not installed; ","vi":"Chưa cài ai.x.grok; "},"未安装 com.facebook.aura; ":{"en":"com.facebook.aura not installed; ","vi":"Chưa cài com.facebook.aura; "},"未安装 com.openai.chatgpt; ":{"en":"com.openai.chatgpt not installed; ","vi":"Chưa cài com.openai.chatgpt; "},"未安装目标应用: ":{"en":"Target app not installed: ","vi":"Chưa cài ứng dụng đích: "},"未安装（可选）":{"en":"Not installed (optional)","vi":"Chưa cài (tùy chọn)"},"未开启":{"en":"Not enabled","vi":"Chưa bật"},"未找到实体电源键输入节点（请检查内核权限）":{"en":"Physical power-key input node not found (check kernel permissions)","vi":"Không tìm thấy nút đầu vào phím nguồn vật lý (kiểm tra quyền kernel)"},"未授":{"en":"not granted","vi":"chưa cấp"},"未授予存储权限，可直接截屏后用微信或支付宝扫一扫":{"en":"Storage permission not granted. Take a screenshot and scan it with WeChat or Alipay.","vi":"Chưa cấp quyền lưu trữ. Hãy chụp màn hình rồi dùng WeChat hoặc Alipay quét."},"未检测到 Root 或授权被拒绝（未 Root 设备可直接用免 Root / Shizuku 模式）":{"en":"No Root detected or authorization denied (non-rooted devices can use no-Root / Shizuku mode directly)","vi":"Không thấy Root hoặc bị từ chối cấp quyền (máy chưa Root dùng ngay chế độ không Root / Shizuku)"},"未检测到可安全冻结的 ":{"en":"No safely freezable ","vi":"Không phát hiện gói "},"未检测到可用 Root（可直接使用 Shizuku 免 Root 通道）":{"en":"No usable Root detected (you can use the Shizuku no-Root channel directly)","vi":"Không thấy Root khả dụng (có thể dùng ngay kênh Shizuku không cần Root)"},"未检测到运行中的 Shizuku，请启动 Shizuku 或在功能页启用 Root 模式":{"en":"No running Shizuku detected; start Shizuku or enable Root mode on the Features tab","vi":"Không thấy Shizuku đang chạy; hãy khởi động Shizuku hoặc bật chế độ Root ở thẻ Tính năng"},"未获得 Root 权限":{"en":"Root permission not granted","vi":"Chưa được cấp quyền Root"},"未获得 Root 权限（请检查 Magisk / KernelSU / APatch 授权）":{"en":"Root permission not granted (check Magisk / KernelSU / APatch authorization)","vi":"Chưa được cấp quyền Root (kiểm tra cấp quyền trong Magisk / KernelSU / APatch)"},"未获得 Root 权限，电源键直通待命":{"en":"Root permission not granted; power-key passthrough on standby","vi":"Chưa được cấp quyền Root, phím nguồn xuyên thẳng đang chờ"},"未设置 / 系统默认":{"en":"Not set / system default","vi":"Chưa đặt / mặc định hệ thống"},"未配置(Root 下自动临时指向 Google)":{"en":"Not configured (temporarily points to Google under Root)","vi":"Chưa cấu hình (tạm trỏ tới Google khi dùng Root)"},"本机安全可用":{"en":"Safe to use on this device","vi":"An toàn, dùng được trên máy này"},"本机安全推荐":{"en":"Safe pick on this device","vi":"Lựa chọn an toàn trên máy này"},"本机推荐 · 零冲突":{"en":"Recommended on this device · zero conflict","vi":"Nên dùng trên máy này · không xung đột"},"权限体检、全品牌冲突避让、玻璃外观、更新日志与诊断日志":{"en":"Permission checkup, all-brand conflict avoidance, glass appearance, changelog and diagnostic logs","vi":"Kiểm tra quyền, tránh xung đột mọi hãng, giao diện kính, nhật ký thay đổi và nhật ký chẩn đoán"},"查看全部模型（含未安装）":{"en":"View all models (including not installed)","vi":"Xem mọi mô hình (kể cả chưa cài)"},"检查中…":{"en":"Checking…","vi":"Đang kiểm tra…"},"检查失败":{"en":"Check failed","vi":"Kiểm tra thất bại"},"检查更新失败: ":{"en":"Update check failed: ","vi":"Kiểm tra cập nhật thất bại: "},"检查更新失败：":{"en":"Update check failed: ","vi":"Kiểm tra cập nhật thất bại: "},"检查更新完成(API): latest=v":{"en":"Update check complete (API): latest=v","vi":"Kiểm tra cập nhật hoàn tất (API): latest=v"},"检查更新完成(Web): latest=v":{"en":"Update check complete (Web): latest=v","vi":"Kiểm tra cập nhật hoàn tất (Web): latest=v"},"检测 Root":{"en":"Detect Root","vi":"Kiểm tra Root"},"检测中…":{"en":"Checking…","vi":"Đang kiểm tra…"},"检测到 GitHub 新版本 v":{"en":"New GitHub version detected: v","vi":"Phát hiện phiên bản GitHub mới v"},"检测到 Shizuku 就绪且首选为 ":{"en":"Shizuku is ready and the preferred assistant is ","vi":"Phát hiện Shizuku đã sẵn sàng và trợ lý ưu tiên là "},"检测到 Shizuku 就绪且默认助理非 Google，自动恢复中…":{"en":"Shizuku is ready and the default assistant is not Google; restoring automatically…","vi":"Phát hiện Shizuku đã sẵn sàng và trợ lý mặc định không phải Google, đang tự động khôi phục…"},"检测到 su":{"en":"su detected","vi":"Đã thấy su"},"检测到 su（未开启）":{"en":"su detected (not enabled)","vi":"Đã thấy su (chưa bật)"},"正在从系统层直改默认助理与长按电源键…":{"en":"Directly changing the default assistant and long-press power key at system level…","vi":"Đang sửa trực tiếp trợ lý mặc định và nhấn giữ phím nguồn ở cấp hệ thống…"},"正在保存…":{"en":"Saving…","vi":"Đang lưu…"},"正在写入…":{"en":"Writing…","vi":"Đang ghi…"},"正在唤起 ":{"en":"Invoking ","vi":"Đang gọi "},"正在安全冻结官方语音助手…":{"en":"Safely freezing the official voice assistant…","vi":"Đang đóng băng an toàn trợ lý giọng nói chính hãng…"},"正在恢复已冻结的官方语音助手…":{"en":"Restoring frozen official voice assistant…","vi":"Đang khôi phục trợ lý giọng nói chính hãng đã đóng băng…"},"正在检测 Root (UID 0) 环境…":{"en":"Detecting Root (UID 0) environment…","vi":"Đang kiểm tra môi trường Root (UID 0)…"},"正在申请 Root (UID 0) 权限…":{"en":"Requesting Root (UID 0) permission…","vi":"Đang xin quyền Root (UID 0)…"},"正在还原系统原始配置…":{"en":"Restoring original system configuration…","vi":"Đang khôi phục cấu hình hệ thống gốc…"},"正在连接 GitHub Releases 检测最新版本…":{"en":"Connecting to GitHub Releases to check the latest version…","vi":"Đang kết nối GitHub Releases để kiểm tra bản mới nhất…"},"正在通过 Root (UID 0) 解锁保活并强开无障碍…":{"en":"Unlocking keep-alive and force-enabling Accessibility via Root (UID 0)…","vi":"Đang mở khóa giữ sống và bật cưỡng bức trợ năng qua Root (UID 0)…"},"正在通过 Shizuku 解锁保活并稳定开启无障碍…":{"en":"Unlocking keep-alive and stably enabling Accessibility via Shizuku…","vi":"Đang mở khóa giữ sống và bật ổn định trợ năng qua Shizuku…"},"正在通过持久直写权限重新连接无障碍…":{"en":"Reconnecting Accessibility via persistent direct-write permission…","vi":"Đang kết nối lại trợ năng bằng quyền ghi trực tiếp bền vững…"},"每 6 小时静默检测一次新版本（API + Web 双通道防限流）":{"en":"Silently checks for a new version every 6 hours (API + Web dual channel to avoid rate limits)","vi":"Lặng lẽ kiểm tra bản mới mỗi 6 giờ (hai kênh API + Web để tránh giới hạn tần suất)"},"沉浸栏适配降级: ":{"en":"Immersive bar adaptation fallback: ","vi":"Dự phòng thích ứng thanh hệ thống: "},"注意连续按降音量":{"en":"Mind repeated volume-down presses","vi":"Lưu ý khi nhấn giảm âm lượng liên tục"},"液态玻璃":{"en":"Liquid glass","vi":"Kính lỏng"},"清理僵尸绑定: 已摘除并等待 450ms\\n":{"en":"Zombie-binding cleanup: removed and waiting 450ms\\n","vi":"Dọn liên kết treo: đã gỡ và chờ 450ms\\n"},"清空":{"en":"Clear","vi":"Xóa"},"点上方「切换」展开本机 ":{"en":"Tap “Switch” above to expand the ","vi":"Chạm “Đổi” ở trên để mở rộng "},"点右上角 ⋮ → 允许受限制的设置，再返回无障碍开启":{"en":"Tap ⋮ at the top right → Allow restricted settings, then return to Accessibility to enable it","vi":"Chạm ⋮ ở góc trên bên phải → Cho phép cài đặt bị hạn chế, rồi quay lại trợ năng để bật"},"点按 100% 原生调音量 · 唤起 AI 自动精准还原原音量（适配 150 级精细音量）":{"en":"Tap for 100% native volume adjustment · invoking AI precisely restores the original volume (supports 150-step fine volume)","vi":"Chạm để chỉnh âm lượng gốc 100% · gọi AI sẽ khôi phục chính xác âm lượng ban đầu (hỗ trợ 150 mức âm lượng mịn)"},"点此授权 Shizuku":{"en":"Tap to authorize Shizuku","vi":"Chạm để cấp quyền Shizuku"},"热切默认助理(":{"en":"Hot-switching default assistant (","vi":"Chuyển nhanh trợ lý mặc định ("},"热切默认助理=ChatGPT; ":{"en":"Hot-switched default assistant=ChatGPT; ","vi":"Đã chuyển nhanh trợ lý mặc định=ChatGPT; "},"热切默认助理=Google; ":{"en":"Hot-switched default assistant=Google; ","vi":"Đã chuyển nhanh trợ lý mặc định=Google; "},"热切默认助理=Grok; ":{"en":"Hot-switched default assistant=Grok; ","vi":"Đã chuyển nhanh trợ lý mặc định=Grok; "},"热切默认助理=Muse; ":{"en":"Hot-switched default assistant=Muse; ","vi":"Đã chuyển nhanh trợ lý mặc định=Muse; "},"状态刷新异常: ":{"en":"Status refresh error: ","vi":"Lỗi làm mới trạng thái: "},"环境与权限体检":{"en":"Environment & permission checkup","vi":"Kiểm tra môi trường và quyền"},"玻璃外观":{"en":"Glass appearance","vi":"Giao diện kính"},"用于监听实体按键手势、自动检测并拦截国产自带语音助手（支持喊唤醒词或长按电源键转接所选 AI），并在唤起语音模式时自动点进通话入口，自动避让截屏、息屏、锁屏、相机与通话，绝不收集或上传隐私内容。":{"en":"Used to listen for physical-button gestures, automatically detect and intercept the built-in voice assistant on Chinese-brand phones (supporting wake-word calls or long-pressing the power key to hand off to your chosen AI), automatically tap into the call entry when voice mode is invoked, and automatically stay out of the way during screenshots, screen-off, lock screen, camera use, and calls. It never collects or uploads private content.","vi":"Dùng để lắng nghe cử chỉ phím vật lý, tự động phát hiện và chặn trợ lý giọng nói tích hợp sẵn của hãng máy Trung Quốc (hỗ trợ gọi bằng từ đánh thức hoặc nhấn giữ phím nguồn để chuyển sang AI đã chọn), tự động chạm vào mục gọi khi gọi chế độ giọng nói, và tự động tránh can thiệp khi chụp màn hình, tắt màn hình, khóa màn hình, dùng máy ảnh và gọi điện; tuyệt đối không thu thập hay tải lên nội dung riêng tư."},"电源+音量- 截屏自动避让":{"en":"Power + Volume − screenshot is auto-avoided","vi":"Tự né chụp màn hình Nguồn + Âm lượng −"},"电源键策略":{"en":"Power key policy","vi":"Chính sách phím nguồn"},"监听到无障碍状态变化":{"en":"Accessibility state change detected","vi":"Phát hiện thay đổi trạng thái trợ năng"},"直唤默认 AI":{"en":"Invoke default AI directly","vi":"Gọi trực tiếp AI mặc định"},"直唤默认 AI（含底层直通）":{"en":"Invoke default AI directly (with low-level passthrough)","vi":"Gọi trực tiếp AI mặc định (kèm truyền thẳng cấp thấp)"},"直接唤起 Google 圈选搜索识屏":{"en":"Directly open Google Circle to Search to search the screen","vi":"Mở trực tiếp Khoanh vùng tìm kiếm của Google để tìm trên màn hình"},"直接打开 Google Gemini App 对话/语音":{"en":"Open the Google Gemini app directly for chat/voice","vi":"Mở trực tiếp ứng dụng Google Gemini để trò chuyện/thoại"},"直达 ":{"en":"Direct to ","vi":"Vào thẳng "},"相机拍照中":{"en":"Camera in use","vi":"Đang dùng camera"},"相机拍照自动避让":{"en":"Auto-yield in Camera","vi":"Tự nhường khi chụp ảnh"},"真我 realme":{"en":"realme","vi":"realme"},"短按原生调音量":{"en":"Short press adjusts volume natively","vi":"Nhấn ngắn chỉnh âm lượng như gốc"},"短按原生调音量，长按不冲突":{"en":"Short press adjusts volume natively; long press doesn't conflict","vi":"Nhấn ngắn chỉnh âm lượng như gốc, nhấn giữ không xung đột"},"短按已原生放行":{"en":"Short press passes through natively","vi":"Nhấn ngắn được cho qua như gốc"},"短按组合不触发 3 秒系统快捷键":{"en":"Short-press combo doesn't trigger the 3-second system shortcut","vi":"Tổ hợp nhấn ngắn không kích hoạt phím tắt hệ thống 3 giây"},"短按组合不触发系统快捷方式":{"en":"Short-press combo doesn't trigger system shortcuts","vi":"Tổ hợp nhấn ngắn không kích hoạt phím tắt hệ thống"},"确认冻结":{"en":"Confirm freeze","vi":"Xác nhận đóng băng"},"磨砂玻璃":{"en":"Frosted glass","vi":"Kính mờ"},"磨砂玻璃与液态玻璃各自独立保存强度，实时同步页面卡片与底部滑动栏":{"en":"Frosted glass and liquid glass save their intensity independently, syncing live to page cards and the bottom slider bar","vi":"Kính mờ và kính lỏng lưu độ đậm riêng, đồng bộ trực tiếp tới thẻ trang và thanh trượt dưới cùng"},"磨砂程度":{"en":"Frost level","vi":"Mức độ mờ"},"稍后提醒":{"en":"Remind me later","vi":"Nhắc lại sau"},"空命令":{"en":"Empty command","vi":"Lệnh trống"},"窗口触发":{"en":"window trigger","vi":"kích hoạt từ cửa sổ"},"立即下载 v":{"en":"Download v","vi":"Tải ngay v"},"立即检查更新":{"en":"Check for updates now","vi":"Kiểm tra cập nhật ngay"},"立即还原":{"en":"Restore now","vi":"Khôi phục ngay"},"系统3秒快捷键已开·短按无冲突":{"en":"System 3-second shortcut is on · no short-press conflict","vi":"Phím tắt hệ thống 3 giây đang bật · nhấn ngắn không xung đột"},"系统兼容适配":{"en":"System compatibility","vi":"Tương thích hệ thống"},"系统冲突避让保护":{"en":"System conflict avoidance","vi":"Tránh xung đột hệ thống"},"系统助手 / Essential":{"en":"System assistant / Essential","vi":"Trợ lý hệ thống / Essential"},"系统助理设置":{"en":"System assistant settings","vi":"Cài đặt trợ lý hệ thống"},"系统圈选/识屏":{"en":"System Circle Search / screen recognition","vi":"Khoanh tròn tìm kiếm / nhận diện màn hình hệ thống"},"系统在 15 秒内连续 ":{"en":"The system forcibly revoked accessibility ","vi":"Hệ thống đã cưỡng chế thu hồi trợ năng "},"系统尚未绑定无障碍服务，请打开无障碍页手动切换一次开关，并允许应用后台运行。":{"en":"The system has not bound the Accessibility service yet. Open the Accessibility page, toggle the switch once manually, and allow the app to run in the background.","vi":"Hệ thống chưa liên kết dịch vụ Trợ năng. Hãy mở trang Trợ năng, tự bật/tắt công tắc một lần và cho phép ứng dụng chạy nền."},"系统层写入返回异常：":{"en":"System-layer write returned an error: ","vi":"Ghi tầng hệ thống trả về lỗi: "},"系统快照":{"en":"System snapshot","vi":"Bản sao lưu hệ thống"},"系统息屏快呼键 · 已隔离":{"en":"System screen-off quick-dial key · isolated","vi":"Phím gọi nhanh khi tắt màn hình của hệ thống · đã cách ly"},"系统拦截了无障碍写入（Android 13–17 受限设置保护）。\\n":{"en":"The system blocked the Accessibility write (Android 13–17 restricted-settings protection).\\n","vi":"Hệ thống đã chặn ghi Trợ năng (bảo vệ cài đặt bị hạn chế trên Android 13–17).\\n"},"系统拦截或未立即生效，可点手动入口确认":{"en":"Blocked by the system or not yet in effect; use the manual entry point to check","vi":"Bị hệ thống chặn hoặc chưa có hiệu lực ngay; hãy dùng lối vào thủ công để kiểm tra"},"系统未占用音量上键":{"en":"The system doesn't use the Volume Up key","vi":"Hệ thống không chiếm phím tăng âm lượng"},"系统熄屏快拍键 · 已隔离":{"en":"System screen-off snapshot key · isolated","vi":"Phím chụp nhanh khi tắt màn hình của hệ thống · đã cách ly"},"系统街拍已开 · 建议避开":{"en":"System street camera is on · best avoided","vi":"Camera đường phố của hệ thống đang bật · nên tránh"},"系统语音助手":{"en":"System voice assistant","vi":"Trợ lý giọng nói hệ thống"},"系统语音唤醒":{"en":"system voice wake-up","vi":"đánh thức bằng giọng nói hệ thống"},"系统闪拍已开 · 建议避开":{"en":"System flash camera is on · best avoided","vi":"Chụp nhanh của hệ thống đang bật · nên tránh"},"系统默认数字助理":{"en":"System default digital assistant","vi":"Trợ lý số mặc định của hệ thống"},"系统默认语音助手":{"en":"System default voice assistant","vi":"Trợ lý giọng nói mặc định của hệ thống"},"索尼":{"en":"Sony","vi":"Sony"},"红魔 / 努比亚":{"en":"REDMAGIC / nubia","vi":"REDMAGIC / nubia"},"维持 GVoice Air 后台隐身存活并守护无障碍服务不断开":{"en":"Keeps GVoice Air alive invisibly in the background and guards the accessibility service from disconnecting","vi":"Giữ GVoice Air hoạt động ẩn ở nền và bảo vệ dịch vụ trợ năng không bị ngắt kết nối"},"缺 Gemini":{"en":"Missing Gemini","vi":"Thiếu Gemini"},"缺 Google":{"en":"Missing Google","vi":"Thiếu Google"},"网络连接失败":{"en":"Network connection failed","vi":"Kết nối mạng thất bại"},"网络连接失败，请稍后重试":{"en":"Network connection failed. Please try again later","vi":"Kết nối mạng thất bại, vui lòng thử lại sau"},"联想":{"en":"Lenovo","vi":"Lenovo"},"腾讯元宝":{"en":"Tencent Yuanbao (腾讯元宝)","vi":"Tencent Yuanbao (腾讯元宝)"},"自动兼容豆包与小豆客户端":{"en":"Automatically supports both Doubao (豆包) and Xiaodou (小豆) clients","vi":"Tự động tương thích cả ứng dụng Doubao (豆包) và Xiaodou (小豆)"},"自动兼容通义与国际版 Qwen":{"en":"Automatically supports both Tongyi (通义) and international Qwen","vi":"Tự động tương thích cả Tongyi (通义) và Qwen bản quốc tế"},"自动恢复默认助理未完全成功: ":{"en":"Auto-restore of the default assistant did not fully succeed: ","vi":"Tự động khôi phục trợ lý mặc định chưa hoàn toàn thành công: "},"自动捕捉语音/圈选包名 (15秒)":{"en":"Auto-capture voice/circle-search package name (15s)","vi":"Tự bắt tên gói giọng nói/khoanh vùng (15 giây)"},"自动智能":{"en":"Auto (smart)","vi":"Tự động (thông minh)"},"自动智能优选":{"en":"Auto smart selection","vi":"Tự chọn thông minh"},"自动检测并拦截「":{"en":"Auto-detect and intercept “","vi":"Tự phát hiện và chặn “"},"自检授权":{"en":"Check authorization","vi":"Tự kiểm tra quyền"},"若上方策略为「直唤默认 AI」，GVoice Air 将自动开启 Root 底层电源键直通监听，长按电源键可直接唤起「":{"en":"If the policy above is “Invoke default AI directly”, GVoice Air will automatically enable Root low-level power key passthrough listening, so long-pressing the power key directly invokes “","vi":"Nếu chính sách ở trên là “Gọi trực tiếp AI mặc định”, GVoice Air sẽ tự bật nghe truyền thẳng phím nguồn cấp thấp bằng Root, nhấn giữ phím nguồn sẽ gọi trực tiếp “"},"若无障碍开关置灰，请先点下方「解锁受限设置」允许受限制的设置":{"en":"If the Accessibility switch is greyed out, first tap “Unlock restricted settings” below to allow restricted settings","vi":"Nếu công tắc trợ năng bị xám, hãy chạm “Mở khóa cài đặt bị hạn chế” bên dưới trước để cho phép cài đặt bị hạn chế"},"荣耀":{"en":"Honor","vi":"Honor"},"蓝心小V / Jovi":{"en":"BlueLM Xiao V / Jovi (蓝心小V)","vi":"Tiểu V Lam Tâm / Jovi (蓝心小V)"},"蓝心小V / Jovi (":{"en":"Lanxin Xiao V (蓝心小V) / Jovi (","vi":"Lanxin Xiao V (蓝心小V) / Jovi ("},"解锁受限设置":{"en":"Unlock restricted settings","vi":"Mở khóa cài đặt bị hạn chế"},"解锁开无障碍":{"en":"Unlock to enable Accessibility","vi":"Mở khóa để bật trợ năng"},"触发震动反馈":{"en":"Trigger haptic feedback","vi":"Rung phản hồi khi kích hoạt"},"记录唤起、拦截与系统冲突避让详情":{"en":"Records invocation, interception and system conflict avoidance details","vi":"Ghi chi tiết gọi, chặn và tránh xung đột hệ thống"},"设置":{"en":"Settings","vi":"Cài đặt"},"该系统隐藏了原生助理设置，请用左侧按钮一键写入":{"en":"This system hides the native assistant settings; use the button on the left to write it in one tap","vi":"Hệ thống này ẩn cài đặt trợ lý gốc; hãy dùng nút bên trái để ghi một chạm"},"语音唤醒 · 国产助手拦截":{"en":"Voice wake · Chinese OEM assistant interception","vi":"Đánh thức bằng giọng nói · Chặn trợ lý hãng Trung Quốc"},"语音唤醒/官方助手拦截: ":{"en":"Voice wake / official assistant interception: ","vi":"Đánh thức giọng nói / chặn trợ lý chính hãng: "},"语音喊「":{"en":"When you say “","vi":"Khi bạn nói “"},"语音拦截":{"en":"Voice-intercept ","vi":"Chặn giọng nói: "},"语音拦截包（":{"en":"Voice interception packages (","vi":"Gói chặn giọng nói ("},"语音浮层":{"en":"voice overlay","vi":"lớp phủ giọng nói"},"请做两步永久解除：\\n":{"en":"Two steps to remove this permanently:\\n","vi":"Làm hai bước sau để gỡ bỏ vĩnh viễn:\\n"},"请允许后台高耗电/无限制，并在最近任务加锁防杀":{"en":"Please allow high background power use / unrestricted, and lock it in Recents to prevent killing","vi":"Hãy cho phép dùng điện nền cao / không giới hạn, và khóa ứng dụng trong mục Gần đây để chống bị tắt"},"请先启动 Shizuku":{"en":"Start Shizuku first","vi":"Hãy khởi động Shizuku trước"},"请先启动 Shizuku 或启用 Root 模式后再试。":{"en":"Start Shizuku or enable Root mode first, then try again.","vi":"Hãy khởi động Shizuku hoặc bật chế độ Root trước rồi thử lại."},"请先安装 com.google.android.googlequicksearchbox 后再试。":{"en":"Install com.google.android.googlequicksearchbox first, then try again.","vi":"Hãy cài com.google.android.googlequicksearchbox trước rồi thử lại."},"请先开启 GVoice Air 无障碍服务":{"en":"Please enable the GVoice Air accessibility service first","vi":"Hãy bật dịch vụ trợ năng của GVoice Air trước"},"请先开启无障碍服务再捕捉":{"en":"Please enable the accessibility service before capturing","vi":"Hãy bật dịch vụ trợ năng trước khi bắt"},"请开启 Root 模式、授权 Shizuku，或点「解锁受限设置」后前往无障碍页手动开启。":{"en":"Enable Root mode, authorize Shizuku, or tap “Unlock restricted settings”, then open the Accessibility page and enable it manually.","vi":"Hãy bật chế độ Root, cấp quyền cho Shizuku, hoặc chạm “Mở khóa cài đặt bị hạn chế” rồi vào trang Trợ năng bật thủ công."},"请授予存储权限后自动保存收款码":{"en":"Please grant storage permission; the payment codes will then be saved automatically","vi":"Hãy cấp quyền lưu trữ, mã nhận tiền sẽ tự động được lưu"},"请求 Shizuku 权限失败: ":{"en":"Failed to request Shizuku permission: ","vi":"Yêu cầu quyền Shizuku thất bại: "},"请点「解锁受限设置」→ 右上角 ⋮ → 允许受限制的设置，再点「打开无障碍页」手动打开一次即可。":{"en":"Tap “Unlock restricted settings” → ⋮ at top right → Allow restricted settings, then tap “Open Accessibility page” and turn it on once manually.","vi":"Hãy chạm “Mở khóa cài đặt bị hạn chế” → ⋮ ở góc trên bên phải → Cho phép cài đặt bị hạn chế, rồi chạm “Mở trang Trợ năng” và tự bật một lần."},"请点右上角 ⋮ → 允许受限制的设置，再返回开启无障碍":{"en":"Tap ⋮ at the top right → Allow restricted settings, then come back and enable Accessibility","vi":"Chạm ⋮ ở góc trên bên phải → Cho phép cài đặt bị hạn chế, rồi quay lại bật trợ năng"},"请直接截屏后使用微信或支付宝扫一扫":{"en":"Please take a screenshot and scan it with WeChat or Alipay","vi":"Hãy chụp màn hình rồi dùng WeChat hoặc Alipay để quét"},"谷歌圈搜":{"en":"Google Circle to Search","vi":"Circle to Search của Google"},"谷歌圈搜 (Circle to Search)":{"en":"Google Circle to Search","vi":"Khoanh vùng tìm kiếm của Google (Circle to Search)"},"谷歌圈选":{"en":"Google Circle to Search","vi":"Khoanh để tìm kiếm"},"豆包":{"en":"Doubao (豆包)","vi":"Doubao (豆包)"},"豆包 / 小豆":{"en":"Doubao (豆包) / Xiaodou (小豆)","vi":"Doubao (豆包) / Xiaodou (小豆)"},"赞赏":{"en":"Tip","vi":"Gửi thưởng"},"超级小爱 / 小爱同学":{"en":"Super XiaoAI / XiaoAI (超级小爱 / 小爱同学)","vi":"Siêu Tiểu Ái / Tiểu Ái (超级小爱 / 小爱同学)"},"超级小爱圈屏 / 传送门":{"en":"Super XiaoAI circle screen / Portal (超级小爱圈屏 / 传送门)","vi":"Khoanh màn hình Siêu Tiểu Ái / Portal (超级小爱圈屏 / 传送门)"},"运行中 · ":{"en":"Running · ","vi":"Đang chạy · "},"运行中 · 待授权":{"en":"Running · awaiting authorization","vi":"Đang chạy · chờ cấp quyền"},"运行中 ✓":{"en":"Running ✓","vi":"Đang chạy ✓"},"连接 GitHub 超时，请稍后重试":{"en":"Connection to GitHub timed out. Please try again later","vi":"Kết nối tới GitHub hết thời gian chờ, vui lòng thử lại sau"},"连接复查: state=":{"en":"Connection recheck: state=","vi":"Kiểm tra lại kết nối: state="},"连续重连失败，请点击自检授权后重试":{"en":"Repeated reconnection failed; tap the self-check/authorization button, then retry","vi":"Kết nối lại nhiều lần thất bại, hãy chạm nút tự kiểm tra/cấp quyền rồi thử lại"},"退出设置页或后台被系统悄悄关闭无障碍时，利用持久直写 / Shizuku / Root 自动瞬间拉回":{"en":"If Accessibility is quietly turned off by the system after leaving Settings or in the background, instantly restores it via persistent direct write / Shizuku / Root","vi":"Nếu hệ thống lặng lẽ tắt trợ năng sau khi rời Cài đặt hoặc ở nền, sẽ bật lại ngay bằng ghi trực tiếp bền vững / Shizuku / Root"},"选择默认 AI":{"en":"Choose default AI","vi":"Chọn AI mặc định"},"通义 / Qwen":{"en":"Qwen (通义千问)","vi":"Qwen (通义千问)"},"通义千问 / Qwen":{"en":"Qwen (通义千问)","vi":"Qwen (通义千问)"},"通话/来电中":{"en":"In a call / incoming call","vi":"Đang gọi / có cuộc gọi đến"},"通过静音最小化常驻通知将进程提权至前台级，防止 OriginOS 等国产系统退出设置页即杀进程":{"en":"Uses a silent, minimal persistent notification to raise the process to foreground level, preventing Chinese OEM systems like OriginOS from killing it as soon as you leave Settings","vi":"Dùng thông báo thường trực im lặng, tối giản để nâng tiến trình lên mức tiền cảnh, tránh các hệ thống hãng Trung Quốc như OriginOS tắt ngay khi rời Cài đặt"},"通道中断，正在自动重连…":{"en":"Channel interrupted, reconnecting automatically…","vi":"Kênh bị gián đoạn, đang tự kết nối lại…"},"重启自动恢复 Google 默认助理成功":{"en":"Google restored as the default assistant automatically after restart","vi":"Khôi phục tự động Google làm trợ lý mặc định sau khởi động lại thành công"},"重新打开主界面":{"en":"Reopen main screen","vi":"Mở lại màn hình chính"},"重新检查更新":{"en":"Check for updates again","vi":"Kiểm tra cập nhật lại"},"重置":{"en":"Reset","vi":"Đặt lại"},"重置默认":{"en":"Reset to defaults","vi":"Đặt lại mặc định"},"锁屏时不触发按键，防口袋误触与锁屏快捷功能冲突":{"en":"Doesn't trigger keys on the lock screen, preventing pocket touches and conflicts with lock-screen shortcuts","vi":"Không kích hoạt phím ở màn hình khóa, tránh chạm nhầm trong túi và xung đột phím tắt màn hình khóa"},"锁屏界面":{"en":"Lock screen","vi":"Màn hình khóa"},"锁屏界面自动避让":{"en":"Auto-yield on lock screen","vi":"Tự nhường ở màn hình khóa"},"长按 音量上键":{"en":"Long-press Volume Up","vi":"Nhấn giữ Tăng âm lượng"},"长按 音量下键":{"en":"Long-press Volume Down","vi":"Nhấn giữ Giảm âm lượng"},"长按判定时长":{"en":"Long-press detection duration","vi":"Thời gian nhận diện nhấn giữ"},"长按电源键写入策略（自动适配 ":{"en":"Long-press power key write policy (auto-adapts to ","vi":"Chính sách ghi cho nhấn giữ phím nguồn (tự thích ứng với "},"长按音量+":{"en":"Long-press Volume +","vi":"Nhấn giữ Âm lượng +"},"长按音量-":{"en":"Long-press Volume −","vi":"Nhấn giữ Âm lượng −"},"需 Shizuku / Root":{"en":"Needs Shizuku / Root","vi":"Cần Shizuku / Root"},"需重切无障碍":{"en":"Needs Accessibility re-toggle","vi":"Cần tắt/bật lại trợ năng"},"音量±同按":{"en":"Volume ± together","vi":"Nhấn đồng thời Âm lượng ±"},"项): ":{"en":" items): ","vi":" mục): "},"首选 AI 切换为 -> ":{"en":"Preferred AI switched to -> ","vi":"Đã đổi AI ưu tiên thành -> "},"首选 AI 快捷唤起":{"en":"Preferred AI quick invoke","vi":"Gọi nhanh AI ưu tiên"},"魅族":{"en":"Meizu","vi":"Meizu"},"默认 AI 已切换为「":{"en":"Default AI switched to “","vi":"Đã đổi AI mặc định thành “"},"默认 AI 模型":{"en":"Default AI model","vi":"Mô hình AI mặc định"},"默认助理非Google(跳过VIS); ":{"en":"Default assistant is not Google (skipping VIS); ","vi":"Trợ lý mặc định không phải Google (bỏ qua VIS); "},"默认开启：点按原生调音量、唤起自动还原；关闭后，已开启手势的对应按键将不再调节音量":{"en":"On by default: tap adjusts volume natively, invoking restores it automatically; when off, keys with gestures enabled no longer adjust volume","vi":"Mặc định bật: chạm chỉnh âm lượng gốc, gọi AI tự khôi phục; khi tắt, phím đã bật cử chỉ sẽ không còn chỉnh âm lượng"},"默认息屏双击音量- 为熄屏快拍":{"en":"By default, double-press Volume − with screen off is screen-off snapshot","vi":"Mặc định nhấn đúp Âm lượng − khi tắt màn hình là chụp nhanh"},"默认数字助理已热切为: ":{"en":"Default digital assistant hot-switched to: ","vi":"Đã chuyển nhanh trợ lý số mặc định thành: "},"默认数字助理已设为 Google":{"en":"Default digital assistant set to Google","vi":"Đã đặt trợ lý số mặc định là Google"},"（保留原厂电源键）":{"en":" (keeping the stock power key)","vi":" (giữ phím nguồn gốc của hãng)"},"（免切默认助理）":{"en":" (no need to switch the default assistant)","vi":" (không cần đổi trợ lý mặc định)"},"（含长按电源键底层直通）":{"en":" (including low-level long-press power-key passthrough)","vi":" (kèm phím nguồn nhấn giữ xuyên thẳng ở tầng thấp)"},"（官方助手: ":{"en":" (official assistant: ","vi":" (trợ lý hãng: "},"（检测到快捷启动已开）":{"en":" (quick launch detected on)","vi":" (đã phát hiện khởi động nhanh đang bật)"},"（街拍已开）":{"en":" (street camera on)","vi":" (camera đường phố đang bật)"},"（需 Android 15+），圈选将走 VIS + 冷启动重试":{"en":" (Android 15+ required); Circle to Search will use VIS + cold-start retry","vi":" (cần Android 15+); Khoanh vùng tìm kiếm sẽ dùng VIS + thử lại khi khởi động nguội"},"）· 当前即为最新版 v":{"en":") · You're already on the latest version v","vi":") · Bạn đã dùng bản mới nhất v"},"），开启 Root 模式或 Root 版 Shizuku 即可免切助理秒开":{"en":"); enable Root mode or Root Shizuku to open instantly without switching assistants","vi":"); bật chế độ Root hoặc Shizuku bản Root để mở ngay mà không cần đổi trợ lý"},"，后续有更高版本时将再次提醒":{"en":", you'll be reminded again when a higher version is available","vi":", sẽ nhắc lại khi có bản cao hơn"},"，尚未发布首个 Release":{"en":", first Release not published yet","vi":", chưa phát hành Release đầu tiên"},"，已联动开启 Root 电源键底层直通 -> ":{"en":", and also enabled Root low-level power-key passthrough -> ","vi":", đồng thời đã bật phím nguồn xuyên thẳng tầng thấp bằng Root -> "},"，并启用 Root 电源键直通 → 长按电源键直唤 ":{"en":", and enabled Root power-key passthrough → long-press the power key to wake ","vi":", và đã bật phím nguồn xuyên thẳng bằng Root → nhấn giữ phím nguồn để gọi thẳng "},"，建议升级以获得最新功能与修复。":{"en":", and upgrading is recommended for the latest features and fixes.","vi":", bạn nên nâng cấp để có tính năng và bản sửa lỗi mới nhất."},"，点击下方按钮下载最新安装包或查看发布说明。":{"en":", tap the button below to download the latest installer or view the release notes.","vi":", nhấn nút bên dưới để tải bản cài đặt mới nhất hoặc xem ghi chú phát hành."},"，点击下载更新":{"en":", tap to download the update","vi":", chạm để tải bản cập nhật"},"，自动保持该 AI 为默认助理…":{"en":", keeping this AI as the default assistant automatically…","vi":", đang tự động giữ AI này làm trợ lý mặc định…"},"，请打开 GVoice Air 检查日志":{"en":", please open GVoice Air and check the log","vi":", vui lòng mở GVoice Air để kiểm tra nhật ký"},"：侧键承担相机快启，音量键较宽松；已内置截屏与 3 秒无障碍防冲突。":{"en":": the side key handles quick camera launch and the volume keys are fairly free; built-in guards against screenshot and the 3-second accessibility shortcut conflicts.","vi":": phím cạnh đảm nhiệm mở nhanh camera, phím âm lượng khá trống; đã tích hợp chống xung đột chụp màn hình và phím tắt trợ năng 3 giây."},"：具备独立实体快门键，音量键映射空间充裕。":{"en":": has a dedicated physical shutter key; plenty of room for volume-key mapping.","vi":": có phím chụp vật lý riêng; nhiều không gian gán phím âm lượng."},"：兼容 AirTriggers 肩键与音量键独立映射。":{"en":": compatible with AirTriggers shoulder keys and independent volume-key mapping.","vi":": tương thích phím vai AirTriggers và gán phím âm lượng độc lập."},"：已适配 Folax/Ella 拦截与截屏/息屏保护。":{"en":": adapted for Folax/Ella interception and screenshot/screen-off protection.","vi":": đã thích ứng chặn Folax/Ella và bảo vệ chụp màn hình/tắt màn hình."},"：已隔离游戏肩键/侧滑键，音量键已配置截屏与息屏保护。":{"en":": gaming shoulder/slide keys are isolated; volume keys have screenshot and screen-off protection configured.","vi":": đã cách ly phím vai/phím trượt chơi game; phím âm lượng đã cấu hình bảo vệ chụp màn hình và tắt màn hình."},"：接近原生 Android 键位，兼容侧边快捷键与标准截屏避让。":{"en":": near-stock Android key layout; compatible with the side shortcut key and standard screenshot avoidance.","vi":": bố cục phím gần Android gốc; tương thích phím tắt cạnh bên và né chụp màn hình tiêu chuẩn."},"：标准 AOSP 按键布局，已内置截屏、息屏与相机自动避让。":{"en":": standard AOSP key layout with built-in auto-avoidance for screenshot, screen-off and camera.","vi":": bố cục phím AOSP tiêu chuẩn, đã tích hợp tự né chụp màn hình, tắt màn hình và camera."},"：系统占「息屏双击音量- 熄屏快拍」与「息屏长按音量- 语音快呼」；强推用「音量±同按」与「长按音量+」。":{"en":": the system uses “double-press Volume − with screen off for screen-off snapshot” and “long-press Volume − with screen off for voice quick-dial”; strongly recommended: “Volume ± together” and “long-press Volume +”.","vi":": hệ thống chiếm “nhấn đúp Âm lượng − khi tắt màn hình để chụp nhanh” và “nhấn giữ Âm lượng − khi tắt màn hình để gọi nhanh bằng giọng nói”; rất nên dùng “Nhấn đồng thời Âm lượng ±” và “nhấn giữ Âm lượng +”."},"：系统占「息屏双击音量- 街拍相机」与「长按电源 0.5s 呼小爱」":{"en":": the system uses “double-press Volume − with screen off for street camera” and “long-press Power 0.5s to call XiaoAI”","vi":": hệ thống chiếm “nhấn đúp Âm lượng − khi tắt màn hình để mở camera đường phố” và “nhấn giữ Nguồn 0.5s để gọi Tiểu Ái”"},"：系统占「息屏双击音量- 闪拍相机」；推荐「音量±同按」与「长按音量+」。":{"en":": the system uses “double-press Volume − with screen off for flash camera”; recommended: “Volume ± together” and “long-press Volume +”.","vi":": hệ thống chiếm “nhấn đúp Âm lượng − khi tắt màn hình để chụp nhanh”; nên dùng “Nhấn đồng thời Âm lượng ±” và “nhấn giữ Âm lượng +”."},"：系统占「息屏长按音量- 快捷启动(手电筒/抓拍)」与「电源+音量- 截屏」":{"en":": the system uses “long-press Volume − with screen off for quick launch (flashlight/snapshot)” and “Power + Volume − for screenshot”","vi":": hệ thống chiếm “nhấn giữ Âm lượng − khi tắt màn hình để khởi động nhanh (đèn pin/chụp nhanh)” và “Nguồn + Âm lượng − để chụp màn hình”"},"：音量键冲突少，已适配 Aicy 拦截与截屏/息屏避让。":{"en":": few volume-key conflicts; adapted for Aicy interception and screenshot/screen-off avoidance.","vi":": ít xung đột phím âm lượng; đã thích ứng chặn Aicy và né chụp màn hình/tắt màn hình."},"：音量键布局宽松，兼容手势快启与截屏防误触。":{"en":": roomy volume-key layout; compatible with gesture quick-launch and accidental-screenshot guard.","vi":": bố cục phím âm lượng rộng rãi; tương thích mở nhanh bằng cử chỉ và chống chụp màn hình nhầm."},"；推荐「音量±同按」与「长按音量+」。":{"en":"; recommended: “Volume ± together” and “long-press Volume +”.","vi":"; nên dùng “Nhấn đồng thời Âm lượng ±” và “nhấn giữ Âm lượng +”."},"；推荐用「音量±同按」与「长按音量+」。":{"en":"; recommended: “Volume ± together” and “long-press Volume +”.","vi":"; nên dùng “Nhấn đồng thời Âm lượng ±” và “nhấn giữ Âm lượng +”."}}
+{
+ " -> 已自动拉回无障碍 ✓": {
+  "en": " -> accessibility auto-restored ✓",
+  "vi": " -> đã tự động khôi phục trợ năng ✓"
+ },
+ " -> 自动拉回未稳定": {
+  "en": " -> auto-restore not yet stable",
+  "vi": " -> tự động khôi phục chưa ổn định"
+ },
+ " [已就绪]": {
+  "en": " [Ready]",
+  "vi": " [Sẵn sàng]"
+ },
+ " [未安装]": {
+  "en": " [Not installed]",
+  "vi": " [Chưa cài]"
+ },
+ " · Android 8–17 全品牌适配 · Root / 免 Root 双模": {
+  "en": " · Android 8–17, all brands · Root / no-Root dual mode",
+  "vi": " · Android 8–17, mọi hãng · hai chế độ Root / không Root"
+ },
+ " · ECM/BAL 全适配)": {
+  "en": " · ECM/BAL fully supported)",
+  "vi": " · hỗ trợ đầy đủ ECM/BAL)"
+ },
+ " · Role/手势适配)": {
+  "en": " · Role/gesture adapted)",
+  "vi": " · đã thích ứng Role/cử chỉ)"
+ },
+ " · Root电源键直通中": {
+  "en": " · Root power-key passthrough active",
+  "vi": " · Phím nguồn Root đang truyền trực tiếp"
+ },
+ " · 受限设置适配)": {
+  "en": " · restricted-settings adapted)",
+  "vi": " · đã thích ứng cài đặt bị hạn chế)"
+ },
+ " · 后台保活运行中": {
+  "en": " · Background keep-alive running",
+  "vi": " · Giữ hoạt động nền đang chạy"
+ },
+ " · 唤醒词「": {
+  "en": " · wake phrase “",
+  "vi": " · cụm từ đánh thức “"
+ },
+ " · 持久直写 ✓": {
+  "en": " · Direct write ✓",
+  "vi": " · Ghi bền ✓"
+ },
+ " · 暂无发布": {
+  "en": " · No releases yet",
+  "vi": " · Chưa có bản phát hành"
+ },
+ " · 最近任务已隐身": {
+  "en": " · Hidden from Recents",
+  "vi": " · Đã ẩn khỏi màn hình gần đây"
+ },
+ " · 经典兼容模式)": {
+  "en": " · classic compatibility mode)",
+  "vi": " · chế độ tương thích cổ điển)"
+ },
+ " · 自动检测 GitHub Releases": {
+  "en": " · Auto-checks GitHub Releases",
+  "vi": " · Tự kiểm tra GitHub Releases"
+ },
+ " · 适配 ": {
+  "en": " · Adapted for ",
+  "vi": " · Thích ứng với "
+ },
+ " 个 AI 模型，长按模型胶囊可直接试唤。": {
+  "en": " AI models on this device. Long-press a model chip to try invoking it.",
+  "vi": " mô hình AI trên máy này. Nhấn giữ thẻ mô hình để thử gọi."
+ },
+ " 个包）": {
+  "en": " package(s))",
+  "vi": " gói)"
+ },
+ " 个包，随时可一键恢复）": {
+  "en": " package(s), restorable anytime with one tap)",
+  "vi": " gói, có thể khôi phục một chạm bất cứ lúc nào)"
+ },
+ " 个官方组件）": {
+  "en": " official component(s))",
+  "vi": " thành phần chính hãng)"
+ },
+ " 包": {
+  "en": " package detected",
+  "vi": " có thể đóng băng an toàn"
+ },
+ " 安全推荐": {
+  "en": " safe pick",
+  "vi": " lựa chọn an toàn"
+ },
+ " 已更新至 v": {
+  "en": " updated to v",
+  "vi": " đã cập nhật lên v"
+ },
+ " 息屏快捷启动/快拍/切歌": {
+  "en": "'s screen-off quick launch / quick capture / track skip",
+  "vi": ": khởi động nhanh / chụp nhanh / chuyển bài"
+ },
+ " 成功 (": {
+  "en": " succeeded (",
+  "vi": " thành công ("
+ },
+ " 推荐 · 零冲突": {
+  "en": " recommended · zero conflict",
+  "vi": " nên dùng · không xung đột"
+ },
+ " 未占用短按同时按音量±，短按 0 延迟": {
+  "en": " doesn't use short-press Volume ± together; short press has 0 delay",
+  "vi": " không chiếm thao tác nhấn ngắn đồng thời Âm lượng ±, nhấn ngắn không có độ trễ"
+ },
+ " 未声明系统助理接口且本机未安装 Google App（建议切回「直唤默认 AI」走底层电源键直通）": {
+  "en": " does not declare a system-assistant interface and Google App is not installed on this device (switch back to “Wake default AI directly” to use low-level power-key passthrough)",
+  "vi": " không khai báo giao diện trợ lý hệ thống và máy chưa cài Google App (nên chuyển lại “Gọi trực tiếp AI mặc định” để dùng phím nguồn xuyên thẳng ở tầng thấp)"
+ },
+ " 未成功 (": {
+  "en": " failed (",
+  "vi": " thất bại ("
+ },
+ " 条": {
+  "en": " entries",
+  "vi": " mục"
+ },
+ " 次强行撤回无障碍，已暂停自动拉回避免循环；请检查 Android 17「高级保护」或厂商安全中心拦截": {
+  "en": " times within 15 seconds, so auto-restore is paused to avoid a loop; check Android 17 'Advanced Protection' or your manufacturer's security center for blocking",
+  "vi": " lần trong 15 giây, nên đã tạm dừng tự động khôi phục để tránh vòng lặp; hãy kiểm tra 'Bảo vệ nâng cao' của Android 17 hoặc trung tâm bảo mật của hãng máy xem có chặn không"
+ },
+ " 稳定开启 ✓": {
+  "en": " and stable ✓",
+  "vi": " và ổn định ✓"
+ },
+ " 稳定连接": {
+  "en": " and stable",
+  "vi": " và ổn định"
+ },
+ " 零冲突默认按键与时长 (480ms / 280ms)": {
+  "en": " (480ms / 280ms)",
+  "vi": " cùng thời gian (480ms / 280ms)"
+ },
+ " 项": {
+  "en": " item(s)",
+  "vi": " mục"
+ },
+ "(Root 下临时覆写为 Google)": {
+  "en": " (temporarily overridden to Google under Root)",
+  "vi": " (tạm ghi đè thành Google khi dùng Root)"
+ },
+ "(Root兜底)=OK; ": {
+  "en": " (Root fallback)=OK; ",
+  "vi": " (dự phòng Root)=OK; "
+ },
+ "(Shizuku兜底)=OK; ": {
+  "en": " (Shizuku fallback)=OK; ",
+  "vi": " (dự phòng Shizuku)=OK; "
+ },
+ ") -> 切换谷歌圈选": {
+  "en": ") -> switching to Google Circle to Search",
+  "vi": ") -> chuyển sang Khoanh tròn để tìm kiếm của Google"
+ },
+ ") -> 转接 ": {
+  "en": ") -> handing off to ",
+  "vi": ") -> chuyển sang "
+ },
+ ") 异常: ": {
+  "en": "): ",
+  "vi": "): "
+ },
+ ")未命中: ": {
+  "en": ") not confirmed: ",
+  "vi": ") chưa khớp: "
+ },
+ ")，请切到「设置」页看诊断日志": {
+  "en": "), switch to the “Settings” tab to see the diagnostic log",
+  "vi": "), hãy chuyển sang thẻ “Cài đặt” để xem nhật ký chẩn đoán"
+ },
+ "0 条": {
+  "en": "0 entries",
+  "vi": "0 mục"
+ },
+ "1. GVoice Air 为完全免费开源软件，所有功能（含 Root / 免 Root / 多 AI 唤起）均无任何限制，捐赠不会解锁任何隐藏功能或特权。\\n": {
+  "en": "1. GVoice Air is completely free and open-source software. All features (including Root / non-Root / multiple AI wake-up options) are unrestricted, and donating does not unlock any hidden features or privileges.\\n",
+  "vi": "1. GVoice Air là phần mềm hoàn toàn miễn phí và mã nguồn mở. Mọi tính năng (gồm Root / không Root / gọi nhiều AI) đều không bị giới hạn, và quyên góp không mở khóa bất kỳ tính năng ẩn hay đặc quyền nào.\\n"
+ },
+ "1. 点「解锁受限设置」→ 右上角 ⋮ → 允许受限制的设置；\\n": {
+  "en": "1. Tap “Unlock restricted settings” → ⋮ at top right → Allow restricted settings;\\n",
+  "vi": "1. Chạm “Mở khóa cài đặt bị hạn chế” → ⋮ ở góc trên bên phải → Cho phép cài đặt bị hạn chế;\\n"
+ },
+ "2. 捐赠完全出于您个人自愿，仅用于鼓励与支持开发者业余维护，不构成商品买卖、付费授权、定制开发或任何形式的售后义务。\\n": {
+  "en": "2. Donations are entirely voluntary and only encourage and support the developer's spare-time maintenance. They do not constitute a sale of goods, a paid license, custom development, or any after-sales obligation.\\n",
+  "vi": "2. Quyên góp hoàn toàn do bạn tự nguyện, chỉ nhằm khích lệ và hỗ trợ nhà phát triển duy trì trong thời gian rảnh; không cấu thành mua bán hàng hóa, cấp phép trả phí, phát triển theo yêu cầu hay bất kỳ nghĩa vụ hậu mãi nào.\\n"
+ },
+ "2. 点「后台不限制」设为允许后台高耗电，并在最近任务加锁。": {
+  "en": "2. Tap “Unrestricted background”, set it to allow high background power usage, and lock the app in Recents.",
+  "vi": "2. Chạm “Không giới hạn chạy nền”, đặt cho phép dùng điện nền cao và khóa ứng dụng trong màn hình Gần đây."
+ },
+ "3. 捐赠款项一经支付视为无偿赠与，不支持退还；请未成年人及无独立经济来源者切勿捐赠，请理性量力而行。": {
+  "en": "3. Once paid, a donation is deemed a gratuitous gift and is non-refundable. Minors and those without an independent income must not donate; please give rationally and within your means.",
+  "vi": "3. Khoản quyên góp sau khi thanh toán được coi là tặng cho không hoàn lại và không được hoàn tiền; trẻ vị thành niên và người không có nguồn thu nhập độc lập tuyệt đối không quyên góp, hãy cân nhắc hợp lý và trong khả năng của mình."
+ },
+ "A11y未连接(直开主界面); ": {
+  "en": "A11y not connected (opening main screen directly); ",
+  "vi": "A11y chưa kết nối (mở thẳng màn hình chính); "
+ },
+ "A11y自动点语音=已武装(4.5s); ": {
+  "en": "A11y auto-tap voice=armed (4.5s); ",
+  "vi": "A11y tự chạm thoại=đã sẵn sàng (4.5s); "
+ },
+ "AI 快捷唤起": {
+  "en": "AI Quick Wake",
+  "vi": "Gọi nhanh AI"
+ },
+ "Aicy 识屏": {
+  "en": "Aicy screen recognition (Aicy 识屏)",
+  "vi": "Nhận diện màn hình Aicy (Aicy 识屏)"
+ },
+ "Aicy 语音": {
+  "en": "Aicy voice assistant",
+  "vi": "Trợ lý giọng nói Aicy"
+ },
+ "CSService 原生圈选 (免切助理)": {
+  "en": "CSService native Circle to Search (no assistant switch)",
+  "vi": "Khoanh vùng tìm kiếm gốc qua CSService (không đổi trợ lý)"
+ },
+ "CSService 圈选 (Android 15+ UID 0)": {
+  "en": "CSService Circle to Search (Android 15+ UID 0)",
+  "vi": "CSService Circle to Search (Android 15+ UID 0)"
+ },
+ "CSService 就绪：Root UID 0 通道 · 默认包 ": {
+  "en": "CSService ready: Root UID 0 channel · default package ",
+  "vi": "CSService sẵn sàng: kênh Root UID 0 · gói mặc định "
+ },
+ "CSService 就绪：Shizuku UID 0 直连 · 默认包 ": {
+  "en": "CSService ready: direct Shizuku UID 0 connection · default package ",
+  "vi": "CSService sẵn sàng: kết nối thẳng Shizuku UID 0 · gói mặc định "
+ },
+ "CSService 探测：当前 Android ": {
+  "en": "CSService check: current Android ",
+  "vi": "Kiểm tra CSService: Android hiện tại "
+ },
+ "CSService 探测：当前 ROM 未注册 contextual_search 服务，圈选自动走 VIS + 冷启动重试": {
+  "en": "CSService check: this ROM has no registered contextual_search service; Circle to Search will automatically use VIS + cold-start retry",
+  "vi": "Kiểm tra CSService: ROM này chưa đăng ký dịch vụ contextual_search; Khoanh vùng tìm kiếm sẽ tự dùng VIS + thử lại khi khởi động nguội"
+ },
+ "CSService 服务已注册（默认包 ": {
+  "en": "CSService service registered (default package ",
+  "vi": "Dịch vụ CSService đã đăng ký (gói mặc định "
+ },
+ "CSService:无contextual_search服务; ": {
+  "en": "CSService: no contextual_search service; ",
+  "vi": "CSService: không có dịch vụ contextual_search; "
+ },
+ "CSService:目标包为空且临时覆写失败; ": {
+  "en": "CSService: target package empty and temporary override failed; ",
+  "vi": "CSService: gói đích trống và ghi đè tạm thời thất bại; "
+ },
+ "CSService:需Android15+; ": {
+  "en": "CSService: Android 15+ required; ",
+  "vi": "CSService: cần Android 15+; "
+ },
+ "CSService:需UID0(当前非Root); ": {
+  "en": "CSService: UID 0 required (currently not Root); ",
+  "vi": "CSService: cần UID 0 (hiện không phải Root); "
+ },
+ "CSService仅用于圈选,语音自动走VIS; ": {
+  "en": "CSService only for Circle to Search; voice automatically uses VIS; ",
+  "vi": "CSService chỉ dùng cho Khoanh vùng tìm kiếm; thoại tự đi qua VIS; "
+ },
+ "ChatGPT (已就绪)": {
+  "en": "ChatGPT (ready)",
+  "vi": "ChatGPT (sẵn sàng)"
+ },
+ "ChatGPT 主界面": {
+  "en": "ChatGPT main screen",
+  "vi": "Màn hình chính ChatGPT"
+ },
+ "ChatGPT 导出语音入口": {
+  "en": "ChatGPT exported voice entry point",
+  "vi": "Lối vào thoại exported của ChatGPT"
+ },
+ "ChatGPT 悬浮语音球": {
+  "en": "ChatGPT floating voice orb",
+  "vi": "Bong bóng thoại nổi ChatGPT"
+ },
+ "ChatGPT 悬浮语音球 (Assist)": {
+  "en": "ChatGPT floating voice orb (Assist)",
+  "vi": "Bong bóng thoại nổi ChatGPT (Assist)"
+ },
+ "ChatGPT 悬浮语音球 (Shizuku)": {
+  "en": "ChatGPT floating voice orb (Shizuku)",
+  "vi": "Bong bóng thoại nổi ChatGPT (Shizuku)"
+ },
+ "ChatGPT 悬浮语音球 (VIS)": {
+  "en": "ChatGPT floating voice orb (VIS)",
+  "vi": "Bong bóng thoại nổi ChatGPT (VIS)"
+ },
+ "ChatGPT 文字对话": {
+  "en": "ChatGPT text chat",
+  "vi": "Trò chuyện văn bản ChatGPT"
+ },
+ "ChatGPT 语音": {
+  "en": "ChatGPT Voice",
+  "vi": "Thoại ChatGPT"
+ },
+ "ChatGPT 语音入口": {
+  "en": "ChatGPT voice entry point",
+  "vi": "Lối vào thoại ChatGPT"
+ },
+ "ChatGPT 语音对话": {
+  "en": "ChatGPT voice chat",
+  "vi": "Trò chuyện thoại ChatGPT"
+ },
+ "Folax AI 助手": {
+  "en": "Folax AI assistant",
+  "vi": "Trợ lý AI Folax"
+ },
+ "GVoice Air 保活运行中": {
+  "en": "GVoice Air keep-alive running",
+  "vi": "GVoice Air đang giữ hoạt động"
+ },
+ "GVoice Air 快捷助手": {
+  "en": "GVoice Air Quick Assistant",
+  "vi": "Trợ lý nhanh GVoice Air"
+ },
+ "GVoice Air 捕获到异常（请复制发我修复）": {
+  "en": "GVoice Air caught an exception (please copy and send it to me for a fix)",
+  "vi": "GVoice Air đã bắt được một ngoại lệ (vui lòng sao chép và gửi cho tôi để sửa)"
+ },
+ "Gemini 独立应用": {
+  "en": "Gemini app",
+  "vi": "Ứng dụng Gemini độc lập"
+ },
+ "Gemini 直达": {
+  "en": "Gemini direct",
+  "vi": "Gemini trực tiếp"
+ },
+ "GitHub API 访问受限，正在尝试备用通道": {
+  "en": "GitHub API access is limited; trying the fallback channel",
+  "vi": "Truy cập GitHub API bị giới hạn, đang thử kênh dự phòng"
+ },
+ "GitHub 仓库已连接，暂未发布正式 Release": {
+  "en": "GitHub repository connected; no official Release has been published yet",
+  "vi": "Đã kết nối kho GitHub, chưa có bản Release chính thức nào được phát hành"
+ },
+ "GitHub 已发布 ": {
+  "en": "GitHub has released ",
+  "vi": "GitHub đã phát hành "
+ },
+ "GitHub 已发布 v": {
+  "en": "GitHub released v",
+  "vi": "GitHub đã phát hành v"
+ },
+ "GitHub 自动更新": {
+  "en": "GitHub auto-update",
+  "vi": "Tự động cập nhật GitHub"
+ },
+ "Google (已就绪)": {
+  "en": "Google (ready)",
+  "vi": "Google (sẵn sàng)"
+ },
+ "Google / Gemini 组件": {
+  "en": "Google / Gemini",
+  "vi": "Google / Gemini"
+ },
+ "Google / 系统默认助理": {
+  "en": "Google / system default assistant",
+  "vi": "Google / trợ lý mặc định của hệ thống"
+ },
+ "Google Lens 兜底": {
+  "en": "Google Lens fallback",
+  "vi": "Dự phòng Google Lens"
+ },
+ "Google 底层通道与行为": {
+  "en": "Google low-level channel & behavior",
+  "vi": "Kênh cấp thấp và hành vi Google"
+ },
+ "Google 语音": {
+  "en": "Google Voice",
+  "vi": "Google Voice"
+ },
+ "Google 语音 / Gemini 浮层": {
+  "en": "Google Voice / Gemini overlay",
+  "vi": "Google Voice / lớp phủ Gemini"
+ },
+ "Google 通道设为: ": {
+  "en": "Google channel set to: ",
+  "vi": "Đã đặt kênh Google thành: "
+ },
+ "Grok (已就绪)": {
+  "en": "Grok (ready)",
+  "vi": "Grok (sẵn sàng)"
+ },
+ "Grok 主界面": {
+  "en": "Grok main screen",
+  "vi": "Màn hình chính Grok"
+ },
+ "Grok 导出语音(": {
+  "en": "Grok exported voice (",
+  "vi": "Thoại exported của Grok ("
+ },
+ "Grok 语音": {
+  "en": "Grok Voice",
+  "vi": "Thoại Grok"
+ },
+ "Grok 语音 (ACTION_ASSIST)": {
+  "en": "Grok voice (ACTION_ASSIST)",
+  "vi": "Thoại Grok (ACTION_ASSIST)"
+ },
+ "Grok 语音对话": {
+  "en": "Grok voice chat",
+  "vi": "Trò chuyện thoại Grok"
+ },
+ "Grok 语音指令入口": {
+  "en": "Grok voice-command entry point",
+  "vi": "Lối vào lệnh thoại Grok"
+ },
+ "Grok 语音浮层 (Shizuku)": {
+  "en": "Grok voice overlay (Shizuku)",
+  "vi": "Lớp phủ thoại Grok (Shizuku)"
+ },
+ "Grok 语音浮层 (VIS)": {
+  "en": "Grok voice overlay (VIS)",
+  "vi": "Lớp phủ thoại Grok (VIS)"
+ },
+ "Grok 语音直达": {
+  "en": "Grok voice direct",
+  "vi": "Vào thẳng thoại Grok"
+ },
+ "Grok探测[pkg=": {
+  "en": "Grok probe [pkg=",
+  "vi": "Thăm dò Grok [pkg="
+ },
+ "HTTPS 安全连接异常": {
+  "en": "HTTPS secure connection error",
+  "vi": "Lỗi kết nối bảo mật HTTPS"
+ },
+ "HyperOS 安全可用": {
+  "en": "HyperOS safe to use",
+  "vi": "HyperOS an toàn, dùng được"
+ },
+ "HyperOS 安全推荐": {
+  "en": "HyperOS safe pick",
+  "vi": "HyperOS lựa chọn an toàn"
+ },
+ "HyperOS 推荐 · 零冲突": {
+  "en": "HyperOS recommended · zero conflict",
+  "vi": "HyperOS nên dùng · không xung đột"
+ },
+ "Jovi / 系统语音助手": {
+  "en": "Jovi / system voice assistant",
+  "vi": "Jovi / trợ lý giọng nói hệ thống"
+ },
+ "Jovi 智慧识屏": {
+  "en": "Jovi smart screen recognition (Jovi 智慧识屏)",
+  "vi": "Nhận diện màn hình thông minh Jovi (Jovi 智慧识屏)"
+ },
+ "Kimi 智能助手": {
+  "en": "Kimi AI assistant",
+  "vi": "Trợ lý thông minh Kimi"
+ },
+ "Muse (已就绪)": {
+  "en": "Muse (ready)",
+  "vi": "Muse (sẵn sàng)"
+ },
+ "Muse 主界面": {
+  "en": "Muse main screen",
+  "vi": "Màn hình chính Muse"
+ },
+ "Muse 导出语音(": {
+  "en": "Muse exported voice (",
+  "vi": "Thoại exported của Muse ("
+ },
+ "Muse 已处于语音通话界面，跳过自动点击": {
+  "en": "Muse is already on the voice-call screen; skipping auto-tap",
+  "vi": "Muse đã ở màn hình gọi thoại; bỏ qua tự động chạm"
+ },
+ "Muse 文字对话": {
+  "en": "Muse text chat",
+  "vi": "Trò chuyện văn bản Muse"
+ },
+ "Muse 语音": {
+  "en": "Muse Voice",
+  "vi": "Thoại Muse"
+ },
+ "Muse 语音 (ACTION_ASSIST)": {
+  "en": "Muse voice (ACTION_ASSIST)",
+  "vi": "Thoại Muse (ACTION_ASSIST)"
+ },
+ "Muse 语音 (Assist)": {
+  "en": "Muse voice (Assist)",
+  "vi": "Thoại Muse (Assist)"
+ },
+ "Muse 语音对话": {
+  "en": "Muse voice chat",
+  "vi": "Trò chuyện thoại Muse"
+ },
+ "Muse 语音指令入口": {
+  "en": "Muse voice-command entry point",
+  "vi": "Lối vào lệnh thoại Muse"
+ },
+ "Muse 语音未匹配按钮，保持主界面 | 候选控件: ": {
+  "en": "Muse voice matched no button; staying on the main screen | candidate controls: ",
+  "vi": "Giọng nói Muse không khớp nút nào; giữ nguyên màn hình chính | điều khiển ứng viên: "
+ },
+ "Muse 语音浮层 (Shizuku)": {
+  "en": "Muse voice overlay (Shizuku)",
+  "vi": "Lớp phủ thoại Muse (Shizuku)"
+ },
+ "Muse 语音浮层 (VIS)": {
+  "en": "Muse voice overlay (VIS)",
+  "vi": "Lớp phủ thoại Muse (VIS)"
+ },
+ "Muse 语音直达": {
+  "en": "Muse voice direct",
+  "vi": "Vào thẳng thoại Muse"
+ },
+ "Muse 语音自动点击命中 ": {
+  "en": "Muse voice auto-tap hit ",
+  "vi": "Tự động chạm giọng nói Muse trúng "
+ },
+ "Muse 语音自动点击超时（窗口未就绪），保持主界面": {
+  "en": "Muse voice auto-tap timed out (window not ready); staying on the main screen",
+  "vi": "Tự động chạm giọng nói Muse quá thời gian chờ (cửa sổ chưa sẵn sàng); giữ nguyên màn hình chính"
+ },
+ "OPPO/一加/realme 息屏双击音量- 默认启动相机": {
+  "en": "OPPO/OnePlus/realme defaults to double-press Volume − with screen off to launch the camera",
+  "vi": "OPPO/OnePlus/realme mặc định nhấn đúp Âm lượng − khi tắt màn hình để mở camera"
+ },
+ "One UI 安全可用": {
+  "en": "One UI safe to use",
+  "vi": "One UI an toàn, dùng được"
+ },
+ "One UI 推荐": {
+  "en": "One UI recommended",
+  "vi": "One UI nên dùng"
+ },
+ "Root / 免 Root 全品牌多 AI 直唤 · 官方助手拦截": {
+  "en": "Root / no-Root, all brands, multi-AI direct invoke · official assistant interception",
+  "vi": "Root / không Root, mọi hãng, gọi trực tiếp nhiều AI · chặn trợ lý chính hãng"
+ },
+ "Root 已授权：": {
+  "en": "Root authorized: ",
+  "vi": "Root đã được cấp quyền: "
+ },
+ "Root 已直改为 ": {
+  "en": "Root set it directly to ",
+  "vi": "Root đã đổi thẳng thành "
+ },
+ "Root 已直改默认助理为 ": {
+  "en": "Root set the default assistant directly to ",
+  "vi": "Root đã đổi thẳng trợ lý mặc định thành "
+ },
+ "Root 强开无障碍": {
+  "en": "Force Accessibility (Root)",
+  "vi": "Root bật trợ năng"
+ },
+ "Root 执行超时或授权未响应": {
+  "en": "Root execution timed out or authorization did not respond",
+  "vi": "Thực thi Root hết thời gian chờ hoặc yêu cầu cấp quyền không phản hồi"
+ },
+ "Root 检测结果：当前设备未 Root 或未授予 su 权限": {
+  "en": "Root check result: this device is not rooted or su permission was not granted",
+  "vi": "Kết quả kiểm tra Root: máy chưa Root hoặc chưa cấp quyền su"
+ },
+ "Root 模式已启用：": {
+  "en": "Root mode enabled: ",
+  "vi": "Đã bật chế độ Root: "
+ },
+ "Root 模式已开启：": {
+  "en": "Root mode turned on: ",
+  "vi": "Chế độ Root đã bật: "
+ },
+ "Root 申请未通过或设备未 Root，保持免 Root 模式": {
+  "en": "Root request not approved or device not rooted; staying in no-Root mode",
+  "vi": "Yêu cầu Root không được duyệt hoặc máy chưa Root; giữ chế độ không Root"
+ },
+ "Root 电源键底层直通已生效 → 长按电源键直唤 ": {
+  "en": "Root low-level power-key passthrough is active → long-press the power key to wake ",
+  "vi": "Phím nguồn xuyên thẳng tầng thấp bằng Root đã có hiệu lực → nhấn giữ phím nguồn để gọi thẳng "
+ },
+ "Root 电源键策略设为: ": {
+  "en": "Root power key policy set to: ",
+  "vi": "Đã đặt chính sách phím nguồn Root thành: "
+ },
+ "Root 穿透 ChatGPT 语音": {
+  "en": "Root passthrough to ChatGPT voice",
+  "vi": "Root mở thẳng thoại ChatGPT"
+ },
+ "Root 穿透 Grok 语音": {
+  "en": "Root passthrough to Grok voice",
+  "vi": "Root mở thẳng thoại Grok"
+ },
+ "Root 穿透 Muse 语音": {
+  "en": "Root passthrough to Muse voice",
+  "vi": "Root mở thẳng thoại Muse"
+ },
+ "Root 系统层模式": {
+  "en": "Root system-level mode",
+  "vi": "Chế độ Root cấp hệ thống"
+ },
+ "Root 系统层通道": {
+  "en": "Root system channel",
+  "vi": "Kênh Root hệ thống"
+ },
+ "Root 自检通过：": {
+  "en": "Root check passed: ",
+  "vi": "Kiểm tra Root đạt: "
+ },
+ "Root 设默认助理": {
+  "en": "Set assistant via Root",
+  "vi": "Đặt trợ lý qua Root"
+ },
+ "Root/Shizuku 按键(219)": {
+  "en": "Root/Shizuku key event (219)",
+  "vi": "Sự kiện phím qua Root/Shizuku (219)"
+ },
+ "Root长按电源键": {
+  "en": "Root long-press power key",
+  "vi": "Nhấn giữ phím nguồn (Root)"
+ },
+ "Shizuku / Root 强力释麦与减闪屏": {
+  "en": "Shizuku / Root force mic release and flash reduction",
+  "vi": "Shizuku / Root cưỡng bức nhả micrô và giảm chớp màn hình"
+ },
+ "Shizuku / Root 未授权": {
+  "en": "Shizuku / Root not authorized",
+  "vi": "Shizuku / Root chưa được cấp quyền"
+ },
+ "Shizuku Binder 为空": {
+  "en": "Shizuku Binder is null",
+  "vi": "Binder của Shizuku trống (null)"
+ },
+ "Shizuku Binder 未连接：请安装并启动 Shizuku（无线调试）或启用 Root 模式": {
+  "en": "Shizuku Binder not connected: install and start Shizuku (wireless debugging) or enable Root mode",
+  "vi": "Binder Shizuku chưa kết nối: hãy cài và khởi động Shizuku (gỡ lỗi không dây) hoặc bật chế độ Root"
+ },
+ "Shizuku 就绪": {
+  "en": "Shizuku ready",
+  "vi": "Shizuku sẵn sàng"
+ },
+ "Shizuku 就绪自动恢复默认助理": {
+  "en": "Auto-restore default assistant when Shizuku is ready",
+  "vi": "Tự khôi phục trợ lý mặc định khi Shizuku sẵn sàng"
+ },
+ "Shizuku 已授权": {
+  "en": "Shizuku authorized",
+  "vi": "Shizuku đã được cấp quyền"
+ },
+ "Shizuku 按键(219)": {
+  "en": "Shizuku key event (219)",
+  "vi": "Sự kiện phím qua Shizuku (219)"
+ },
+ "Shizuku 授权已通过 (UID ": {
+  "en": "Shizuku authorized (UID ",
+  "vi": "Shizuku đã được cấp quyền (UID "
+ },
+ "Shizuku 授权被拒绝": {
+  "en": "Shizuku authorization denied",
+  "vi": "Shizuku bị từ chối cấp quyền"
+ },
+ "Shizuku 无线调试通道": {
+  "en": "Shizuku wireless channel",
+  "vi": "Kênh Shizuku không dây"
+ },
+ "Shizuku 未授权": {
+  "en": "Shizuku not authorized",
+  "vi": "Shizuku chưa được cấp quyền"
+ },
+ "Shizuku 未运行：可开启 Root 模式、点「解锁受限设置」手动放行，或启动 Shizuku": {
+  "en": "Shizuku is not running: enable Root mode, tap “Unlock restricted settings” to allow manually, or start Shizuku",
+  "vi": "Shizuku chưa chạy: hãy bật chế độ Root, chạm “Mở khóa cài đặt bị hạn chế” để cho phép thủ công, hoặc khởi động Shizuku"
+ },
+ "Shizuku 未连接或未授权": {
+  "en": "Shizuku is not connected or not authorized",
+  "vi": "Shizuku chưa kết nối hoặc chưa được cấp quyền"
+ },
+ "Shizuku 设默认助理": {
+  "en": "Set assistant via Shizuku",
+  "vi": "Đặt trợ lý qua Shizuku"
+ },
+ "UID 0 就绪": {
+  "en": "UID 0 ready",
+  "vi": "UID 0 sẵn sàng"
+ },
+ "UID 0 已授权": {
+  "en": "UID 0 authorized",
+  "vi": "UID 0 đã cấp quyền"
+ },
+ "UID 0 直改默认助理与电源键 · 自动备份无损还原": {
+  "en": "UID 0 directly changes the default assistant and power key · automatic backup, lossless restore",
+  "vi": "UID 0 sửa trực tiếp trợ lý mặc định và phím nguồn · tự sao lưu, khôi phục không mất dữ liệu"
+ },
+ "VIS (Shizuku 代理)": {
+  "en": "VIS (Shizuku proxy)",
+  "vi": "VIS (qua Shizuku)"
+ },
+ "VIS 原生直调": {
+  "en": "VIS native direct call",
+  "vi": "Gọi trực tiếp gốc VIS"
+ },
+ "VIS 原生直调 (CSService 仅用于圈选)": {
+  "en": "VIS native direct call (CSService only for Circle to Search)",
+  "vi": "Gọi trực tiếp VIS gốc (CSService chỉ dùng cho Khoanh vùng tìm kiếm)"
+ },
+ "VIS 圈选(Shizuku)": {
+  "en": "VIS Circle to Search (Shizuku)",
+  "vi": "Khoanh vùng tìm kiếm qua VIS (Shizuku)"
+ },
+ "VIS 圈选直调": {
+  "en": "VIS Circle to Search direct call",
+  "vi": "Gọi trực tiếp Khoanh vùng tìm kiếm qua VIS"
+ },
+ "VIS 直调": {
+  "en": "VIS direct call",
+  "vi": "Gọi trực tiếp VIS"
+ },
+ "VIS_Shizuku:未授权; ": {
+  "en": "VIS_Shizuku: not authorized; ",
+  "vi": "VIS_Shizuku: chưa được cấp quyền; "
+ },
+ "VIS重绑重试#": {
+  "en": "VIS rebind retry #",
+  "vi": "Thử gắn lại VIS lần #"
+ },
+ "YOYO 助理": {
+  "en": "YOYO Assistant",
+  "vi": "Trợ lý YOYO"
+ },
+ "YOYO 识屏 / 任意门": {
+  "en": "YOYO screen recognition / Anywhere Door (YOYO 识屏 / 任意门)",
+  "vi": "Nhận diện màn hình YOYO / Anywhere Door (YOYO 识屏 / 任意门)"
+ },
+ "[Root 电源键直通] getevent -p 未发现可用 KEY_POWER 实体按键节点": {
+  "en": "[Root power-key passthrough] getevent -p found no usable KEY_POWER physical key node",
+  "vi": "[Phím nguồn xuyên thẳng Root] getevent -p không phát hiện nút phím vật lý KEY_POWER dùng được"
+ },
+ "[Root 电源键直通] 启动 getevent(": {
+  "en": "[Root power-key passthrough] Error starting getevent (",
+  "vi": "[Phím nguồn xuyên thẳng Root] Lỗi khi khởi động getevent ("
+ },
+ "[Root 电源键直通] 已挂载实体按键节点: ": {
+  "en": "[Root power-key passthrough] Attached to physical key node: ",
+  "vi": "[Phím nguồn xuyên thẳng Root] Đã gắn nút phím vật lý: "
+ },
+ "[Root 电源键直通] 底层 getevent 连续异常退出，已暂停自动重连": {
+  "en": "[Root power-key passthrough] Low-level getevent kept exiting abnormally; auto-reconnect paused",
+  "vi": "[Phím nguồn xuyên thẳng Root] getevent tầng thấp liên tục thoát bất thường, đã tạm dừng tự kết nối lại"
+ },
+ "[Root 电源键直通] 检测到长按电源键 -> 直唤 ": {
+  "en": "[Root power-key passthrough] Long-press power key detected -> waking ",
+  "vi": "[Phím nguồn xuyên thẳng Root] Đã phát hiện nhấn giữ phím nguồn -> gọi thẳng "
+ },
+ "[Root 系统层] ": {
+  "en": "[Root system layer] ",
+  "vi": "[Tầng hệ thống Root] "
+ },
+ "[Root 系统层] 写入未完全命中：": {
+  "en": "[Root system layer] Write did not fully take effect: ",
+  "vi": "[Tầng hệ thống Root] Ghi chưa khớp hoàn toàn: "
+ },
+ "[Root 系统层] 冻结官方助手失败: ": {
+  "en": "[Root system layer] Failed to freeze official assistant: ",
+  "vi": "[Tầng hệ thống Root] Đóng băng trợ lý chính thức thất bại: "
+ },
+ "[Root 系统层] 已一键还原全部系统改动": {
+  "en": "[Root system layer] Restored all system changes with one tap",
+  "vi": "[Tầng hệ thống Root] Đã khôi phục một chạm toàn bộ thay đổi hệ thống"
+ },
+ "[Root 系统层] 已安全冻结官方助手(": {
+  "en": "[Root system layer] Safely froze official assistant(s) (",
+  "vi": "[Tầng hệ thống Root] Đã đóng băng an toàn trợ lý chính thức ("
+ },
+ "[Root 系统层] 已恢复全部已冻结官方助手: ": {
+  "en": "[Root system layer] Restored all frozen official assistants: ",
+  "vi": "[Tầng hệ thống Root] Đã khôi phục toàn bộ trợ lý chính thức đã đóng băng: "
+ },
+ "[无障碍守护] ": {
+  "en": "[Accessibility guard] ",
+  "vi": "[Bảo vệ trợ năng] "
+ },
+ "\\n圈选替换包（": {
+  "en": "\\nCircle-search replacement packages (",
+  "vi": "\\nGói thay thế khoanh vùng ("
+ },
+ "\\n已冻结官方包：": {
+  "en": "\\nFrozen official packages: ",
+  "vi": "\\nGói chính hãng đã đóng băng: "
+ },
+ "\\n已自动备份原系统配置，随时可一键无损还原。": {
+  "en": "\\nOriginal system configuration backed up automatically; one-tap lossless restore anytime.",
+  "vi": "\\nĐã tự sao lưu cấu hình hệ thống gốc; khôi phục không mất dữ liệu một chạm bất cứ lúc nào."
+ },
+ "\\n电源键底层直通：": {
+  "en": "\\nPower key low-level passthrough: ",
+  "vi": "\\nTruyền thẳng phím nguồn cấp thấp: "
+ },
+ "\\n电源键底层直通：运行中 · ": {
+  "en": "\\nPower key low-level passthrough: running · ",
+  "vi": "\\nTruyền thẳng phím nguồn cấp thấp: đang chạy · "
+ },
+ "\\n系统现场: ": {
+  "en": "\\nSystem state: ",
+  "vi": "\\nHiện trạng hệ thống: "
+ },
+ "] 加入国产圈选替换列表": {
+  "en": "] to the Chinese OEM circle-search replacement list",
+  "vi": "] vào danh sách thay thế khoanh vùng của hãng Trung Quốc"
+ },
+ "] 加入语音/官方助手拦截列表": {
+  "en": "] to the voice / official assistant interception list",
+  "vi": "] vào danh sách chặn giọng nói / trợ lý chính hãng"
+ },
+ "] 在 10 秒内连续触发多次，已静默暂停该包拦截 25 秒以防卡屏": {
+  "en": "] triggered repeatedly within 10 seconds; interception for this package is silently paused for 25 seconds to prevent screen freeze",
+  "vi": "] kích hoạt liên tục trong 10 giây; đã tạm dừng chặn gói này 25 giây để tránh treo màn hình"
+ },
+ "newProcess 返回空": {
+  "en": "newProcess returned null",
+  "vi": "newProcess trả về null"
+ },
+ "vivo/iQOO 息屏长按音量- 为快捷启动(手电筒等)，已自动息屏放行 + 防截屏误触": {
+  "en": "On vivo/iQOO, long-pressing Volume − with the screen off is quick launch (flashlight, etc.); it is auto-passed through with screen off + guarded against accidental screenshots",
+  "vi": "Trên vivo/iQOO, nhấn giữ Âm lượng − khi tắt màn hình là khởi động nhanh (đèn pin...); đã tự cho qua khi tắt màn hình + chống chụp màn hình nhầm"
+ },
+ "● 正在捕捉中… 请喊「": {
+  "en": "● Capturing… Say “",
+  "vi": "● Đang bắt… Hãy nói “"
+ },
+ "✓ 刚捕捉到窗口：": {
+  "en": "✓ Just captured window: ",
+  "vi": "✓ Vừa bắt được cửa sổ: "
+ },
+ "✓ 无障碍已运行": {
+  "en": "✓ Accessibility on",
+  "vi": "✓ Trợ năng đang chạy"
+ },
+ "✓ 无障碍运行中": {
+  "en": "✓ Accessibility on",
+  "vi": "✓ Trợ năng đang chạy"
+ },
+ "」、长按电源键或触发一次「": {
+  "en": "”, long-press the power key, or trigger “",
+  "vi": "”, nhấn giữ phím nguồn, hoặc kích hoạt một lần “"
+ },
+ "」或长按电源键唤起": {
+  "en": "” or long-press the power key to invoke ",
+  "vi": "” hoặc nhấn giữ phím nguồn để gọi "
+ },
+ "」或长按电源键弹出时，自动退窗释麦并拉起默认 AI": {
+  "en": "” or it pops up on long-press power key, automatically close its window, release the mic and launch the default AI",
+  "vi": "” hoặc nó bật lên khi nhấn giữ phím nguồn, tự đóng cửa sổ, nhả micrô và mở AI mặc định"
+ },
+ "」自动拦截并切换为谷歌圈选": {
+  "en": "” is auto-intercepted and switched to Google Circle to Search",
+  "vi": "” trên máy sẽ bị tự chặn và chuyển sang Circle to Search của Google"
+ },
+ "」（可点下方 15 秒语音捕捉精准录入）": {
+  "en": "” (tap the 15-second voice capture below to record it precisely)",
+  "vi": "” (chạm mục bắt giọng nói 15 giây bên dưới để ghi chính xác)"
+ },
+ "」（命中 ": {
+  "en": "” (matched ",
+  "vi": "” (khớp "
+ },
+ "」（随时可一键恢复或还原）。": {
+  "en": "” (restore or roll back in one tap anytime).",
+  "vi": "” (khôi phục hoặc hoàn nguyên một chạm bất cứ lúc nào)."
+ },
+ "」，再返回本页": {
+  "en": "”, then return to this page",
+  "vi": "”, rồi quay lại trang này"
+ },
+ "」，点击上方主按钮或手势即可唤起": {
+  "en": "”, tap the main button above or use a gesture to invoke it",
+  "vi": "”, chạm nút chính ở trên hoặc dùng cử chỉ để gọi"
+ },
+ "一加": {
+  "en": "OnePlus",
+  "vi": "OnePlus"
+ },
+ "一键复制全部诊断日志": {
+  "en": "Copy all diagnostic logs",
+  "vi": "Sao chép nhật ký chẩn đoán"
+ },
+ "一键复制报错堆栈": {
+  "en": "Copy error stack trace",
+  "vi": "Sao chép ngăn xếp lỗi"
+ },
+ "一键开启无障碍": {
+  "en": "Enable Accessibility",
+  "vi": "Bật trợ năng 1 chạm"
+ },
+ "一键无损还原": {
+  "en": "Lossless restore",
+  "vi": "Khôi phục nguyên trạng"
+ },
+ "一键还原全部系统改动？": {
+  "en": "Restore all system changes in one tap?",
+  "vi": "Khôi phục mọi thay đổi hệ thống một chạm?"
+ },
+ "一键重连无障碍": {
+  "en": "Reconnect Accessibility",
+  "vi": "Nối lại trợ năng"
+ },
+ "三星": {
+  "en": "Samsung",
+  "vi": "Samsung"
+ },
+ "上次检查失败：": {
+  "en": "Last check failed: ",
+  "vi": "Lần kiểm tra trước thất bại: "
+ },
+ "下载 v": {
+  "en": "Download v",
+  "vi": "Tải v"
+ },
+ "不与小爱和街拍冲突": {
+  "en": "No conflict with XiaoAI or street camera",
+  "vi": "Không xung đột với Tiểu Ái và camera đường phố"
+ },
+ "不与系统单键冲突": {
+  "en": "No conflict with system single keys",
+  "vi": "Không xung đột với phím đơn của hệ thống"
+ },
+ "个): ": {
+  "en": "): ",
+  "vi": " gói): "
+ },
+ "中兴": {
+  "en": "ZTE",
+  "vi": "ZTE"
+ },
+ "主按钮、语音拦截、音量键与快捷磁贴统一联动当前默认 AI": {
+  "en": "Main button, voice interception, volume keys and Quick Settings tile all follow the current default AI",
+  "vi": "Nút chính, chặn giọng nói, phím âm lượng và ô Cài đặt nhanh đều liên kết với AI mặc định hiện tại"
+ },
+ "主界面实测": {
+  "en": "Main screen test",
+  "vi": "Thử từ màn hình chính"
+ },
+ "亮屏双击音量- 需注意避免与快速连按减音量混淆": {
+  "en": "With the screen on, double-press Volume − can be confused with rapidly pressing to lower the volume",
+  "vi": "Khi sáng màn hình, nhấn đúp Âm lượng − dễ nhầm với nhấn nhanh liên tục để giảm âm lượng"
+ },
+ "仅作用于 Google 语音与圈选搜索，其余所选 AI 会自动匹配悬浮语音或直达最佳入口": {
+  "en": "Only affects Google voice and Circle to Search; other selected AIs automatically match floating voice or the best direct entry",
+  "vi": "Chỉ tác động giọng nói Google và Circle to Search; các AI khác đã chọn sẽ tự khớp giọng nói nổi hoặc lối vào trực tiếp tốt nhất"
+ },
+ "仅写入默认助理": {
+  "en": "Default assistant only",
+  "vi": "Chỉ trợ lý mặc định"
+ },
+ "仅当默认 AI 为 Google / Gemini 时生效：触发本机「": {
+  "en": "Only works when the default AI is Google / Gemini: triggering this device's “",
+  "vi": "Chỉ có tác dụng khi AI mặc định là Google / Gemini: kích hoạt “"
+ },
+ "仅改默认助理": {
+  "en": "Assistant only",
+  "vi": "Chỉ đổi trợ lý"
+ },
+ "仅改默认助理(保留原厂电源键)": {
+  "en": "Change default assistant only (keep stock power key)",
+  "vi": "Chỉ đổi trợ lý mặc định (giữ phím nguồn gốc)"
+ },
+ "从多任务后台隐藏本应用卡片防误清，同时以前台级权限常驻保活并自动拉回被系统关闭的无障碍": {
+  "en": "Hides this app's card from Recents to prevent accidental clearing, while keeping it alive at foreground priority and automatically restoring Accessibility if the system turns it off",
+  "vi": "Ẩn thẻ ứng dụng khỏi mục Gần đây để tránh xóa nhầm, đồng thời giữ sống ở mức ưu tiên tiền cảnh và tự bật lại trợ năng nếu hệ thống tắt"
+ },
+ "仓库：github.com/": {
+  "en": "Repository: github.com/",
+  "vi": "Kho: github.com/"
+ },
+ "优先直达 ChatGPT Voice 模式（不可用时自动进主界面）": {
+  "en": "Go straight to ChatGPT Voice mode first (falls back to the main screen if unavailable)",
+  "vi": "Ưu tiên vào thẳng chế độ ChatGPT Voice (không dùng được thì tự vào màn hình chính)"
+ },
+ "传音": {
+  "en": "Transsion",
+  "vi": "Transsion"
+ },
+ "保存失败，请直接截屏后使用微信或支付宝扫一扫": {
+  "en": "Save failed. Take a screenshot and scan it with WeChat or Alipay.",
+  "vi": "Lưu thất bại. Hãy chụp màn hình rồi dùng WeChat hoặc Alipay quét."
+ },
+ "保存收款码到相册": {
+  "en": "Save payment codes to gallery",
+  "vi": "Lưu mã nhận tiền vào thư viện ảnh"
+ },
+ "保持该按键系统原生行为": {
+  "en": "Keep this key's stock system behavior",
+  "vi": "Giữ hành vi gốc của hệ thống cho phím này"
+ },
+ "保活服务拉起降级: ": {
+  "en": "Keep-alive service start degraded: ",
+  "vi": "Dịch vụ giữ hoạt động khởi động ở chế độ giảm cấp: "
+ },
+ "保活运行 · 建议电池放行": {
+  "en": "Keep-alive · allow battery",
+  "vi": "Giữ sống · nên thả pin"
+ },
+ "保活运行 ✓": {
+  "en": "Keep-alive ✓",
+  "vi": "Giữ sống ✓"
+ },
+ "保留原厂电源": {
+  "en": "Keep stock power key",
+  "vi": "Giữ phím nguồn gốc"
+ },
+ "允许音量键正常调节音量": {
+  "en": "Allow volume keys to adjust volume normally",
+  "vi": "Cho phép phím âm lượng chỉnh âm lượng bình thường"
+ },
+ "允许音量键正常调节音量: ": {
+  "en": "Allow volume keys to adjust volume normally: ",
+  "vi": "Cho phép phím âm lượng chỉnh âm lượng bình thường: "
+ },
+ "免 Root": {
+  "en": "No Root",
+  "vi": "Không Root"
+ },
+ "免 Root 设备无需开启，可直接使用下方官方拦截、音量键与 Shizuku 通道": {
+  "en": "No-Root devices don't need this; use official-assistant interception, volume keys and the Shizuku channel below directly.",
+  "vi": "Máy không Root không cần bật; cứ dùng chặn trợ lý chính hãng, phím âm lượng và kênh Shizuku bên dưới."
+ },
+ "全部日志": {
+  "en": "Full changelog",
+  "vi": "Toàn bộ nhật ký thay đổi"
+ },
+ "全部通道未成功": {
+  "en": "All channels failed",
+  "vi": "Mọi kênh đều không thành công"
+ },
+ "关闭": {
+  "en": "Close",
+  "vi": "Đóng"
+ },
+ "关闭（不触发）": {
+  "en": "Off (no trigger)",
+  "vi": "Tắt (không kích hoạt)"
+ },
+ "兼容 Android 8–17 与全主流手机系统；支持 Root、Shizuku 与免 Root 独立运行": {
+  "en": "Compatible with Android 8–17 and all major phone systems; supports Root, Shizuku and standalone no-Root operation",
+  "vi": "Tương thích Android 8–17 và mọi hệ điều hành điện thoại phổ biến; hỗ trợ Root, Shizuku và chạy độc lập không Root"
+ },
+ "兼容 Magisk / KernelSU / APatch，关闭时自动无缝回退免 Root / Shizuku": {
+  "en": "Compatible with Magisk / KernelSU / APatch. Turning it off seamlessly falls back to no-Root / Shizuku.",
+  "vi": "Tương thích Magisk / KernelSU / APatch. Tắt đi sẽ tự chuyển về chế độ không Root / Shizuku."
+ },
+ "写入助理与电源键": {
+  "en": "Assistant + power key",
+  "vi": "Trợ lý + phím nguồn"
+ },
+ "写入无障碍列表(": {
+  "en": "Writing Accessibility list (",
+  "vi": "Ghi danh sách Trợ năng ("
+ },
+ "写入默认助理后校验未命中 Google: ": {
+  "en": "After writing the default assistant, verification did not match Google: ",
+  "vi": "Sau khi ghi trợ lý mặc định, kiểm tra không khớp Google: "
+ },
+ "冻结「": {
+  "en": "Freeze “",
+  "vi": "Đóng băng “"
+ },
+ "冻结失败：": {
+  "en": "Freeze failed: ",
+  "vi": "Đóng băng thất bại: "
+ },
+ "冻结自带官方助手": {
+  "en": "Freeze stock assistant",
+  "vi": "Đóng băng trợ lý hãng"
+ },
+ "切换": {
+  "en": "Switch",
+  "vi": "Đổi"
+ },
+ "前台保活通知受限: ": {
+  "en": "Foreground keep-alive notification restricted: ",
+  "vi": "Thông báo giữ hoạt động ở nền trước bị hạn chế: "
+ },
+ "前台常驻保活已启动": {
+  "en": "Foreground keep-alive started",
+  "vi": "Đã khởi động giữ sống tiền cảnh"
+ },
+ "前台常驻保活服务": {
+  "en": "Foreground keep-alive service",
+  "vi": "Dịch vụ giữ sống tiền cảnh"
+ },
+ "前台常驻保活服务: ": {
+  "en": "Foreground keep-alive service: ",
+  "vi": "Dịch vụ giữ sống tiền cảnh: "
+ },
+ "功能": {
+  "en": "Features",
+  "vi": "Tính năng"
+ },
+ "加入圈选替换": {
+  "en": "Add circle-search swap",
+  "vi": "Thêm thay khoanh vùng"
+ },
+ "加入语音拦截": {
+  "en": "Add to voice intercept",
+  "vi": "Thêm vào chặn giọng nói"
+ },
+ "努比亚": {
+  "en": "nubia",
+  "vi": "nubia"
+ },
+ "勾选上方免责声明后将显示微信 / 支付宝付款码": {
+  "en": "Tick the disclaimer above to show the WeChat / Alipay payment codes",
+  "vi": "Đánh dấu vào tuyên bố miễn trừ ở trên để hiển thị mã thanh toán WeChat / Alipay"
+ },
+ "华为": {
+  "en": "Huawei",
+  "vi": "Huawei"
+ },
+ "华硕 / ROG": {
+  "en": "ASUS / ROG",
+  "vi": "ASUS / ROG"
+ },
+ "单击原生调音量": {
+  "en": "Single press adjusts volume natively",
+  "vi": "Nhấn một lần chỉnh âm lượng như gốc"
+ },
+ "原厂未改动": {
+  "en": "Stock, unchanged",
+  "vi": "Gốc, chưa thay đổi"
+ },
+ "双击 音量上键": {
+  "en": "Double-tap Volume Up",
+  "vi": "Nhấn đúp Tăng âm lượng"
+ },
+ "双击 音量下键": {
+  "en": "Double-tap Volume Down",
+  "vi": "Nhấn đúp Giảm âm lượng"
+ },
+ "双击判定间隔": {
+  "en": "Double-tap detection interval",
+  "vi": "Khoảng nhận diện nhấn đúp"
+ },
+ "双击音量+": {
+  "en": "Double-press Volume +",
+  "vi": "Nhấn đúp Âm lượng +"
+ },
+ "双击音量-": {
+  "en": "Double-press Volume −",
+  "vi": "Nhấn đúp Âm lượng −"
+ },
+ "发现 GitHub 新版本": {
+  "en": "New GitHub version available",
+  "vi": "Có phiên bản GitHub mới"
+ },
+ "发现 GitHub 新版本 v": {
+  "en": "New GitHub version v",
+  "vi": "Có bản GitHub mới v"
+ },
+ "发现新版": {
+  "en": "New version found",
+  "vi": "Có bản mới"
+ },
+ "取消": {
+  "en": "Cancel",
+  "vi": "Hủy"
+ },
+ "受限（建议放行防断开）": {
+  "en": "Restricted (allow to avoid drops)",
+  "vi": "Bị hạn chế (nên thả pin)"
+ },
+ "可用": {
+  "en": "Available",
+  "vi": "Dùng được"
+ },
+ "同时按 音量+ 与 音量-": {
+  "en": "Press Volume+ and Volume- together",
+  "vi": "Nhấn đồng thời Tăng âm lượng và Giảm âm lượng"
+ },
+ "后台不限制(防断)": {
+  "en": "Unrestricted background",
+  "vi": "Nền không giới hạn"
+ },
+ "后台保活与无障碍守护": {
+  "en": "Background keep-alive & accessibility guard",
+  "vi": "Giữ hoạt động nền & bảo vệ trợ năng"
+ },
+ "后台防杀（电池白名单）": {
+  "en": "Background anti-kill (battery)",
+  "vi": "Chống tắt nền (pin)"
+ },
+ "后台隐藏卡片(最近任务隐身): ": {
+  "en": "Hide background card (Recents stealth): ",
+  "vi": "Ẩn thẻ nền (ẩn khỏi Gần đây): "
+ },
+ "后台隐藏卡片（最近任务隐身）": {
+  "en": "Hide background card (Recents stealth)",
+  "vi": "Ẩn thẻ nền (ẩn khỏi Gần đây)"
+ },
+ "后台隐身与无障碍保活": {
+  "en": "Background stealth & Accessibility keep-alive",
+  "vi": "Ẩn nền và giữ sống trợ năng"
+ },
+ "听歌/看视频时放行音量键专心调音量": {
+  "en": "Yields volume keys while listening to music / watching video so you can focus on volume",
+  "vi": "Nhường phím âm lượng khi nghe nhạc / xem video để tập trung chỉnh âm lượng"
+ },
+ "启动时自动检查 GitHub 更新": {
+  "en": "Auto-check GitHub updates at startup",
+  "vi": "Tự kiểm tra cập nhật GitHub khi khởi động"
+ },
+ "启动自动检查更新: ": {
+  "en": "Auto-check updates at startup: ",
+  "vi": "Tự kiểm tra cập nhật khi khởi động: "
+ },
+ "启用 Root 系统层直改": {
+  "en": "Enable Root system-level direct changes",
+  "vi": "Bật sửa trực tiếp cấp hệ thống bằng Root"
+ },
+ "启用实体音量键触发": {
+  "en": "Enable physical volume key trigger",
+  "vi": "Bật kích hoạt bằng phím âm lượng cứng"
+ },
+ "唤起 Google 圈选搜索": {
+  "en": "Wake Google Circle to Search",
+  "vi": "Gọi Khoanh để tìm kiếm của Google"
+ },
+ "唤起失败：": {
+  "en": "Wake-up failed: ",
+  "vi": "Gọi trợ lý thất bại: "
+ },
+ "唤起当前默认 AI 助手": {
+  "en": "Wake current default AI assistant",
+  "vi": "Gọi trợ lý AI mặc định hiện tại"
+ },
+ "唤起瞬间给予细腻线性微震确认": {
+  "en": "A fine linear micro-vibration confirms the moment of invocation",
+  "vi": "Rung nhẹ tuyến tính tinh tế xác nhận khoảnh khắc gọi"
+ },
+ "唤起首选 AI": {
+  "en": "Wake preferred AI",
+  "vi": "Gọi AI ưu tiên"
+ },
+ "喊「": {
+  "en": "Say “",
+  "vi": "Nói “"
+ },
+ "四层引擎智能唤起 Google 语音或 Gemini 浮层": {
+  "en": "Four-layer engine smartly wakes Google Voice or the Gemini overlay",
+  "vi": "Engine bốn lớp gọi thông minh Google Voice hoặc lớp phủ Gemini"
+ },
+ "国产圈选自动换谷歌圈选": {
+  "en": "Auto-replace Chinese OEM circle search with Google Circle to Search",
+  "vi": "Tự thay khoanh vùng tìm kiếm của hãng Trung Quốc bằng Circle to Search của Google"
+ },
+ "国产圈选自动换谷歌圈选: ": {
+  "en": "Auto-replace OEM circle search with Google Circle to Search: ",
+  "vi": "Tự thay khoanh vùng của hãng bằng Circle to Search của Google: "
+ },
+ "圈选替换": {
+  "en": "Circle-replace ",
+  "vi": "Thay khoanh tròn: "
+ },
+ "圈选未触发(需设为默认助理)": {
+  "en": "Circle to Search not triggered (must be set as default assistant)",
+  "vi": "Chưa kích hoạt được Khoanh vùng tìm kiếm (cần đặt làm trợ lý mặc định)"
+ },
+ "圈选浮层": {
+  "en": "circle-search overlay",
+  "vi": "lớp phủ khoanh tròn tìm kiếm"
+ },
+ "备用通道": {
+  "en": "fallback channel",
+  "vi": "kênh dự phòng"
+ },
+ "备用通道返回 HTTP ": {
+  "en": "fallback channel returned HTTP ",
+  "vi": "kênh dự phòng trả về HTTP "
+ },
+ "多级探测直达 Meta Muse 语音通话（不可用时自动兜底进主界面）": {
+  "en": "Multi-level probing goes straight to a Meta Muse voice call (falls back to the main screen if unavailable)",
+  "vi": "Thăm dò nhiều cấp để vào thẳng cuộc gọi thoại Meta Muse (không dùng được thì tự dự phòng vào màn hình chính)"
+ },
+ "多级探测直达 xAI Grok 语音模式（支持默认助理热切与兜底进主界面）": {
+  "en": "Multi-level probing goes straight to xAI Grok voice mode (supports default-assistant hot-switching and main-screen fallback)",
+  "vi": "Thăm dò nhiều cấp để vào thẳng chế độ thoại xAI Grok (hỗ trợ chuyển nhanh trợ lý mặc định và dự phòng vào màn hình chính)"
+ },
+ "天禧 AI / 乐语音": {
+  "en": "Tianxi AI / Le voice (天禧 AI / 乐语音)",
+  "vi": "AI Thiên Hy / giọng nói Lạc (天禧 AI / 乐语音)"
+ },
+ "媒体播放中": {
+  "en": "Media playing",
+  "vi": "Đang phát media"
+ },
+ "媒体播放时自动避让": {
+  "en": "Auto-yield during media playback",
+  "vi": "Tự nhường khi phát media"
+ },
+ "安全可用": {
+  "en": "Safe to use",
+  "vi": "An toàn, dùng được"
+ },
+ "安全推荐": {
+  "en": "Safe pick",
+  "vi": "Lựa chọn an toàn"
+ },
+ "完全免费开源 · 自愿赞赏助力持续维护": {
+  "en": "Completely free & open source · Voluntary tips help ongoing maintenance",
+  "vi": "Hoàn toàn miễn phí & mã nguồn mở · Ủng hộ tự nguyện giúp duy trì phát triển"
+ },
+ "完全免费开源 · 通过免责声明后可查看付款码": {
+  "en": "Completely free and open source · view payment codes after the disclaimer",
+  "vi": "Hoàn toàn miễn phí và mã nguồn mở · xem mã thanh toán sau tuyên bố miễn trừ"
+ },
+ "完美避开熄屏快拍与快呼": {
+  "en": "Cleanly avoids screen-off snapshot and quick-dial",
+  "vi": "Né hoàn toàn chụp nhanh và gọi nhanh khi tắt màn hình"
+ },
+ "定时保活巡检": {
+  "en": "Scheduled keep-alive check",
+  "vi": "Kiểm tra giữ hoạt động định kỳ"
+ },
+ "实体按键手势": {
+  "en": "Physical key gestures",
+  "vi": "Cử chỉ phím cứng"
+ },
+ "实体音量键总开关: ": {
+  "en": "Physical volume key master switch: ",
+  "vi": "Công tắc tổng phím âm lượng cứng: "
+ },
+ "实时诊断日志": {
+  "en": "Live diagnostic log",
+  "vi": "Nhật ký chẩn đoán trực tiếp"
+ },
+ "将恢复所有被冻结的官方语音助手，并将系统默认助理与长按电源键还原至修改前的备份值。": {
+  "en": "This will restore all frozen official voice assistants and return the system default assistant and long-press power key to their backed-up values from before the changes.",
+  "vi": "Sẽ khôi phục mọi trợ lý giọng nói chính hãng đã đóng băng, đồng thời đưa trợ lý mặc định của hệ thống và nhấn giữ phím nguồn về giá trị sao lưu trước khi sửa."
+ },
+ "将通过可逆的 pm disable-user 冻结官方自带语音助手弹窗（不删包、不影响系统底层 AI 引擎），彻底消除长按电源键闪屏。\\n\\n": {
+  "en": "This will freeze the built-in official voice assistant popup via reversible pm disable-user (no package removal, no effect on the low-level system AI engine), fully eliminating the long-press power key screen flash.\\n\\n",
+  "vi": "Sẽ đóng băng cửa sổ bật lên của trợ lý giọng nói chính hãng tích hợp bằng pm disable-user có thể đảo ngược (không xóa gói, không ảnh hưởng động cơ AI cấp thấp của hệ thống), loại bỏ hẳn hiện tượng chớp màn hình khi nhấn giữ phím nguồn.\\n\\n"
+ },
+ "小V圈搜 / 蓝心识屏": {
+  "en": "Xiao V Circle Search / BlueLM screen recognition (小V圈搜 / 蓝心识屏)",
+  "vi": "Khoanh tròn tìm kiếm Tiểu V / nhận diện màn hình Lam Tâm (小V圈搜 / 蓝心识屏)"
+ },
+ "小布助手 (": {
+  "en": "Xiaobu Assistant (小布助手) (",
+  "vi": "Trợ lý Xiaobu (小布助手) ("
+ },
+ "小布助手 (Breeno)": {
+  "en": "Xiaobu Assistant / Breeno (小布助手)",
+  "vi": "Trợ lý Tiểu Bố / Breeno (小布助手)"
+ },
+ "小布识屏 / 圈搜": {
+  "en": "Xiaobu screen recognition / Circle Search (小布识屏 / 圈搜)",
+  "vi": "Nhận diện màn hình Tiểu Bố / khoanh tròn tìm kiếm (小布识屏 / 圈搜)"
+ },
+ "小爱同学 (": {
+  "en": "Xiaoai (小爱同学) (",
+  "vi": "Xiaoai (小爱同学) ("
+ },
+ "小米": {
+  "en": "Xiaomi",
+  "vi": "Xiaomi"
+ },
+ "小米/Redmi 未占用亮屏长按音量+": {
+  "en": "Xiaomi/Redmi doesn't use long-press Volume + with the screen on",
+  "vi": "Xiaomi/Redmi không chiếm nhấn giữ Âm lượng + khi sáng màn hình"
+ },
+ "小米/Redmi 默认息屏双击音量- 启动相机/街拍，息屏已放行": {
+  "en": "Xiaomi/Redmi defaults to double-press Volume − with screen off for camera/street photography; passed through when screen is off",
+  "vi": "Xiaomi/Redmi mặc định nhấn đúp Âm lượng − khi tắt màn hình để mở camera/chụp đường phố; đã cho qua khi tắt màn hình"
+ },
+ "小艺 (": {
+  "en": "Xiaoyi (小艺) (",
+  "vi": "Xiaoyi (小艺) ("
+ },
+ "小艺 (Celia)": {
+  "en": "Xiaoyi / Celia (小艺)",
+  "vi": "Tiểu Nghệ / Celia (小艺)"
+ },
+ "小艺智慧识屏": {
+  "en": "Xiaoyi smart screen recognition (小艺智慧识屏)",
+  "vi": "Nhận diện màn hình thông minh Tiểu Nghệ (小艺智慧识屏)"
+ },
+ "左：微信支付  ·  右：支付宝\\n可使用另一台设备扫码，或保存到相册后在微信 / 支付宝扫一扫中选取": {
+  "en": "Left: WeChat Pay  ·  Right: Alipay\\nScan with another device, or save it to your gallery and select it in WeChat / Alipay Scan",
+  "vi": "Trái: WeChat Pay  ·  Phải: Alipay\\nCó thể dùng thiết bị khác quét mã, hoặc lưu vào thư viện ảnh rồi chọn trong mục Quét của WeChat / Alipay"
+ },
+ "已从最近任务隐藏卡片，进程将在后台持续保活": {
+  "en": "Card hidden from Recents; the process will stay alive in the background",
+  "vi": "Đã ẩn thẻ khỏi Gần đây; tiến trình sẽ tiếp tục sống ở nền"
+ },
+ "已保存至系统相册（Pictures/GVoice Air）": {
+  "en": "Saved to gallery (Pictures/GVoice Air)",
+  "vi": "Đã lưu vào thư viện ảnh (Pictures/GVoice Air)"
+ },
+ "已保存至系统相册（Pictures/GVoice Air），可前往微信或支付宝扫一扫选取": {
+  "en": "Saved to your gallery (Pictures/GVoice Air); open WeChat or Alipay Scan to select it",
+  "vi": "Đã lưu vào thư viện ảnh hệ thống (Pictures/GVoice Air), bạn có thể vào mục Quét của WeChat hoặc Alipay để chọn"
+ },
+ "已停止前台常驻保活": {
+  "en": "Foreground keep-alive stopped",
+  "vi": "Đã dừng giữ sống tiền cảnh"
+ },
+ "已关闭": {
+  "en": "Off",
+  "vi": "Đã tắt"
+ },
+ "已关闭 Root 系统层模式，切回免 Root / Shizuku 通道": {
+  "en": "Root system-level mode turned off; switched back to no-Root / Shizuku channel",
+  "vi": "Đã tắt chế độ Root cấp hệ thống, chuyển về kênh không Root / Shizuku"
+ },
+ "已关闭（对应按键不再调音量）": {
+  "en": "Off (those keys no longer adjust volume)",
+  "vi": "Đã tắt (các phím đó không còn chỉnh âm lượng)"
+ },
+ "已冻结": {
+  "en": "Frozen",
+  "vi": "Đã đóng băng"
+ },
+ "已冻结 ": {
+  "en": "Frozen ",
+  "vi": "Đã đóng băng "
+ },
+ "已切换默认 AI 为「": {
+  "en": "Default AI switched to “",
+  "vi": "Đã đổi AI mặc định thành “"
+ },
+ "已加入圈选替换: ": {
+  "en": "Added to circle-search replacement: ",
+  "vi": "Đã thêm vào thay thế khoanh vùng: "
+ },
+ "已加入语音拦截: ": {
+  "en": "Added to voice interception: ",
+  "vi": "Đã thêm vào chặn giọng nói: "
+ },
+ "已勾选，未连接": {
+  "en": "Checked, disconnected",
+  "vi": "Đã chọn, chưa nối"
+ },
+ "已启用 · ": {
+  "en": "Enabled · ",
+  "vi": "Đã bật · "
+ },
+ "已备份可还原": {
+  "en": "Backed up, restorable",
+  "vi": "Đã sao lưu, khôi phục được"
+ },
+ "已复制报错堆栈": {
+  "en": "Error stack trace copied",
+  "vi": "Đã sao chép ngăn xếp lỗi"
+ },
+ "已复制诊断日志": {
+  "en": "Diagnostic log copied",
+  "vi": "Đã sao chép nhật ký chẩn đoán"
+ },
+ "已安全冻结 ": {
+  "en": "Safely froze ",
+  "vi": "Đã đóng băng an toàn "
+ },
+ "已安装 · 未启动": {
+  "en": "Installed · not running",
+  "vi": "Đã cài · chưa chạy"
+ },
+ "已将 [": {
+  "en": "Added [",
+  "vi": "Đã thêm ["
+ },
+ "已将系统默认数字助理切换为 Google (": {
+  "en": "Switched the system default digital assistant to Google (",
+  "vi": "Đã chuyển trợ lý số mặc định của hệ thống thành Google ("
+ },
+ "已开启": {
+  "en": "On",
+  "vi": "Đã bật"
+ },
+ "已开启官方助手窗口捕捉模式（15秒内请长按电源键唤起官方助手）": {
+  "en": "Official-assistant window capture mode is on (long-press the power button within 15 seconds to bring up the official assistant)",
+  "vi": "Đã bật chế độ bắt cửa sổ trợ lý hãng (trong 15 giây hãy nhấn giữ phím nguồn để gọi trợ lý hãng)"
+ },
+ "已开始捕捉：请喊「": {
+  "en": "Capture started: say “",
+  "vi": "Đã bắt đầu bắt: hãy nói “"
+ },
+ "已忽略 v": {
+  "en": "Ignored v",
+  "vi": "Đã bỏ qua v"
+ },
+ "已恢复": {
+  "en": "Restored",
+  "vi": "Đã khôi phục"
+ },
+ "已恢复在最近任务显示卡片": {
+  "en": "Card shown in Recents again",
+  "vi": "Đã hiện lại thẻ trong Gần đây"
+ },
+ "已恢复官方自带语音助手（": {
+  "en": "Restored the stock voice assistant (",
+  "vi": "Đã khôi phục trợ lý thoại gốc của hãng ("
+ },
+ "已恢复本机默认按键与时长 (480ms / 280ms)": {
+  "en": "Restored this device's default keys and timings (480ms / 280ms)",
+  "vi": "Đã khôi phục phím và thời gian mặc định của máy này (480ms / 280ms)"
+ },
+ "已恢复默认冲突避让配置": {
+  "en": "Default conflict-avoidance settings restored",
+  "vi": "Đã khôi phục cấu hình tránh xung đột mặc định"
+ },
+ "已恢复默认玻璃外观（液态 72% / 磨砂 65%）": {
+  "en": "Default glass appearance restored (liquid 72% / frosted 65%)",
+  "vi": "Đã khôi phục giao diện kính mặc định (lỏng 72% / mờ 65%)"
+ },
+ "已打开 ChatGPT（开启 Shizuku/Root 可弹悬浮语音球）": {
+  "en": "Opened ChatGPT (enable Shizuku/Root for the floating voice orb)",
+  "vi": "Đã mở ChatGPT (bật Shizuku/Root để hiện bong bóng thoại nổi)"
+ },
+ "已打开 Grok 主界面": {
+  "en": "Opened Grok main screen",
+  "vi": "Đã mở màn hình chính Grok"
+ },
+ "已打开 Muse 主界面": {
+  "en": "Opened Muse main screen",
+  "vi": "Đã mở màn hình chính Muse"
+ },
+ "已打开 Muse（自动点进语音）": {
+  "en": "Opened Muse (auto-tapping into voice)",
+  "vi": "Đã mở Muse (tự chạm vào thoại)"
+ },
+ "已打开后台电池白名单设置（建议设为允许后台高耗电/无限制）": {
+  "en": "Opened background battery whitelist settings (recommended: allow high background power usage / unrestricted)",
+  "vi": "Đã mở cài đặt danh sách trắng pin chạy nền (nên đặt cho phép dùng điện nền cao / không giới hạn)"
+ },
+ "已打开应用信息页：点右上角 ⋮ -> 允许受限制的设置": {
+  "en": "Opened App info: tap ⋮ at top right -> Allow restricted settings",
+  "vi": "Đã mở trang Thông tin ứng dụng: chạm ⋮ ở góc trên bên phải -> Cho phép cài đặt bị hạn chế"
+ },
+ "已打开系统默认助理设置页: ": {
+  "en": "Opened system default-assistant settings: ",
+  "vi": "Đã mở trang cài đặt trợ lý mặc định của hệ thống: "
+ },
+ "已授": {
+  "en": "granted",
+  "vi": "đã cấp"
+ },
+ "已授权 (UID ": {
+  "en": "Authorized (UID ",
+  "vi": "Đã cấp quyền (UID "
+ },
+ "已放行 ✓": {
+  "en": "Allowed ✓",
+  "vi": "Đã thả ✓"
+ },
+ "已是最新": {
+  "en": "Up to date",
+  "vi": "Đã mới nhất"
+ },
+ "已是最新 v": {
+  "en": "Up to date v",
+  "vi": "Đã mới nhất v"
+ },
+ "已自动检测 ": {
+  "en": "Auto-detected ",
+  "vi": "Đã tự phát hiện "
+ },
+ "已识别 ": {
+  "en": "Detected ",
+  "vi": "Đã nhận diện "
+ },
+ "已识别 Nothing ": {
+  "en": "Detected Nothing ",
+  "vi": "Đã nhận diện Nothing "
+ },
+ "已识别三星 ": {
+  "en": "Detected Samsung ",
+  "vi": "Đã nhận diện Samsung "
+ },
+ "已识别华硕 ": {
+  "en": "Detected ASUS ",
+  "vi": "Đã nhận diện ASUS "
+ },
+ "已识别索尼 ": {
+  "en": "Detected Sony ",
+  "vi": "Đã nhận diện Sony "
+ },
+ "已识别魅族 ": {
+  "en": "Detected Meizu ",
+  "vi": "Đã nhận diện Meizu "
+ },
+ "已还原全部 Root 系统改动与官方助手": {
+  "en": "Restored all Root system changes and the official assistant",
+  "vi": "Đã khôi phục toàn bộ thay đổi hệ thống bằng Root và trợ lý chính thức"
+ },
+ "已连接 GitHub 仓库，暂未发布正式 Release（当前 v": {
+  "en": "Connected to the GitHub repository; no official Release published yet (current v",
+  "vi": "Đã kết nối kho GitHub; chưa phát hành Release chính thức (hiện tại v"
+ },
+ "已连接 GitHub（": {
+  "en": "Connected to GitHub (",
+  "vi": "Đã kết nối GitHub ("
+ },
+ "已连接 github.com/": {
+  "en": "Connected to github.com/",
+  "vi": "Đã kết nối github.com/"
+ },
+ "已连接仓库 github.com/": {
+  "en": "Connected to repository github.com/",
+  "vi": "Đã kết nối kho github.com/"
+ },
+ "已适配 ": {
+  "en": "Adapted for ",
+  "vi": "Đã thích ứng với "
+ },
+ "已重置 ": {
+  "en": "Reset the zero-conflict default keys and timings for ",
+  "vi": "Đã đặt lại phím mặc định không xung đột của "
+ },
+ "已重置为 ": {
+  "en": " reset to ",
+  "vi": " đã đặt lại thành "
+ },
+ "已防截屏误触": {
+  "en": "Guarded against accidental screenshots",
+  "vi": "Đã chống chụp màn hình nhầm"
+ },
+ "已防电源+音量- 截屏": {
+  "en": "Guarded against Power + Volume − screenshot",
+  "vi": "Đã chống chụp màn hình Nguồn + Âm lượng −"
+ },
+ "已防电源+音量-截屏": {
+  "en": "Guarded against Power + Volume − screenshot",
+  "vi": "Đã chống chụp màn hình Nguồn + Âm lượng −"
+ },
+ "常驻保护：对称按键绝不拖住音量条 · 电源+音量-截屏防误触 · 来电/通话自动放行": {
+  "en": "Always-on protection: symmetric keys never hold up the volume slider · Power+Volume- screenshot anti-mistrigger · auto-yield on incoming/in-progress calls",
+  "vi": "Bảo vệ thường trực: phím đối xứng không bao giờ giữ thanh âm lượng · chống kích hoạt nhầm chụp màn hình Nguồn+Giảm âm lượng · tự nhường khi có cuộc gọi đến/đang gọi"
+ },
+ "应对国行系统重启后重置默认助理回自带助手": {
+  "en": "Counters Chinese-market systems resetting the default assistant back to the built-in one after reboot",
+  "vi": "Đối phó hệ thống bản Trung Quốc đặt lại trợ lý mặc định về trợ lý tích hợp sau khi khởi động lại"
+ },
+ "底层监听启动失败": {
+  "en": "Low-level listener failed to start",
+  "vi": "Khởi động lắng nghe tầng thấp thất bại"
+ },
+ "底层直通中": {
+  "en": "Low-level passthrough active",
+  "vi": "Đang truyền thẳng cấp thấp"
+ },
+ "开启后本应用将从最近任务列表消失，一键清理后台也不会扫掉进程，桌面图标随时可重新打开": {
+  "en": "When on, this app disappears from Recents and one-tap background clearing won't sweep its process; reopen anytime from the home screen icon",
+  "vi": "Khi bật, ứng dụng biến mất khỏi Gần đây và dọn nền một chạm sẽ không quét mất tiến trình; mở lại bất cứ lúc nào bằng biểu tượng màn hình chính"
+ },
+ "开启无障碍": {
+  "en": "Enable Accessibility",
+  "vi": "Bật trợ năng"
+ },
+ "开始使用": {
+  "en": "Get started",
+  "vi": "Bắt đầu sử dụng"
+ },
+ "开始检查 GitHub 更新 (current=v": {
+  "en": "Checking GitHub for updates (current=v",
+  "vi": "Bắt đầu kiểm tra cập nhật GitHub (current=v"
+ },
+ "当前 ": {
+  "en": "Current ",
+  "vi": "Hiện tại "
+ },
+ "当前已是最新版本 v": {
+  "en": "You're on the latest version v",
+  "vi": "Bạn đang dùng bản mới nhất v"
+ },
+ "当前没有被冻结的官方助手": {
+  "en": "No official assistant is currently frozen",
+  "vi": "Hiện không có trợ lý chính thức nào đang bị đóng băng"
+ },
+ "当前系统未开放默认助理设置入口": {
+  "en": "This system does not expose a default-assistant settings entry point",
+  "vi": "Hệ thống hiện tại không mở lối vào cài đặt trợ lý mặc định"
+ },
+ "当前联动目标：": {
+  "en": "Current linked target: ",
+  "vi": "Mục tiêu liên kết hiện tại: "
+ },
+ "当前锁定：": {
+  "en": "Currently locked: ",
+  "vi": "Đang khóa: "
+ },
+ "待授权 su": {
+  "en": "su authorization pending",
+  "vi": "Chờ cấp quyền su"
+ },
+ "待校验 Root": {
+  "en": "Verify Root",
+  "vi": "Chờ kiểm tra Root"
+ },
+ "待检查": {
+  "en": "Not checked yet",
+  "vi": "Chưa kiểm tra"
+ },
+ "快捷入口": {
+  "en": "Shortcut",
+  "vi": "Lối tắt"
+ },
+ "快捷磁贴": {
+  "en": "Quick Settings tile",
+  "vi": "Ô Cài đặt nhanh"
+ },
+ "快速打开 Anthropic Claude": {
+  "en": "Quickly open Anthropic Claude",
+  "vi": "Mở nhanh Anthropic Claude"
+ },
+ "快速打开 ChatGPT 应用": {
+  "en": "Quickly open the ChatGPT app",
+  "vi": "Mở nhanh ứng dụng ChatGPT"
+ },
+ "快速打开 DeepSeek 对话": {
+  "en": "Quickly open DeepSeek chat",
+  "vi": "Mở nhanh trò chuyện DeepSeek"
+ },
+ "快速打开 Meta Muse 主界面": {
+  "en": "Quickly open the Meta Muse main screen",
+  "vi": "Mở nhanh màn hình chính Meta Muse"
+ },
+ "快速打开 Microsoft Copilot": {
+  "en": "Quickly open Microsoft Copilot",
+  "vi": "Mở nhanh Microsoft Copilot"
+ },
+ "快速打开 Moonshot Kimi": {
+  "en": "Quickly open Moonshot Kimi",
+  "vi": "Mở nhanh Moonshot Kimi"
+ },
+ "快速打开 Operit AI 助手": {
+  "en": "Quickly open the Operit AI assistant",
+  "vi": "Mở nhanh trợ lý AI Operit"
+ },
+ "快速打开 Perplexity AI 搜索": {
+  "en": "Quickly open Perplexity AI Search",
+  "vi": "Mở nhanh Perplexity AI Search"
+ },
+ "快速打开 xAI Grok 应用主界面": {
+  "en": "Quickly open the xAI Grok app main screen",
+  "vi": "Mở nhanh màn hình chính ứng dụng xAI Grok"
+ },
+ "快速打开腾讯元宝 AI": {
+  "en": "Quickly open Tencent Yuanbao (腾讯元宝) AI",
+  "vi": "Mở nhanh Tencent Yuanbao (腾讯元宝) AI"
+ },
+ "忽略此版本": {
+  "en": "Ignore this version",
+  "vi": "Bỏ qua phiên bản này"
+ },
+ "总开关：关闭后收起全部分项并将音量键交还系统": {
+  "en": "Master switch: turning it off collapses all sub-options and returns the volume keys to the system",
+  "vi": "Công tắc tổng: tắt sẽ thu gọn mọi mục con và trả phím âm lượng cho hệ thống"
+ },
+ "恢复已冻结助手(": {
+  "en": "Restore frozen assistant(s) (",
+  "vi": "Khôi phục trợ lý đã đóng băng ("
+ },
+ "恢复默认": {
+  "en": "Restore defaults",
+  "vi": "Khôi phục mặc định"
+ },
+ "恢复默认设置": {
+  "en": "Restore defaults",
+  "vi": "Khôi phục mặc định"
+ },
+ "息屏快捷启动 · 已隔离": {
+  "en": "Screen-off quick launch · isolated",
+  "vi": "Khởi động nhanh khi tắt màn hình · đã cách ly"
+ },
+ "息屏时放行音量键，保留 ": {
+  "en": "Yields volume keys while the screen is off, keeping ",
+  "vi": "Nhường phím âm lượng khi tắt màn hình, giữ các tính năng tắt màn hình của "
+ },
+ "息屏状态": {
+  "en": "Screen off",
+  "vi": "Màn hình đang tắt"
+ },
+ "息屏自动放行系统切歌/快拍": {
+  "en": "With screen off, system track-skip/snapshot passes through automatically",
+  "vi": "Khi tắt màn hình, tự cho qua chuyển bài/chụp nhanh của hệ thống"
+ },
+ "息屏自动避让": {
+  "en": "Auto-yield when screen off",
+  "vi": "Tự nhường khi tắt màn hình"
+ },
+ "息屏街拍键 · 已隔离": {
+  "en": "Screen-off street-camera key · isolated",
+  "vi": "Phím camera đường phố khi tắt màn hình · đã cách ly"
+ },
+ "息屏长按音量- 可能触发语音拨号": {
+  "en": "Long-pressing Volume − with the screen off may trigger voice dialing",
+  "vi": "Nhấn giữ Âm lượng − khi tắt màn hình có thể kích hoạt quay số bằng giọng nói"
+ },
+ "息屏闪拍键 · 已隔离": {
+  "en": "Screen-off flash-camera key · isolated",
+  "vi": "Phím chụp nhanh khi tắt màn hình · đã cách ly"
+ },
+ "悬浮语音窗深度扫描（语音唤醒推荐）": {
+  "en": "Floating voice window deep scan (recommended for voice wake)",
+  "vi": "Quét sâu cửa sổ giọng nói nổi (khuyên dùng cho đánh thức giọng nói)"
+ },
+ "我已仔细阅读并同意上述免责声明，系本人自愿无偿捐赠": {
+  "en": "I have carefully read and agree to the above disclaimer, and I am donating voluntarily without expecting anything in return",
+  "vi": "Tôi đã đọc kỹ và đồng ý với tuyên bố miễn trừ trên, và tôi tự nguyện quyên góp không hoàn lại"
+ },
+ "打开无障碍页": {
+  "en": "Accessibility settings",
+  "vi": "Mở trang trợ năng"
+ },
+ "打开相机时自动放行音量键，照常作为快门或变焦": {
+  "en": "Automatically yields volume keys when the camera is open, so they work as shutter or zoom as usual",
+  "vi": "Tự nhường phím âm lượng khi mở máy ảnh, để dùng làm nút chụp hoặc thu phóng như thường"
+ },
+ "执行超时": {
+  "en": "Execution timed out",
+  "vi": "Thực thi hết thời gian chờ"
+ },
+ "折射强度": {
+  "en": "Refraction intensity",
+  "vi": "Cường độ khúc xạ"
+ },
+ "拦截国产圈选 [": {
+  "en": "Intercepted OEM Circle Search [",
+  "vi": "Đã chặn khoanh tròn tìm kiếm của hãng ["
+ },
+ "拦截国产语音助手 [": {
+  "en": "Intercepted OEM voice assistant [",
+  "vi": "Đã chặn trợ lý giọng nói của hãng ["
+ },
+ "拦截熔断保护：[": {
+  "en": "Intercept circuit breaker: [",
+  "vi": "Bảo vệ ngắt mạch chặn: ["
+ },
+ "拦截瞬间 force-stop 国产助手，避免占用麦克风并显著减少闪屏": {
+  "en": "Force-stop the Chinese OEM assistant the moment it's intercepted, so it doesn't hold the microphone and screen flash is greatly reduced",
+  "vi": "Force-stop trợ lý hãng Trung Quốc ngay khi chặn, tránh chiếm micrô và giảm mạnh chớp màn hình"
+ },
+ "按场景自动放行音量键给系统，避免与截屏、息屏手电筒/快拍、相机或通话打架": {
+  "en": "Automatically yields the volume keys to the system by scenario, avoiding clashes with screenshots, screen-off flashlight/quick capture, camera or calls",
+  "vi": "Tự nhường phím âm lượng cho hệ thống theo tình huống, tránh đụng chụp màn hình, đèn pin/chụp nhanh khi tắt màn hình, máy ảnh hoặc cuộc gọi"
+ },
+ "按键 219": {
+  "en": "Key 219",
+  "vi": "Phím 219"
+ },
+ "捐赠前免责声明": {
+  "en": "Disclaimer before donating",
+  "vi": "Tuyên bố miễn trừ trước khi quyên góp"
+ },
+ "捐赠支持": {
+  "en": "Donate & support",
+  "vi": "Ủng hộ"
+ },
+ "捐赠支持 GVoice Air": {
+  "en": "Donate to support GVoice Air",
+  "vi": "Quyên góp ủng hộ GVoice Air"
+ },
+ "捕捉到候选窗口: ": {
+  "en": "Captured candidate window: ",
+  "vi": "Đã bắt được cửa sổ ứng viên: "
+ },
+ "捕获底部语音条 / 悬浮球 / 圈选遮罩等非全屏窗口，显著提升拦截命中率": {
+  "en": "Captures non-full-screen windows such as the bottom voice bar / floating ball / circle-search overlay, greatly improving interception hit rate",
+  "vi": "Bắt các cửa sổ không toàn màn hình như thanh giọng nói dưới cùng / bóng nổi / lớp phủ khoanh vùng, tăng mạnh tỉ lệ chặn trúng"
+ },
+ "探测[VIS=": {
+  "en": "Probe [VIS=",
+  "vi": "Thăm dò [VIS="
+ },
+ "提权通道": {
+  "en": "Elevation channel",
+  "vi": "Kênh nâng quyền"
+ },
+ "摩托罗拉": {
+  "en": "Motorola",
+  "vi": "Motorola"
+ },
+ "收起": {
+  "en": "Collapse",
+  "vi": "Thu gọn"
+ },
+ "放行: ": {
+  "en": " allowlist: ",
+  "vi": " cho phép: "
+ },
+ "新版 v": {
+  "en": "New v",
+  "vi": "Bản mới v"
+ },
+ "无": {
+  "en": "none",
+  "vi": "không có"
+ },
+ "无Shizuku/Root且非默认助理(跳过静默秒退的ACTION_ASSIST); ": {
+  "en": "No Shizuku/Root and not the default assistant (skipping ACTION_ASSIST, which exits silently); ",
+  "vi": "Không có Shizuku/Root và không phải trợ lý mặc định (bỏ qua ACTION_ASSIST vì sẽ thoát lặng ngay); "
+ },
+ "无堆栈记录": {
+  "en": "No stack trace recorded",
+  "vi": "Không có bản ghi ngăn xếp"
+ },
+ "无带标签按钮": {
+  "en": "no labelled buttons",
+  "vi": "không có nút nào có nhãn"
+ },
+ "无法启动 ": {
+  "en": "Could not launch ",
+  "vi": "Không thể khởi chạy "
+ },
+ "无法启动 ChatGPT": {
+  "en": "Could not launch ChatGPT",
+  "vi": "Không thể khởi chạy ChatGPT"
+ },
+ "无法启动 Grok": {
+  "en": "Could not launch Grok",
+  "vi": "Không thể khởi chạy Grok"
+ },
+ "无法启动 Muse": {
+  "en": "Could not launch Muse",
+  "vi": "Không thể khởi chạy Muse"
+ },
+ "无法打开浏览器，请手动访问：": {
+  "en": "Couldn't open the browser; please visit manually: ",
+  "vi": "Không mở được trình duyệt; hãy tự truy cập: "
+ },
+ "无法解析 GitHub 域名，请检查网络或代理": {
+  "en": "Cannot resolve the GitHub domain. Check your network or proxy",
+  "vi": "Không thể phân giải tên miền GitHub, hãy kiểm tra mạng hoặc proxy"
+ },
+ "无法读取无障碍状态：": {
+  "en": "Could not read Accessibility status: ",
+  "vi": "Không đọc được trạng thái Trợ năng: "
+ },
+ "无障碍刚连上即被系统主动断开（Android 13–17 侧载受限设置 / 厂商后台安全拦截）。\\n": {
+  "en": "Accessibility connected, then the system immediately disconnected it (Android 13–17 sideload restricted-settings / OEM background security blocking).\\n",
+  "vi": "Trợ năng vừa kết nối đã bị hệ thống chủ động ngắt (cài đặt bị hạn chế với ứng dụng cài ngoài trên Android 13–17 / hãng chặn bảo mật chạy nền).\\n"
+ },
+ "无障碍守护待命": {
+  "en": "Accessibility guard on standby",
+  "vi": "Bảo vệ trợ năng đang chờ"
+ },
+ "无障碍尚未稳定连接": {
+  "en": "Accessibility is not stably connected yet",
+  "vi": "Trợ năng chưa kết nối ổn định"
+ },
+ "无障碍已运行中 ✓": {
+  "en": "Accessibility is running ✓",
+  "vi": "Trợ năng đang chạy ✓"
+ },
+ "无障碍已通过 ": {
+  "en": "Accessibility enabled via ",
+  "vi": "Trợ năng đã bật qua "
+ },
+ "无障碍开启未稳定：": {
+  "en": "Accessibility did not stay enabled: ",
+  "vi": "Trợ năng bật chưa ổn định: "
+ },
+ "无障碍掉线自动守护": {
+  "en": "Accessibility drop auto-guard",
+  "vi": "Tự bảo vệ khi trợ năng bị ngắt"
+ },
+ "无障碍掉线自动守护: ": {
+  "en": "Accessibility drop auto-guard: ",
+  "vi": "Tự bảo vệ khi trợ năng bị ngắt: "
+ },
+ "无障碍服务已断开（已被系统移出列表，无障碍守护将尝试自动拉回）": {
+  "en": "Accessibility service disconnected (removed from the system list; the accessibility guard will try to restore it automatically)",
+  "vi": "Dịch vụ trợ năng đã ngắt kết nối (đã bị hệ thống loại khỏi danh sách; trình canh trợ năng sẽ thử tự khôi phục)"
+ },
+ "无障碍服务已解绑（系统列表仍勾选，多为后台清理或覆盖安装待重连）": {
+  "en": "Accessibility service unbound (still checked in the system list; usually background cleanup or an overlay install awaiting reconnect)",
+  "vi": "Dịch vụ trợ năng đã bị gỡ liên kết (vẫn còn tích trong danh sách hệ thống; thường do dọn nền hoặc cài đè đang chờ kết nối lại)"
+ },
+ "无障碍服务已连接 · 自动识别 ": {
+  "en": "Accessibility service connected · auto-detected ",
+  "vi": "Dịch vụ trợ năng đã kết nối · tự nhận diện "
+ },
+ "无障碍服务已通过 ": {
+  "en": "Accessibility service connected via ",
+  "vi": "Dịch vụ Trợ năng đã kết nối qua "
+ },
+ "无障碍权限（按键与拦截）": {
+  "en": "Accessibility (keys & intercept)",
+  "vi": "Trợ năng (phím & chặn)"
+ },
+ "无障碍运行中": {
+  "en": "Accessibility running",
+  "vi": "Trợ năng đang chạy"
+ },
+ "日志已清空": {
+  "en": "Log cleared",
+  "vi": "Đã xóa nhật ký"
+ },
+ "时，自动检测拦截、释放麦克风并秒切首选 AI（无需音量键）": {
+  "en": ", and it auto-detects and intercepts, releases the microphone and instantly switches to your preferred AI (no volume keys needed)",
+  "vi": ", ứng dụng sẽ tự phát hiện và chặn, nhả micrô rồi chuyển ngay sang AI ưu tiên (không cần phím âm lượng)"
+ },
+ "星云 AI / 小兴语音": {
+  "en": "Nebula AI / Xiaoxing voice (星云 AI / 小兴语音)",
+  "vi": "AI Tinh Vân / giọng nói Tiểu Hưng (星云 AI / 小兴语音)"
+ },
+ "暂无发布": {
+  "en": "No releases yet",
+  "vi": "Chưa có bản phát hành"
+ },
+ "暂无记录，点击查看详情": {
+  "en": "No records yet, tap to view details",
+  "vi": "Chưa có bản ghi, chạm để xem chi tiết"
+ },
+ "暂无运行日志，点击上方按钮即可实测 Google 语音或圈选搜索。": {
+  "en": "No runtime logs yet. Tap a button above to test Google voice or Circle to Search.",
+  "vi": "Chưa có nhật ký chạy nào, nhấn nút ở trên để thử giọng nói Google hoặc Khoanh để tìm kiếm."
+ },
+ "更新日志与检查更新": {
+  "en": "Changelog & update check",
+  "vi": "Nhật ký thay đổi và kiểm tra cập nhật"
+ },
+ "最近：": {
+  "en": "Latest: ",
+  "vi": "Mới nhất: "
+ },
+ "未 Root（可选）": {
+  "en": "Not rooted (optional)",
+  "vi": "Chưa Root (tùy chọn)"
+ },
+ "未占用双击音量+": {
+  "en": "Double-press Volume + is free",
+  "vi": "Nhấn đúp Âm lượng + còn trống"
+ },
+ "未占用双击音量+，单击原生调音量": {
+  "en": "Double-press Volume + is free; single press adjusts volume natively",
+  "vi": "Nhấn đúp Âm lượng + còn trống; nhấn một lần chỉnh âm lượng như gốc"
+ },
+ "未占用双击音量-": {
+  "en": "Double-press Volume − is free",
+  "vi": "Nhấn đúp Âm lượng − còn trống"
+ },
+ "未占用音量上键": {
+  "en": "Volume Up key is free",
+  "vi": "Phím tăng âm lượng còn trống"
+ },
+ "未占用音量上键，短按原生调音量，长按不冲突": {
+  "en": "Volume Up key is free; short press adjusts volume natively, long press doesn't conflict",
+  "vi": "Phím tăng âm lượng còn trống; nhấn ngắn chỉnh âm lượng như gốc, nhấn giữ không xung đột"
+ },
+ "未启用 Root/Shizuku 且无直写权限": {
+  "en": "Root/Shizuku not enabled and no direct-write permission",
+  "vi": "Chưa bật Root/Shizuku và không có quyền ghi trực tiếp"
+ },
+ "未安装 ": {
+  "en": "Not installed: ",
+  "vi": "Chưa cài "
+ },
+ "未安装 ChatGPT": {
+  "en": "ChatGPT not installed",
+  "vi": "Chưa cài ChatGPT"
+ },
+ "未安装 Google App": {
+  "en": "Google App not installed",
+  "vi": "Chưa cài Google App"
+ },
+ "未安装 Grok": {
+  "en": "Grok not installed",
+  "vi": "Chưa cài Grok"
+ },
+ "未安装 Muse": {
+  "en": "Muse not installed",
+  "vi": "Chưa cài Muse"
+ },
+ "未安装 ai.x.grok; ": {
+  "en": "ai.x.grok not installed; ",
+  "vi": "Chưa cài ai.x.grok; "
+ },
+ "未安装 com.facebook.aura; ": {
+  "en": "com.facebook.aura not installed; ",
+  "vi": "Chưa cài com.facebook.aura; "
+ },
+ "未安装 com.openai.chatgpt; ": {
+  "en": "com.openai.chatgpt not installed; ",
+  "vi": "Chưa cài com.openai.chatgpt; "
+ },
+ "未安装目标应用: ": {
+  "en": "Target app not installed: ",
+  "vi": "Chưa cài ứng dụng đích: "
+ },
+ "未安装（可选）": {
+  "en": "Not installed (optional)",
+  "vi": "Chưa cài (tùy chọn)"
+ },
+ "未开启": {
+  "en": "Not enabled",
+  "vi": "Chưa bật"
+ },
+ "未找到实体电源键输入节点（请检查内核权限）": {
+  "en": "Physical power-key input node not found (check kernel permissions)",
+  "vi": "Không tìm thấy nút đầu vào phím nguồn vật lý (kiểm tra quyền kernel)"
+ },
+ "未授": {
+  "en": "not granted",
+  "vi": "chưa cấp"
+ },
+ "未授予存储权限，可直接截屏后用微信或支付宝扫一扫": {
+  "en": "Storage permission not granted. Take a screenshot and scan it with WeChat or Alipay.",
+  "vi": "Chưa cấp quyền lưu trữ. Hãy chụp màn hình rồi dùng WeChat hoặc Alipay quét."
+ },
+ "未检测到 Root 或授权被拒绝（未 Root 设备可直接用免 Root / Shizuku 模式）": {
+  "en": "No Root detected or authorization denied (non-rooted devices can use no-Root / Shizuku mode directly)",
+  "vi": "Không thấy Root hoặc bị từ chối cấp quyền (máy chưa Root dùng ngay chế độ không Root / Shizuku)"
+ },
+ "未检测到可安全冻结的 ": {
+  "en": "No safely freezable ",
+  "vi": "Không phát hiện gói "
+ },
+ "未检测到可用 Root（可直接使用 Shizuku 免 Root 通道）": {
+  "en": "No usable Root detected (you can use the Shizuku no-Root channel directly)",
+  "vi": "Không thấy Root khả dụng (có thể dùng ngay kênh Shizuku không cần Root)"
+ },
+ "未检测到运行中的 Shizuku，请启动 Shizuku 或在功能页启用 Root 模式": {
+  "en": "No running Shizuku detected; start Shizuku or enable Root mode on the Features tab",
+  "vi": "Không thấy Shizuku đang chạy; hãy khởi động Shizuku hoặc bật chế độ Root ở thẻ Tính năng"
+ },
+ "未获得 Root 权限": {
+  "en": "Root permission not granted",
+  "vi": "Chưa được cấp quyền Root"
+ },
+ "未获得 Root 权限（请检查 Magisk / KernelSU / APatch 授权）": {
+  "en": "Root permission not granted (check Magisk / KernelSU / APatch authorization)",
+  "vi": "Chưa được cấp quyền Root (kiểm tra cấp quyền trong Magisk / KernelSU / APatch)"
+ },
+ "未获得 Root 权限，电源键直通待命": {
+  "en": "Root permission not granted; power-key passthrough on standby",
+  "vi": "Chưa được cấp quyền Root, phím nguồn xuyên thẳng đang chờ"
+ },
+ "未设置 / 系统默认": {
+  "en": "Not set / system default",
+  "vi": "Chưa đặt / mặc định hệ thống"
+ },
+ "未配置(Root 下自动临时指向 Google)": {
+  "en": "Not configured (temporarily points to Google under Root)",
+  "vi": "Chưa cấu hình (tạm trỏ tới Google khi dùng Root)"
+ },
+ "本机安全可用": {
+  "en": "Safe to use on this device",
+  "vi": "An toàn, dùng được trên máy này"
+ },
+ "本机安全推荐": {
+  "en": "Safe pick on this device",
+  "vi": "Lựa chọn an toàn trên máy này"
+ },
+ "本机推荐 · 零冲突": {
+  "en": "Recommended on this device · zero conflict",
+  "vi": "Nên dùng trên máy này · không xung đột"
+ },
+ "权限体检、全品牌冲突避让、玻璃外观、更新日志与诊断日志": {
+  "en": "Permission checkup, all-brand conflict avoidance, glass appearance, changelog and diagnostic logs",
+  "vi": "Kiểm tra quyền, tránh xung đột mọi hãng, giao diện kính, nhật ký thay đổi và nhật ký chẩn đoán"
+ },
+ "查看全部模型（含未安装）": {
+  "en": "View all models",
+  "vi": "Xem mọi mô hình"
+ },
+ "检查中…": {
+  "en": "Checking…",
+  "vi": "Đang kiểm tra…"
+ },
+ "检查失败": {
+  "en": "Check failed",
+  "vi": "Kiểm tra thất bại"
+ },
+ "检查更新失败: ": {
+  "en": "Update check failed: ",
+  "vi": "Kiểm tra cập nhật thất bại: "
+ },
+ "检查更新失败：": {
+  "en": "Update check failed: ",
+  "vi": "Kiểm tra cập nhật thất bại: "
+ },
+ "检查更新完成(API): latest=v": {
+  "en": "Update check complete (API): latest=v",
+  "vi": "Kiểm tra cập nhật hoàn tất (API): latest=v"
+ },
+ "检查更新完成(Web): latest=v": {
+  "en": "Update check complete (Web): latest=v",
+  "vi": "Kiểm tra cập nhật hoàn tất (Web): latest=v"
+ },
+ "检测 Root": {
+  "en": "Detect Root",
+  "vi": "Kiểm tra Root"
+ },
+ "检测中…": {
+  "en": "Checking…",
+  "vi": "Đang kiểm tra…"
+ },
+ "检测到 GitHub 新版本 v": {
+  "en": "New GitHub version detected: v",
+  "vi": "Phát hiện phiên bản GitHub mới v"
+ },
+ "检测到 Shizuku 就绪且首选为 ": {
+  "en": "Shizuku is ready and the preferred assistant is ",
+  "vi": "Phát hiện Shizuku đã sẵn sàng và trợ lý ưu tiên là "
+ },
+ "检测到 Shizuku 就绪且默认助理非 Google，自动恢复中…": {
+  "en": "Shizuku is ready and the default assistant is not Google; restoring automatically…",
+  "vi": "Phát hiện Shizuku đã sẵn sàng và trợ lý mặc định không phải Google, đang tự động khôi phục…"
+ },
+ "检测到 su": {
+  "en": "su detected",
+  "vi": "Đã thấy su"
+ },
+ "检测到 su（未开启）": {
+  "en": "su found (off)",
+  "vi": "Thấy su (chưa bật)"
+ },
+ "正在从系统层直改默认助理与长按电源键…": {
+  "en": "Directly changing the default assistant and long-press power key at system level…",
+  "vi": "Đang sửa trực tiếp trợ lý mặc định và nhấn giữ phím nguồn ở cấp hệ thống…"
+ },
+ "正在保存…": {
+  "en": "Saving…",
+  "vi": "Đang lưu…"
+ },
+ "正在写入…": {
+  "en": "Writing…",
+  "vi": "Đang ghi…"
+ },
+ "正在唤起 ": {
+  "en": "Invoking ",
+  "vi": "Đang gọi "
+ },
+ "正在安全冻结官方语音助手…": {
+  "en": "Safely freezing the official voice assistant…",
+  "vi": "Đang đóng băng an toàn trợ lý giọng nói chính hãng…"
+ },
+ "正在恢复已冻结的官方语音助手…": {
+  "en": "Restoring frozen official voice assistant…",
+  "vi": "Đang khôi phục trợ lý giọng nói chính hãng đã đóng băng…"
+ },
+ "正在检测 Root (UID 0) 环境…": {
+  "en": "Detecting Root (UID 0) environment…",
+  "vi": "Đang kiểm tra môi trường Root (UID 0)…"
+ },
+ "正在申请 Root (UID 0) 权限…": {
+  "en": "Requesting Root (UID 0) permission…",
+  "vi": "Đang xin quyền Root (UID 0)…"
+ },
+ "正在还原系统原始配置…": {
+  "en": "Restoring original system configuration…",
+  "vi": "Đang khôi phục cấu hình hệ thống gốc…"
+ },
+ "正在连接 GitHub Releases 检测最新版本…": {
+  "en": "Connecting to GitHub Releases to check the latest version…",
+  "vi": "Đang kết nối GitHub Releases để kiểm tra bản mới nhất…"
+ },
+ "正在通过 Root (UID 0) 解锁保活并强开无障碍…": {
+  "en": "Unlocking keep-alive and force-enabling Accessibility via Root (UID 0)…",
+  "vi": "Đang mở khóa giữ sống và bật cưỡng bức trợ năng qua Root (UID 0)…"
+ },
+ "正在通过 Shizuku 解锁保活并稳定开启无障碍…": {
+  "en": "Unlocking keep-alive and stably enabling Accessibility via Shizuku…",
+  "vi": "Đang mở khóa giữ sống và bật ổn định trợ năng qua Shizuku…"
+ },
+ "正在通过持久直写权限重新连接无障碍…": {
+  "en": "Reconnecting Accessibility via persistent direct-write permission…",
+  "vi": "Đang kết nối lại trợ năng bằng quyền ghi trực tiếp bền vững…"
+ },
+ "每 6 小时静默检测一次新版本（API + Web 双通道防限流）": {
+  "en": "Silently checks for a new version every 6 hours (API + Web dual channel to avoid rate limits)",
+  "vi": "Lặng lẽ kiểm tra bản mới mỗi 6 giờ (hai kênh API + Web để tránh giới hạn tần suất)"
+ },
+ "沉浸栏适配降级: ": {
+  "en": "Immersive bar adaptation fallback: ",
+  "vi": "Dự phòng thích ứng thanh hệ thống: "
+ },
+ "注意连续按降音量": {
+  "en": "Mind repeated volume-down presses",
+  "vi": "Lưu ý khi nhấn giảm âm lượng liên tục"
+ },
+ "液态玻璃": {
+  "en": "Liquid glass",
+  "vi": "Kính lỏng"
+ },
+ "清理僵尸绑定: 已摘除并等待 450ms\\n": {
+  "en": "Zombie-binding cleanup: removed and waiting 450ms\\n",
+  "vi": "Dọn liên kết treo: đã gỡ và chờ 450ms\\n"
+ },
+ "清空": {
+  "en": "Clear",
+  "vi": "Xóa"
+ },
+ "点上方「切换」展开本机 ": {
+  "en": "Tap “Switch” above to expand the ",
+  "vi": "Chạm “Đổi” ở trên để mở rộng "
+ },
+ "点右上角 ⋮ → 允许受限制的设置，再返回无障碍开启": {
+  "en": "Tap ⋮ at the top right → Allow restricted settings, then return to Accessibility to enable it",
+  "vi": "Chạm ⋮ ở góc trên bên phải → Cho phép cài đặt bị hạn chế, rồi quay lại trợ năng để bật"
+ },
+ "点按 100% 原生调音量 · 唤起 AI 自动精准还原原音量（适配 150 级精细音量）": {
+  "en": "Tap for 100% native volume adjustment · invoking AI precisely restores the original volume (supports 150-step fine volume)",
+  "vi": "Chạm để chỉnh âm lượng gốc 100% · gọi AI sẽ khôi phục chính xác âm lượng ban đầu (hỗ trợ 150 mức âm lượng mịn)"
+ },
+ "点此授权 Shizuku": {
+  "en": "Authorize Shizuku",
+  "vi": "Cấp quyền Shizuku"
+ },
+ "热切默认助理(": {
+  "en": "Hot-switching default assistant (",
+  "vi": "Chuyển nhanh trợ lý mặc định ("
+ },
+ "热切默认助理=ChatGPT; ": {
+  "en": "Hot-switched default assistant=ChatGPT; ",
+  "vi": "Đã chuyển nhanh trợ lý mặc định=ChatGPT; "
+ },
+ "热切默认助理=Google; ": {
+  "en": "Hot-switched default assistant=Google; ",
+  "vi": "Đã chuyển nhanh trợ lý mặc định=Google; "
+ },
+ "热切默认助理=Grok; ": {
+  "en": "Hot-switched default assistant=Grok; ",
+  "vi": "Đã chuyển nhanh trợ lý mặc định=Grok; "
+ },
+ "热切默认助理=Muse; ": {
+  "en": "Hot-switched default assistant=Muse; ",
+  "vi": "Đã chuyển nhanh trợ lý mặc định=Muse; "
+ },
+ "状态刷新异常: ": {
+  "en": "Status refresh error: ",
+  "vi": "Lỗi làm mới trạng thái: "
+ },
+ "环境与权限体检": {
+  "en": "Environment & permission checkup",
+  "vi": "Kiểm tra môi trường và quyền"
+ },
+ "玻璃外观": {
+  "en": "Glass appearance",
+  "vi": "Giao diện kính"
+ },
+ "用于监听实体按键手势、自动检测并拦截国产自带语音助手（支持喊唤醒词或长按电源键转接所选 AI），并在唤起语音模式时自动点进通话入口，自动避让截屏、息屏、锁屏、相机与通话，绝不收集或上传隐私内容。": {
+  "en": "Used to listen for physical-button gestures, automatically detect and intercept the built-in voice assistant on Chinese-brand phones (supporting wake-word calls or long-pressing the power key to hand off to your chosen AI), automatically tap into the call entry when voice mode is invoked, and automatically stay out of the way during screenshots, screen-off, lock screen, camera use, and calls. It never collects or uploads private content.",
+  "vi": "Dùng để lắng nghe cử chỉ phím vật lý, tự động phát hiện và chặn trợ lý giọng nói tích hợp sẵn của hãng máy Trung Quốc (hỗ trợ gọi bằng từ đánh thức hoặc nhấn giữ phím nguồn để chuyển sang AI đã chọn), tự động chạm vào mục gọi khi gọi chế độ giọng nói, và tự động tránh can thiệp khi chụp màn hình, tắt màn hình, khóa màn hình, dùng máy ảnh và gọi điện; tuyệt đối không thu thập hay tải lên nội dung riêng tư."
+ },
+ "电源+音量- 截屏自动避让": {
+  "en": "Power + Volume − screenshot is auto-avoided",
+  "vi": "Tự né chụp màn hình Nguồn + Âm lượng −"
+ },
+ "电源键策略": {
+  "en": "Power key policy",
+  "vi": "Chính sách phím nguồn"
+ },
+ "监听到无障碍状态变化": {
+  "en": "Accessibility state change detected",
+  "vi": "Phát hiện thay đổi trạng thái trợ năng"
+ },
+ "直唤默认 AI": {
+  "en": "Invoke AI directly",
+  "vi": "Gọi AI trực tiếp"
+ },
+ "直唤默认 AI（含底层直通）": {
+  "en": "Invoke default AI directly (with low-level passthrough)",
+  "vi": "Gọi trực tiếp AI mặc định (kèm truyền thẳng cấp thấp)"
+ },
+ "直接唤起 Google 圈选搜索识屏": {
+  "en": "Directly open Google Circle to Search to search the screen",
+  "vi": "Mở trực tiếp Khoanh vùng tìm kiếm của Google để tìm trên màn hình"
+ },
+ "直接打开 Google Gemini App 对话/语音": {
+  "en": "Open the Google Gemini app directly for chat/voice",
+  "vi": "Mở trực tiếp ứng dụng Google Gemini để trò chuyện/thoại"
+ },
+ "直达 ": {
+  "en": "Direct to ",
+  "vi": "Vào thẳng "
+ },
+ "相机拍照中": {
+  "en": "Camera in use",
+  "vi": "Đang dùng camera"
+ },
+ "相机拍照自动避让": {
+  "en": "Auto-yield in Camera",
+  "vi": "Tự nhường khi chụp ảnh"
+ },
+ "真我 realme": {
+  "en": "realme",
+  "vi": "realme"
+ },
+ "短按原生调音量": {
+  "en": "Short press adjusts volume natively",
+  "vi": "Nhấn ngắn chỉnh âm lượng như gốc"
+ },
+ "短按原生调音量，长按不冲突": {
+  "en": "Short press adjusts volume natively; long press doesn't conflict",
+  "vi": "Nhấn ngắn chỉnh âm lượng như gốc, nhấn giữ không xung đột"
+ },
+ "短按已原生放行": {
+  "en": "Short press passes through natively",
+  "vi": "Nhấn ngắn được cho qua như gốc"
+ },
+ "短按组合不触发 3 秒系统快捷键": {
+  "en": "Short-press combo doesn't trigger the 3-second system shortcut",
+  "vi": "Tổ hợp nhấn ngắn không kích hoạt phím tắt hệ thống 3 giây"
+ },
+ "短按组合不触发系统快捷方式": {
+  "en": "Short-press combo doesn't trigger system shortcuts",
+  "vi": "Tổ hợp nhấn ngắn không kích hoạt phím tắt hệ thống"
+ },
+ "确认冻结": {
+  "en": "Confirm freeze",
+  "vi": "Xác nhận đóng băng"
+ },
+ "磨砂玻璃": {
+  "en": "Frosted glass",
+  "vi": "Kính mờ"
+ },
+ "磨砂玻璃与液态玻璃各自独立保存强度，实时同步页面卡片与底部滑动栏": {
+  "en": "Frosted glass and liquid glass save their intensity independently, syncing live to page cards and the bottom slider bar",
+  "vi": "Kính mờ và kính lỏng lưu độ đậm riêng, đồng bộ trực tiếp tới thẻ trang và thanh trượt dưới cùng"
+ },
+ "磨砂程度": {
+  "en": "Frost level",
+  "vi": "Mức độ mờ"
+ },
+ "稍后提醒": {
+  "en": "Remind me later",
+  "vi": "Nhắc lại sau"
+ },
+ "空命令": {
+  "en": "Empty command",
+  "vi": "Lệnh trống"
+ },
+ "窗口触发": {
+  "en": "window trigger",
+  "vi": "kích hoạt từ cửa sổ"
+ },
+ "立即下载 v": {
+  "en": "Download v",
+  "vi": "Tải ngay v"
+ },
+ "立即检查更新": {
+  "en": "Check for updates",
+  "vi": "Kiểm tra cập nhật"
+ },
+ "立即还原": {
+  "en": "Restore now",
+  "vi": "Khôi phục ngay"
+ },
+ "系统3秒快捷键已开·短按无冲突": {
+  "en": "System 3-second shortcut is on · no short-press conflict",
+  "vi": "Phím tắt hệ thống 3 giây đang bật · nhấn ngắn không xung đột"
+ },
+ "系统兼容适配": {
+  "en": "System compatibility",
+  "vi": "Tương thích hệ thống"
+ },
+ "系统冲突避让保护": {
+  "en": "System conflict avoidance",
+  "vi": "Tránh xung đột hệ thống"
+ },
+ "系统助手 / Essential": {
+  "en": "System assistant / Essential",
+  "vi": "Trợ lý hệ thống / Essential"
+ },
+ "系统助理设置": {
+  "en": "Assistant settings",
+  "vi": "Cài đặt trợ lý"
+ },
+ "系统圈选/识屏": {
+  "en": "System Circle Search / screen recognition",
+  "vi": "Khoanh tròn tìm kiếm / nhận diện màn hình hệ thống"
+ },
+ "系统在 15 秒内连续 ": {
+  "en": "The system forcibly revoked accessibility ",
+  "vi": "Hệ thống đã cưỡng chế thu hồi trợ năng "
+ },
+ "系统尚未绑定无障碍服务，请打开无障碍页手动切换一次开关，并允许应用后台运行。": {
+  "en": "The system has not bound the Accessibility service yet. Open the Accessibility page, toggle the switch once manually, and allow the app to run in the background.",
+  "vi": "Hệ thống chưa liên kết dịch vụ Trợ năng. Hãy mở trang Trợ năng, tự bật/tắt công tắc một lần và cho phép ứng dụng chạy nền."
+ },
+ "系统层写入返回异常：": {
+  "en": "System-layer write returned an error: ",
+  "vi": "Ghi tầng hệ thống trả về lỗi: "
+ },
+ "系统快照": {
+  "en": "System snapshot",
+  "vi": "Bản sao lưu hệ thống"
+ },
+ "系统息屏快呼键 · 已隔离": {
+  "en": "System screen-off quick-dial key · isolated",
+  "vi": "Phím gọi nhanh khi tắt màn hình của hệ thống · đã cách ly"
+ },
+ "系统拦截了无障碍写入（Android 13–17 受限设置保护）。\\n": {
+  "en": "The system blocked the Accessibility write (Android 13–17 restricted-settings protection).\\n",
+  "vi": "Hệ thống đã chặn ghi Trợ năng (bảo vệ cài đặt bị hạn chế trên Android 13–17).\\n"
+ },
+ "系统拦截或未立即生效，可点手动入口确认": {
+  "en": "Blocked by the system or not yet in effect; use the manual entry point to check",
+  "vi": "Bị hệ thống chặn hoặc chưa có hiệu lực ngay; hãy dùng lối vào thủ công để kiểm tra"
+ },
+ "系统未占用音量上键": {
+  "en": "The system doesn't use the Volume Up key",
+  "vi": "Hệ thống không chiếm phím tăng âm lượng"
+ },
+ "系统熄屏快拍键 · 已隔离": {
+  "en": "System screen-off snapshot key · isolated",
+  "vi": "Phím chụp nhanh khi tắt màn hình của hệ thống · đã cách ly"
+ },
+ "系统街拍已开 · 建议避开": {
+  "en": "System street camera is on · best avoided",
+  "vi": "Camera đường phố của hệ thống đang bật · nên tránh"
+ },
+ "系统语音助手": {
+  "en": "System voice assistant",
+  "vi": "Trợ lý giọng nói hệ thống"
+ },
+ "系统语音唤醒": {
+  "en": "system voice wake-up",
+  "vi": "đánh thức bằng giọng nói hệ thống"
+ },
+ "系统闪拍已开 · 建议避开": {
+  "en": "System flash camera is on · best avoided",
+  "vi": "Chụp nhanh của hệ thống đang bật · nên tránh"
+ },
+ "系统默认数字助理": {
+  "en": "System default assistant",
+  "vi": "Trợ lý mặc định hệ thống"
+ },
+ "系统默认语音助手": {
+  "en": "System default voice assistant",
+  "vi": "Trợ lý giọng nói mặc định của hệ thống"
+ },
+ "索尼": {
+  "en": "Sony",
+  "vi": "Sony"
+ },
+ "红魔 / 努比亚": {
+  "en": "REDMAGIC / nubia",
+  "vi": "REDMAGIC / nubia"
+ },
+ "维持 GVoice Air 后台隐身存活并守护无障碍服务不断开": {
+  "en": "Keeps GVoice Air alive invisibly in the background and guards the accessibility service from disconnecting",
+  "vi": "Giữ GVoice Air hoạt động ẩn ở nền và bảo vệ dịch vụ trợ năng không bị ngắt kết nối"
+ },
+ "缺 Gemini": {
+  "en": "Missing Gemini",
+  "vi": "Thiếu Gemini"
+ },
+ "缺 Google": {
+  "en": "Missing Google",
+  "vi": "Thiếu Google"
+ },
+ "网络连接失败": {
+  "en": "Network connection failed",
+  "vi": "Kết nối mạng thất bại"
+ },
+ "网络连接失败，请稍后重试": {
+  "en": "Network connection failed. Please try again later",
+  "vi": "Kết nối mạng thất bại, vui lòng thử lại sau"
+ },
+ "联想": {
+  "en": "Lenovo",
+  "vi": "Lenovo"
+ },
+ "腾讯元宝": {
+  "en": "Tencent Yuanbao (腾讯元宝)",
+  "vi": "Tencent Yuanbao (腾讯元宝)"
+ },
+ "自动兼容豆包与小豆客户端": {
+  "en": "Automatically supports both Doubao (豆包) and Xiaodou (小豆) clients",
+  "vi": "Tự động tương thích cả ứng dụng Doubao (豆包) và Xiaodou (小豆)"
+ },
+ "自动兼容通义与国际版 Qwen": {
+  "en": "Automatically supports both Tongyi (通义) and international Qwen",
+  "vi": "Tự động tương thích cả Tongyi (通义) và Qwen bản quốc tế"
+ },
+ "自动恢复默认助理未完全成功: ": {
+  "en": "Auto-restore of the default assistant did not fully succeed: ",
+  "vi": "Tự động khôi phục trợ lý mặc định chưa hoàn toàn thành công: "
+ },
+ "自动捕捉语音/圈选包名 (15秒)": {
+  "en": "Auto-capture package (15s)",
+  "vi": "Tự bắt tên gói (15 giây)"
+ },
+ "自动智能": {
+  "en": "Auto (smart)",
+  "vi": "Tự động (thông minh)"
+ },
+ "自动智能优选": {
+  "en": "Auto smart selection",
+  "vi": "Tự chọn thông minh"
+ },
+ "自动检测并拦截「": {
+  "en": "Auto-detect and intercept “",
+  "vi": "Tự phát hiện và chặn “"
+ },
+ "自检授权": {
+  "en": "Check authorization",
+  "vi": "Tự kiểm tra quyền"
+ },
+ "若上方策略为「直唤默认 AI」，GVoice Air 将自动开启 Root 底层电源键直通监听，长按电源键可直接唤起「": {
+  "en": "If the policy above is “Invoke default AI directly”, GVoice Air will automatically enable Root low-level power key passthrough listening, so long-pressing the power key directly invokes “",
+  "vi": "Nếu chính sách ở trên là “Gọi trực tiếp AI mặc định”, GVoice Air sẽ tự bật nghe truyền thẳng phím nguồn cấp thấp bằng Root, nhấn giữ phím nguồn sẽ gọi trực tiếp “"
+ },
+ "若无障碍开关置灰，请先点下方「解锁受限设置」允许受限制的设置": {
+  "en": "If the Accessibility switch is greyed out, first tap “Unlock restricted settings” below to allow restricted settings",
+  "vi": "Nếu công tắc trợ năng bị xám, hãy chạm “Mở khóa cài đặt bị hạn chế” bên dưới trước để cho phép cài đặt bị hạn chế"
+ },
+ "荣耀": {
+  "en": "Honor",
+  "vi": "Honor"
+ },
+ "蓝心小V / Jovi": {
+  "en": "BlueLM Xiao V / Jovi (蓝心小V)",
+  "vi": "Tiểu V Lam Tâm / Jovi (蓝心小V)"
+ },
+ "蓝心小V / Jovi (": {
+  "en": "Lanxin Xiao V (蓝心小V) / Jovi (",
+  "vi": "Lanxin Xiao V (蓝心小V) / Jovi ("
+ },
+ "解锁受限设置": {
+  "en": "Unlock restrictions",
+  "vi": "Mở khóa hạn chế"
+ },
+ "解锁开无障碍": {
+  "en": "Unlock Accessibility",
+  "vi": "Mở khóa trợ năng"
+ },
+ "触发震动反馈": {
+  "en": "Trigger haptic feedback",
+  "vi": "Rung phản hồi khi kích hoạt"
+ },
+ "记录唤起、拦截与系统冲突避让详情": {
+  "en": "Records invocation, interception and system conflict avoidance details",
+  "vi": "Ghi chi tiết gọi, chặn và tránh xung đột hệ thống"
+ },
+ "设置": {
+  "en": "Settings",
+  "vi": "Cài đặt"
+ },
+ "该系统隐藏了原生助理设置，请用左侧按钮一键写入": {
+  "en": "This system hides the native assistant settings; use the button on the left to write it in one tap",
+  "vi": "Hệ thống này ẩn cài đặt trợ lý gốc; hãy dùng nút bên trái để ghi một chạm"
+ },
+ "语音唤醒 · 国产助手拦截": {
+  "en": "Voice wake · Chinese OEM assistant interception",
+  "vi": "Đánh thức bằng giọng nói · Chặn trợ lý hãng Trung Quốc"
+ },
+ "语音唤醒/官方助手拦截: ": {
+  "en": "Voice wake / official assistant interception: ",
+  "vi": "Đánh thức giọng nói / chặn trợ lý chính hãng: "
+ },
+ "语音喊「": {
+  "en": "When you say “",
+  "vi": "Khi bạn nói “"
+ },
+ "语音拦截": {
+  "en": "Voice-intercept ",
+  "vi": "Chặn giọng nói: "
+ },
+ "语音拦截包（": {
+  "en": "Voice interception packages (",
+  "vi": "Gói chặn giọng nói ("
+ },
+ "语音浮层": {
+  "en": "voice overlay",
+  "vi": "lớp phủ giọng nói"
+ },
+ "请做两步永久解除：\\n": {
+  "en": "Two steps to remove this permanently:\\n",
+  "vi": "Làm hai bước sau để gỡ bỏ vĩnh viễn:\\n"
+ },
+ "请允许后台高耗电/无限制，并在最近任务加锁防杀": {
+  "en": "Please allow high background power use / unrestricted, and lock it in Recents to prevent killing",
+  "vi": "Hãy cho phép dùng điện nền cao / không giới hạn, và khóa ứng dụng trong mục Gần đây để chống bị tắt"
+ },
+ "请先启动 Shizuku": {
+  "en": "Start Shizuku first",
+  "vi": "Khởi động Shizuku trước"
+ },
+ "请先启动 Shizuku 或启用 Root 模式后再试。": {
+  "en": "Start Shizuku or enable Root mode first, then try again.",
+  "vi": "Hãy khởi động Shizuku hoặc bật chế độ Root trước rồi thử lại."
+ },
+ "请先安装 com.google.android.googlequicksearchbox 后再试。": {
+  "en": "Install com.google.android.googlequicksearchbox first, then try again.",
+  "vi": "Hãy cài com.google.android.googlequicksearchbox trước rồi thử lại."
+ },
+ "请先开启 GVoice Air 无障碍服务": {
+  "en": "Please enable the GVoice Air accessibility service first",
+  "vi": "Hãy bật dịch vụ trợ năng của GVoice Air trước"
+ },
+ "请先开启无障碍服务再捕捉": {
+  "en": "Please enable the accessibility service before capturing",
+  "vi": "Hãy bật dịch vụ trợ năng trước khi bắt"
+ },
+ "请开启 Root 模式、授权 Shizuku，或点「解锁受限设置」后前往无障碍页手动开启。": {
+  "en": "Enable Root mode, authorize Shizuku, or tap “Unlock restricted settings”, then open the Accessibility page and enable it manually.",
+  "vi": "Hãy bật chế độ Root, cấp quyền cho Shizuku, hoặc chạm “Mở khóa cài đặt bị hạn chế” rồi vào trang Trợ năng bật thủ công."
+ },
+ "请授予存储权限后自动保存收款码": {
+  "en": "Please grant storage permission; the payment codes will then be saved automatically",
+  "vi": "Hãy cấp quyền lưu trữ, mã nhận tiền sẽ tự động được lưu"
+ },
+ "请求 Shizuku 权限失败: ": {
+  "en": "Failed to request Shizuku permission: ",
+  "vi": "Yêu cầu quyền Shizuku thất bại: "
+ },
+ "请点「解锁受限设置」→ 右上角 ⋮ → 允许受限制的设置，再点「打开无障碍页」手动打开一次即可。": {
+  "en": "Tap “Unlock restricted settings” → ⋮ at top right → Allow restricted settings, then tap “Open Accessibility page” and turn it on once manually.",
+  "vi": "Hãy chạm “Mở khóa cài đặt bị hạn chế” → ⋮ ở góc trên bên phải → Cho phép cài đặt bị hạn chế, rồi chạm “Mở trang Trợ năng” và tự bật một lần."
+ },
+ "请点右上角 ⋮ → 允许受限制的设置，再返回开启无障碍": {
+  "en": "Tap ⋮ at the top right → Allow restricted settings, then come back and enable Accessibility",
+  "vi": "Chạm ⋮ ở góc trên bên phải → Cho phép cài đặt bị hạn chế, rồi quay lại bật trợ năng"
+ },
+ "请直接截屏后使用微信或支付宝扫一扫": {
+  "en": "Please take a screenshot and scan it with WeChat or Alipay",
+  "vi": "Hãy chụp màn hình rồi dùng WeChat hoặc Alipay để quét"
+ },
+ "谷歌圈搜": {
+  "en": "Google Circle to Search",
+  "vi": "Circle to Search của Google"
+ },
+ "谷歌圈搜 (Circle to Search)": {
+  "en": "Google Circle to Search",
+  "vi": "Khoanh vùng tìm kiếm của Google (Circle to Search)"
+ },
+ "谷歌圈选": {
+  "en": "Google Circle to Search",
+  "vi": "Khoanh để tìm kiếm"
+ },
+ "豆包": {
+  "en": "Doubao (豆包)",
+  "vi": "Doubao (豆包)"
+ },
+ "豆包 / 小豆": {
+  "en": "Doubao (豆包) / Xiaodou (小豆)",
+  "vi": "Doubao (豆包) / Xiaodou (小豆)"
+ },
+ "赞赏": {
+  "en": "Tip",
+  "vi": "Gửi thưởng"
+ },
+ "超级小爱 / 小爱同学": {
+  "en": "Super XiaoAI / XiaoAI (超级小爱 / 小爱同学)",
+  "vi": "Siêu Tiểu Ái / Tiểu Ái (超级小爱 / 小爱同学)"
+ },
+ "超级小爱圈屏 / 传送门": {
+  "en": "Super XiaoAI circle screen / Portal (超级小爱圈屏 / 传送门)",
+  "vi": "Khoanh màn hình Siêu Tiểu Ái / Portal (超级小爱圈屏 / 传送门)"
+ },
+ "运行中 · ": {
+  "en": "Running · ",
+  "vi": "Đang chạy · "
+ },
+ "运行中 · 待授权": {
+  "en": "Running · authorize",
+  "vi": "Chạy · chờ cấp quyền"
+ },
+ "运行中 ✓": {
+  "en": "Running ✓",
+  "vi": "Đang chạy ✓"
+ },
+ "连接 GitHub 超时，请稍后重试": {
+  "en": "Connection to GitHub timed out. Please try again later",
+  "vi": "Kết nối tới GitHub hết thời gian chờ, vui lòng thử lại sau"
+ },
+ "连接复查: state=": {
+  "en": "Connection recheck: state=",
+  "vi": "Kiểm tra lại kết nối: state="
+ },
+ "连续重连失败，请点击自检授权后重试": {
+  "en": "Repeated reconnection failed; tap the self-check/authorization button, then retry",
+  "vi": "Kết nối lại nhiều lần thất bại, hãy chạm nút tự kiểm tra/cấp quyền rồi thử lại"
+ },
+ "退出设置页或后台被系统悄悄关闭无障碍时，利用持久直写 / Shizuku / Root 自动瞬间拉回": {
+  "en": "If Accessibility is quietly turned off by the system after leaving Settings or in the background, instantly restores it via persistent direct write / Shizuku / Root",
+  "vi": "Nếu hệ thống lặng lẽ tắt trợ năng sau khi rời Cài đặt hoặc ở nền, sẽ bật lại ngay bằng ghi trực tiếp bền vững / Shizuku / Root"
+ },
+ "选择默认 AI": {
+  "en": "Choose default AI",
+  "vi": "Chọn AI mặc định"
+ },
+ "通义 / Qwen": {
+  "en": "Qwen (通义千问)",
+  "vi": "Qwen (通义千问)"
+ },
+ "通义千问 / Qwen": {
+  "en": "Qwen (通义千问)",
+  "vi": "Qwen (通义千问)"
+ },
+ "通话/来电中": {
+  "en": "In a call / incoming call",
+  "vi": "Đang gọi / có cuộc gọi đến"
+ },
+ "通过静音最小化常驻通知将进程提权至前台级，防止 OriginOS 等国产系统退出设置页即杀进程": {
+  "en": "Uses a silent, minimal persistent notification to raise the process to foreground level, preventing Chinese OEM systems like OriginOS from killing it as soon as you leave Settings",
+  "vi": "Dùng thông báo thường trực im lặng, tối giản để nâng tiến trình lên mức tiền cảnh, tránh các hệ thống hãng Trung Quốc như OriginOS tắt ngay khi rời Cài đặt"
+ },
+ "通道中断，正在自动重连…": {
+  "en": "Channel interrupted, reconnecting automatically…",
+  "vi": "Kênh bị gián đoạn, đang tự kết nối lại…"
+ },
+ "重启自动恢复 Google 默认助理成功": {
+  "en": "Google restored as the default assistant automatically after restart",
+  "vi": "Khôi phục tự động Google làm trợ lý mặc định sau khởi động lại thành công"
+ },
+ "重新打开主界面": {
+  "en": "Reopen main screen",
+  "vi": "Mở lại màn hình chính"
+ },
+ "重新检查更新": {
+  "en": "Check again",
+  "vi": "Kiểm tra lại"
+ },
+ "重置": {
+  "en": "Reset",
+  "vi": "Đặt lại"
+ },
+ "重置默认": {
+  "en": "Reset to defaults",
+  "vi": "Đặt lại mặc định"
+ },
+ "锁屏时不触发按键，防口袋误触与锁屏快捷功能冲突": {
+  "en": "Doesn't trigger keys on the lock screen, preventing pocket touches and conflicts with lock-screen shortcuts",
+  "vi": "Không kích hoạt phím ở màn hình khóa, tránh chạm nhầm trong túi và xung đột phím tắt màn hình khóa"
+ },
+ "锁屏界面": {
+  "en": "Lock screen",
+  "vi": "Màn hình khóa"
+ },
+ "锁屏界面自动避让": {
+  "en": "Auto-yield on lock screen",
+  "vi": "Tự nhường ở màn hình khóa"
+ },
+ "长按 音量上键": {
+  "en": "Long-press Volume Up",
+  "vi": "Nhấn giữ Tăng âm lượng"
+ },
+ "长按 音量下键": {
+  "en": "Long-press Volume Down",
+  "vi": "Nhấn giữ Giảm âm lượng"
+ },
+ "长按判定时长": {
+  "en": "Long-press detection duration",
+  "vi": "Thời gian nhận diện nhấn giữ"
+ },
+ "长按电源键写入策略（自动适配 ": {
+  "en": "Long-press power key write policy (auto-adapts to ",
+  "vi": "Chính sách ghi cho nhấn giữ phím nguồn (tự thích ứng với "
+ },
+ "长按音量+": {
+  "en": "Long-press Volume +",
+  "vi": "Nhấn giữ Âm lượng +"
+ },
+ "长按音量-": {
+  "en": "Long-press Volume −",
+  "vi": "Nhấn giữ Âm lượng −"
+ },
+ "需 Shizuku / Root": {
+  "en": "Needs Shizuku / Root",
+  "vi": "Cần Shizuku / Root"
+ },
+ "需重切无障碍": {
+  "en": "Re-toggle Accessibility",
+  "vi": "Tắt/bật lại trợ năng"
+ },
+ "音量±同按": {
+  "en": "Volume ± together",
+  "vi": "Nhấn đồng thời Âm lượng ±"
+ },
+ "项): ": {
+  "en": " items): ",
+  "vi": " mục): "
+ },
+ "首选 AI 切换为 -> ": {
+  "en": "Preferred AI switched to -> ",
+  "vi": "Đã đổi AI ưu tiên thành -> "
+ },
+ "首选 AI 快捷唤起": {
+  "en": "Preferred AI quick invoke",
+  "vi": "Gọi nhanh AI ưu tiên"
+ },
+ "魅族": {
+  "en": "Meizu",
+  "vi": "Meizu"
+ },
+ "默认 AI 已切换为「": {
+  "en": "Default AI switched to “",
+  "vi": "Đã đổi AI mặc định thành “"
+ },
+ "默认 AI 模型": {
+  "en": "Default AI model",
+  "vi": "Mô hình AI mặc định"
+ },
+ "默认助理非Google(跳过VIS); ": {
+  "en": "Default assistant is not Google (skipping VIS); ",
+  "vi": "Trợ lý mặc định không phải Google (bỏ qua VIS); "
+ },
+ "默认开启：点按原生调音量、唤起自动还原；关闭后，已开启手势的对应按键将不再调节音量": {
+  "en": "On by default: tap adjusts volume natively, invoking restores it automatically; when off, keys with gestures enabled no longer adjust volume",
+  "vi": "Mặc định bật: chạm chỉnh âm lượng gốc, gọi AI tự khôi phục; khi tắt, phím đã bật cử chỉ sẽ không còn chỉnh âm lượng"
+ },
+ "默认息屏双击音量- 为熄屏快拍": {
+  "en": "By default, double-press Volume − with screen off is screen-off snapshot",
+  "vi": "Mặc định nhấn đúp Âm lượng − khi tắt màn hình là chụp nhanh"
+ },
+ "默认数字助理已热切为: ": {
+  "en": "Default digital assistant hot-switched to: ",
+  "vi": "Đã chuyển nhanh trợ lý số mặc định thành: "
+ },
+ "默认数字助理已设为 Google": {
+  "en": "Default digital assistant set to Google",
+  "vi": "Đã đặt trợ lý số mặc định là Google"
+ },
+ "（保留原厂电源键）": {
+  "en": " (keeping the stock power key)",
+  "vi": " (giữ phím nguồn gốc của hãng)"
+ },
+ "（免切默认助理）": {
+  "en": " (no need to switch the default assistant)",
+  "vi": " (không cần đổi trợ lý mặc định)"
+ },
+ "（含长按电源键底层直通）": {
+  "en": " (including low-level long-press power-key passthrough)",
+  "vi": " (kèm phím nguồn nhấn giữ xuyên thẳng ở tầng thấp)"
+ },
+ "（官方助手: ": {
+  "en": " (official assistant: ",
+  "vi": " (trợ lý hãng: "
+ },
+ "（检测到快捷启动已开）": {
+  "en": " (quick launch detected on)",
+  "vi": " (đã phát hiện khởi động nhanh đang bật)"
+ },
+ "（街拍已开）": {
+  "en": " (street camera on)",
+  "vi": " (camera đường phố đang bật)"
+ },
+ "（需 Android 15+），圈选将走 VIS + 冷启动重试": {
+  "en": " (Android 15+ required); Circle to Search will use VIS + cold-start retry",
+  "vi": " (cần Android 15+); Khoanh vùng tìm kiếm sẽ dùng VIS + thử lại khi khởi động nguội"
+ },
+ "）· 当前即为最新版 v": {
+  "en": ") · You're already on the latest version v",
+  "vi": ") · Bạn đã dùng bản mới nhất v"
+ },
+ "），开启 Root 模式或 Root 版 Shizuku 即可免切助理秒开": {
+  "en": "); enable Root mode or Root Shizuku to open instantly without switching assistants",
+  "vi": "); bật chế độ Root hoặc Shizuku bản Root để mở ngay mà không cần đổi trợ lý"
+ },
+ "，后续有更高版本时将再次提醒": {
+  "en": ", you'll be reminded again when a higher version is available",
+  "vi": ", sẽ nhắc lại khi có bản cao hơn"
+ },
+ "，尚未发布首个 Release": {
+  "en": ", first Release not published yet",
+  "vi": ", chưa phát hành Release đầu tiên"
+ },
+ "，已联动开启 Root 电源键底层直通 -> ": {
+  "en": ", and also enabled Root low-level power-key passthrough -> ",
+  "vi": ", đồng thời đã bật phím nguồn xuyên thẳng tầng thấp bằng Root -> "
+ },
+ "，并启用 Root 电源键直通 → 长按电源键直唤 ": {
+  "en": ", and enabled Root power-key passthrough → long-press the power key to wake ",
+  "vi": ", và đã bật phím nguồn xuyên thẳng bằng Root → nhấn giữ phím nguồn để gọi thẳng "
+ },
+ "，建议升级以获得最新功能与修复。": {
+  "en": ", and upgrading is recommended for the latest features and fixes.",
+  "vi": ", bạn nên nâng cấp để có tính năng và bản sửa lỗi mới nhất."
+ },
+ "，点击下方按钮下载最新安装包或查看发布说明。": {
+  "en": ", tap the button below to download the latest installer or view the release notes.",
+  "vi": ", nhấn nút bên dưới để tải bản cài đặt mới nhất hoặc xem ghi chú phát hành."
+ },
+ "，点击下载更新": {
+  "en": ", tap to download the update",
+  "vi": ", chạm để tải bản cập nhật"
+ },
+ "，自动保持该 AI 为默认助理…": {
+  "en": ", keeping this AI as the default assistant automatically…",
+  "vi": ", đang tự động giữ AI này làm trợ lý mặc định…"
+ },
+ "，请打开 GVoice Air 检查日志": {
+  "en": ", please open GVoice Air and check the log",
+  "vi": ", vui lòng mở GVoice Air để kiểm tra nhật ký"
+ },
+ "：侧键承担相机快启，音量键较宽松；已内置截屏与 3 秒无障碍防冲突。": {
+  "en": ": the side key handles quick camera launch and the volume keys are fairly free; built-in guards against screenshot and the 3-second accessibility shortcut conflicts.",
+  "vi": ": phím cạnh đảm nhiệm mở nhanh camera, phím âm lượng khá trống; đã tích hợp chống xung đột chụp màn hình và phím tắt trợ năng 3 giây."
+ },
+ "：具备独立实体快门键，音量键映射空间充裕。": {
+  "en": ": has a dedicated physical shutter key; plenty of room for volume-key mapping.",
+  "vi": ": có phím chụp vật lý riêng; nhiều không gian gán phím âm lượng."
+ },
+ "：兼容 AirTriggers 肩键与音量键独立映射。": {
+  "en": ": compatible with AirTriggers shoulder keys and independent volume-key mapping.",
+  "vi": ": tương thích phím vai AirTriggers và gán phím âm lượng độc lập."
+ },
+ "：已适配 Folax/Ella 拦截与截屏/息屏保护。": {
+  "en": ": adapted for Folax/Ella interception and screenshot/screen-off protection.",
+  "vi": ": đã thích ứng chặn Folax/Ella và bảo vệ chụp màn hình/tắt màn hình."
+ },
+ "：已隔离游戏肩键/侧滑键，音量键已配置截屏与息屏保护。": {
+  "en": ": gaming shoulder/slide keys are isolated; volume keys have screenshot and screen-off protection configured.",
+  "vi": ": đã cách ly phím vai/phím trượt chơi game; phím âm lượng đã cấu hình bảo vệ chụp màn hình và tắt màn hình."
+ },
+ "：接近原生 Android 键位，兼容侧边快捷键与标准截屏避让。": {
+  "en": ": near-stock Android key layout; compatible with the side shortcut key and standard screenshot avoidance.",
+  "vi": ": bố cục phím gần Android gốc; tương thích phím tắt cạnh bên và né chụp màn hình tiêu chuẩn."
+ },
+ "：标准 AOSP 按键布局，已内置截屏、息屏与相机自动避让。": {
+  "en": ": standard AOSP key layout with built-in auto-avoidance for screenshot, screen-off and camera.",
+  "vi": ": bố cục phím AOSP tiêu chuẩn, đã tích hợp tự né chụp màn hình, tắt màn hình và camera."
+ },
+ "：系统占「息屏双击音量- 熄屏快拍」与「息屏长按音量- 语音快呼」；强推用「音量±同按」与「长按音量+」。": {
+  "en": ": the system uses “double-press Volume − with screen off for screen-off snapshot” and “long-press Volume − with screen off for voice quick-dial”; strongly recommended: “Volume ± together” and “long-press Volume +”.",
+  "vi": ": hệ thống chiếm “nhấn đúp Âm lượng − khi tắt màn hình để chụp nhanh” và “nhấn giữ Âm lượng − khi tắt màn hình để gọi nhanh bằng giọng nói”; rất nên dùng “Nhấn đồng thời Âm lượng ±” và “nhấn giữ Âm lượng +”."
+ },
+ "：系统占「息屏双击音量- 街拍相机」与「长按电源 0.5s 呼小爱」": {
+  "en": ": the system uses “double-press Volume − with screen off for street camera” and “long-press Power 0.5s to call XiaoAI”",
+  "vi": ": hệ thống chiếm “nhấn đúp Âm lượng − khi tắt màn hình để mở camera đường phố” và “nhấn giữ Nguồn 0.5s để gọi Tiểu Ái”"
+ },
+ "：系统占「息屏双击音量- 闪拍相机」；推荐「音量±同按」与「长按音量+」。": {
+  "en": ": the system uses “double-press Volume − with screen off for flash camera”; recommended: “Volume ± together” and “long-press Volume +”.",
+  "vi": ": hệ thống chiếm “nhấn đúp Âm lượng − khi tắt màn hình để chụp nhanh”; nên dùng “Nhấn đồng thời Âm lượng ±” và “nhấn giữ Âm lượng +”."
+ },
+ "：系统占「息屏长按音量- 快捷启动(手电筒/抓拍)」与「电源+音量- 截屏」": {
+  "en": ": the system uses “long-press Volume − with screen off for quick launch (flashlight/snapshot)” and “Power + Volume − for screenshot”",
+  "vi": ": hệ thống chiếm “nhấn giữ Âm lượng − khi tắt màn hình để khởi động nhanh (đèn pin/chụp nhanh)” và “Nguồn + Âm lượng − để chụp màn hình”"
+ },
+ "：音量键冲突少，已适配 Aicy 拦截与截屏/息屏避让。": {
+  "en": ": few volume-key conflicts; adapted for Aicy interception and screenshot/screen-off avoidance.",
+  "vi": ": ít xung đột phím âm lượng; đã thích ứng chặn Aicy và né chụp màn hình/tắt màn hình."
+ },
+ "：音量键布局宽松，兼容手势快启与截屏防误触。": {
+  "en": ": roomy volume-key layout; compatible with gesture quick-launch and accidental-screenshot guard.",
+  "vi": ": bố cục phím âm lượng rộng rãi; tương thích mở nhanh bằng cử chỉ và chống chụp màn hình nhầm."
+ },
+ "；推荐「音量±同按」与「长按音量+」。": {
+  "en": "; recommended: “Volume ± together” and “long-press Volume +”.",
+  "vi": "; nên dùng “Nhấn đồng thời Âm lượng ±” và “nhấn giữ Âm lượng +”."
+ },
+ "；推荐用「音量±同按」与「长按音量+」。": {
+  "en": "; recommended: “Volume ± together” and “long-press Volume +”.",
+  "vi": "; nên dùng “Nhấn đồng thời Âm lượng ±” và “nhấn giữ Âm lượng +”."
+ }
+}
