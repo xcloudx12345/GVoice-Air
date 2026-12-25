@@ -14,7 +14,7 @@ Design:
   at the top of the Settings page; switching rebuilds the UI immediately.
 - Default language: English. Choice persists in SharedPreferences.
 - Repoints the update checker at this fork and bumps version to
-  1.9.10-envi (versionCode 206).
+  1.9.10-envi (versionCode 207).
 - Replaces the donate QR resource with the fork owner's MoMo / VietQR
   image (tools/donate_qr.b64, sha256-verified) as
   res/drawable-nodpi/donate_qr_combined.jpg, removing the upstream
@@ -70,6 +70,20 @@ Design:
   getWindows() only (system-server side, no getRoot anywhere in
   the poll) on a dedicated thread, with an independent 500ms
   main-handler deadline; launch is claimed exactly once.
+  Code 207: device log on 206 showed speed fixed (window gone
+  +251..397ms, launch +282..429ms) but the swipe-up Home gesture
+  now sticks even on VIS Direct, which was clean before 1.9.10.
+  Every 206 cycle fired the guarded second BACK at +200..215ms
+  (it never ran on 204 -- main thread was stuck in getRoot --
+  and did not exist before 1.9.10), and the force-stop retry
+  sometimes landed after CTS had already launched (+439/+471ms
+  vs launch +425ms). Both are removed: the first BACK + first
+  force-stop already kill the XiaoAI window in 251..397ms on
+  device, so the wait just polls to window-gone / 500ms timeout
+  and launches, firing no further BACK or force-stop. That
+  restores the upstream action set (one BACK, one force-stop)
+  on the intercept -> CTS path; nothing in the app acts after
+  launch except the passive CTS diagnostic window log.
 - Layout guards for longer EN/VI text: status pills are capped at 56% of
   screen width and wrap to 2 lines so row labels keep ~40%+; grid/icon/
   segment buttons wrap to 2 lines instead of ellipsizing on one line.
@@ -1543,8 +1557,7 @@ def apply_oem_blur_wait_patches():
     no longer covering anything. Now only a window actually covering
     the screen counts (active, or large and not behind the active
     window; fallback trusted 300ms max), poll is 16ms starting
-    immediately, settle 30ms, guarded second BACK at >=200ms,
-    force-stop retry at >=320ms, timeout 500ms launch-anyway, and
+    immediately, settle 30ms, timeout 500ms launch-anyway, and
     the Google default-assistant hot-switch is prepared on bgExec in
     parallel so its 180ms rebind sleep overlaps the wait instead of
     stacking after it. Typical launch <=350ms, worst ~500ms, fast
@@ -1703,10 +1716,17 @@ def apply_oem_blur_wait_patches():
     // query into the voiceassist process being force-stopped blocks
     // until the accessibility interaction timeout, on the main
     // thread, so even a deadline runnable could not fire. Poll
-    // 16ms, 30ms blur settle, guarded second BACK >=200ms,
-    // force-stop retry >=320ms, and an independent 500ms deadline
+    // 16ms, 30ms blur settle, and an independent 500ms deadline
     // on the main handler launches anyway; claimOemLaunch makes
-    // gone-path vs deadline fire exactly once. The Google
+    // gone-path vs deadline fire exactly once. Code 207 removed
+    // the guarded second BACK (>=200ms) and the force-stop retry
+    // (>=320ms): on device (206) the second BACK fired in every
+    // cycle at +200..215ms and the retry sometimes landed after
+    // CTS launch, while the swipe-up Home gesture started
+    // sticking even on VIS Direct, which was clean before the
+    // wait existed. First BACK + first force-stop already kill
+    // the window in 251..397ms; the wait now only polls and
+    // launches, firing no further BACK or force-stop. The Google
     // default-assistant hot-switch is prepared in parallel on
     // bgExec so it overlaps the wait.
     private Handler oemWaitHandler() {
@@ -1764,12 +1784,11 @@ def apply_oem_blur_wait_patches():
             GoogleTriggerEngine.triggerTargetAsync(this, targetId, sourceLabel, true, null);
         }, 500L);
         oemWaitHandler().post(() -> pollOemWindowGone(gen, oemPkg, oemWindowId, targetId,
-                sourceLabel, forceStopQueued, t0, false, false));
+                sourceLabel, t0));
     }
 
     private void pollOemWindowGone(int gen, String oemPkg, int oemWindowId, String targetId,
-                                   String sourceLabel, boolean forceStopQueued, long t0,
-                                   boolean secondBackDone, boolean reForceStopDone) {
+                                   String sourceLabel, long t0) {
         if (gen != oemWaitGen) return;
         long checkStart = SystemClock.uptimeMillis();
         boolean visible = isOemWindowVisible(oemPkg, oemWindowId, checkStart - t0);
@@ -1788,21 +1807,14 @@ def apply_oem_blur_wait_patches():
             return;
         }
         if (elapsed >= 500L) return; // main-handler deadline launches
-        if (!secondBackDone && elapsed >= 200L
-                && isOemWindowVisible(oemPkg, oemWindowId, elapsed)) {
-            secondBackDone = true;
-            try { performGlobalAction(GLOBAL_ACTION_BACK); } catch (Throwable ignored) {}
-            LogStore.info("[拦截时序] OEM窗口仍在,补发BACK pkg=" + oemPkg + " +" + elapsed + "ms");
-        }
-        if (!reForceStopDone && elapsed >= 320L && forceStopQueued
-                && isOemWindowVisible(oemPkg, oemWindowId, elapsed)) {
-            reForceStopDone = true;
-            forceStopOemPackage(oemPkg, t0, "重试", true);
-        }
-        final boolean sb = secondBackDone;
-        final boolean rf = reForceStopDone;
+        // Code 207: no second BACK, no force-stop retry. The first
+        // BACK + first force-stop already kill the OEM window in
+        // 251..397ms on device; extra actions mid-teardown (and a
+        // retry landing after CTS launch) are the prime suspects
+        // for the swipe-up Home gesture sticking even on VIS
+        // Direct since 1.9.10. Poll only, then launch.
         oemWaitHandler().postDelayed(() -> pollOemWindowGone(gen, oemPkg, oemWindowId, targetId,
-                sourceLabel, forceStopQueued, t0, sb, rf), 16L);
+                sourceLabel, t0), 16L);
     }
 
     // True only while the intercepted window (by id) is still in
@@ -2065,7 +2077,7 @@ def main():
     print("generated Lang.java: en=%d vi=%d entries" % (len(en), len(vi)))
 
     # 2. Version + update-checker fork repoint
-    manifest = manifest.replace('android:versionCode="197"', 'android:versionCode="206"')
+    manifest = manifest.replace('android:versionCode="197"', 'android:versionCode="207"')
     manifest = manifest.replace('android:versionName="1.9.7"', 'android:versionName="1.9.10-envi"')
     write(manifest_path, manifest)
 
@@ -2193,7 +2205,7 @@ def main():
     print("remaining CJK string literals by file (detection keywords / logs / comments in code):")
     for k in sorted(remaining):
         print("  %s: %d" % (k, remaining[k]))
-    print("i18n applied OK: version 1.9.10-envi (206), default language English")
+    print("i18n applied OK: version 1.9.10-envi (207), default language English")
 
 
 if __name__ == "__main__":
