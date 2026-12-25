@@ -14,7 +14,7 @@ Design:
   at the top of the Settings page; switching rebuilds the UI immediately.
 - Default language: English. Choice persists in SharedPreferences.
 - Repoints the update checker at this fork and bumps version to
-  1.9.10-envi (versionCode 204).
+  1.9.10-envi (versionCode 205).
 - Replaces the donate QR resource with the fork owner's MoMo / VietQR
   image (tools/donate_qr.b64, sha256-verified) as
   res/drawable-nodpi/donate_qr_combined.jpg, removing the upstream
@@ -51,12 +51,15 @@ Design:
   (circle) delay while the force-stop ran async on bgExec, so Circle
   to Search (SHOW_WITH_SCREENSHOT) photographed the still-visible
   XiaoAI blur backdrop into its frozen background. Launch now waits
-  until the OEM window is actually gone (poll 40ms, 80ms settle,
-  900ms timeout launch-anyway, guarded second BACK at 350ms and one
-  force-stop retry at 550ms only while the window is still visible),
-  with [拦截时序] timing logs. Applies to every replacement target;
-  the fast path (window already gone) launches at ~120ms, i.e. no
-  added delay versus the old fixed delay.
+  until the OEM window is actually gone, with [拦截时序] timing logs.
+  Code 205 speed pass (device verdict on 204: "chậm quá"): only a
+  window actually covering the screen counts as visible (active, or
+  large + not behind the active window; the stale-prone foregroundPkg
+  fallback is trusted for 300ms max), poll 16ms starting immediately,
+  30ms settle, guarded second BACK at 200ms, force-stop retry at
+  320ms, 500ms timeout launch-anyway, and the Google default-assistant
+  hot-switch is prepared in parallel during the wait. Typical launch
+  <=350ms from intercept, worst ~500ms, fast path ~30-70ms.
 - Layout guards for longer EN/VI text: status pills are capped at 56% of
   screen width and wrap to 2 lines so row labels keep ~40%+; grid/icon/
   segment buttons wrap to 2 lines instead of ellipsizing on one line.
@@ -139,9 +142,9 @@ EXTRA_ENTRIES = {
         "en": "Fixed XiaoAI blur lingering in the Circle to Search background",
         "vi": "Sửa lớp mờ Tiểu Ái còn sót trong nền Khoanh vùng tìm kiếm",
     },
-    "拦截官方助手后改为等待其窗口真正消失（最长约0.9秒，消失后留80毫秒退场缓冲）再启动替代 AI，避免圈选截屏把小爱模糊背景一起拍进去；窗口已消失时几乎不增加延迟。日志新增[拦截时序]记录等待时长。": {
-        "en": "After intercepting the stock assistant, the replacement AI now waits until the assistant window has actually disappeared (up to ~0.9s, plus an 80ms settle) before launching, so Circle to Search no longer photographs the XiaoAI blur backdrop into its background. When the window is already gone there is almost no added delay. New [拦截时序] timing logs record the wait.",
-        "vi": "Sau khi chặn trợ lý hãng, AI thay thế giờ chờ cửa sổ trợ lý biến mất thật (tối đa ~0,9 giây, cộng 80ms chờ hiệu ứng tắt) rồi mới khởi động, để Khoanh vùng tìm kiếm không chụp dính lớp mờ Tiểu Ái vào nền nữa. Khi cửa sổ đã mất sẵn thì gần như không thêm độ trễ. Log mới [拦截时序] ghi lại thời gian chờ.",
+    "拦截官方助手后改为等待其窗口真正消失（最长约0.5秒，消失后留30毫秒退场缓冲，只等真正遮住屏幕的窗口）再启动替代 AI，避免圈选截屏把小爱模糊背景一起拍进去；窗口已消失时几乎不增加延迟。日志新增[拦截时序]记录等待时长。": {
+        "en": "After intercepting the stock assistant, the replacement AI now waits until the assistant window has actually disappeared (up to ~0.5s, plus a 30ms settle, and only for a window actually covering the screen) before launching, so Circle to Search no longer photographs the XiaoAI blur backdrop into its background. When the window is already gone there is almost no added delay. New [拦截时序] timing logs record the wait.",
+        "vi": "Sau khi chặn trợ lý hãng, AI thay thế giờ chờ cửa sổ trợ lý biến mất thật (tối đa ~0,5 giây, cộng 30ms chờ hiệu ứng tắt, chỉ chờ cửa sổ thật sự che màn hình) rồi mới khởi động, để Khoanh vùng tìm kiếm không chụp dính lớp mờ Tiểu Ái vào nền nữa. Khi cửa sổ đã mất sẵn thì gần như không thêm độ trễ. Log mới [拦截时序] ghi lại thời gian chờ.",
     },
     "修复圈选后上滑 Home 手势卡住": {
         "en": "Fixed swipe-up Home gesture sticking after Circle to Search",
@@ -975,7 +978,7 @@ CHANGELOG_REPLACEMENT = '''    private static final List<Release> RELEASES = Arr
                     "双语版",
                     "修复圈选背景残留小爱模糊层",
                     Arrays.asList(
-                            "拦截官方助手后改为等待其窗口真正消失（最长约0.9秒，消失后留80毫秒退场缓冲）再启动替代 AI，避免圈选截屏把小爱模糊背景一起拍进去；窗口已消失时几乎不增加延迟。日志新增[拦截时序]记录等待时长。"
+                            "拦截官方助手后改为等待其窗口真正消失（最长约0.5秒，消失后留30毫秒退场缓冲，只等真正遮住屏幕的窗口）再启动替代 AI，避免圈选截屏把小爱模糊背景一起拍进去；窗口已消失时几乎不增加延迟。日志新增[拦截时序]记录等待时长。"
                     )
             ),
             new Release(
@@ -1521,20 +1524,24 @@ def apply_oem_blur_wait_patches():
     the screenshot froze the blur into the CTS background for the
     whole session.
 
-    Fix is event-driven, not a bigger blind delay: poll every 40ms
-    whether a >=48px window of the intercepted package is still
-    visible (getWindows roots; foregroundPkg fallback when the
-    retrieve-windows flag is off), launch 80ms after it disappears
-    (blur exit-animation settle), and launch anyway at 900ms so the
-    replacement can never hang. While the window is still visible a
-    guarded second BACK fires at >=350ms and one force-stop retry at
-    >=550ms -- both re-check visibility immediately beforehand, so
-    the second BACK cannot fall through to the user's underlying app
-    once XiaoAI is already gone (residual race is milliseconds).
-    Applies to every replacement target on both paths; fast path
-    (window already gone at first poll) launches at ~120ms, matching
-    the old fixed 130ms. [拦截时序] logs record force-stop result,
-    window-gone time / timeout, and total wait per intercept.
+    Fix is event-driven, not a bigger blind delay. Code 205 speed
+    pass (device verdict on 204: too slow): the 204 visibility test
+    counted ANY >=48px window of the package -- including inactive,
+    behind-the-app or invisible roots voiceassist keeps in
+    getWindows(), and the foregroundPkg fallback could stay stale --
+    so the wait could run to the 900ms timeout for a window that was
+    no longer covering anything. Now only a window actually covering
+    the screen counts (active, or large and not behind the active
+    window; fallback trusted 300ms max), poll is 16ms starting
+    immediately, settle 30ms, guarded second BACK at >=200ms,
+    force-stop retry at >=320ms, timeout 500ms launch-anyway, and
+    the Google default-assistant hot-switch is prepared on bgExec in
+    parallel so its 180ms rebind sleep overlaps the wait instead of
+    stacking after it. Typical launch <=350ms, worst ~500ms, fast
+    path (already gone) ~30-70ms. [拦截时序] logs record the end
+    reason (window-gone/timeout) and, on timeout, exactly which
+    window was still counted as blocking (bounds/layer/active/
+    focused/type) so a false positive is identifiable from one log.
     Runs after apply_cts_gesture_fix_patches (denylist text present).
     """
     svc = os.path.join(ROOT, "src/com/gvoice/air/service/VolumeKeyAccessibilityService.java")
@@ -1544,11 +1551,12 @@ def apply_oem_blur_wait_patches():
         return
 
     # generation field (a newer intercept cancels a pending launch;
-    # the 1800ms cooldown already exceeds the 900ms max wait)
+    # the 1800ms cooldown already exceeds the 500ms max wait)
     anchor = "    private volatile long lastWindowScanAtMs = 0L;"
     if txt.count(anchor) != 1:
         fail("oem-wait field anchor matched %d times" % txt.count(anchor))
-    txt = txt.replace(anchor, anchor + "\n    private int oemWaitGen = 0;", 1)
+    txt = txt.replace(anchor, anchor + "\n    private int oemWaitGen = 0;"
+            + "\n    private volatile String oemBlockDesc = \"\";", 1)
 
     # circle path: async force-stop + fixed 180/260ms -> event wait
     old = """        // 2. 安全范围内可 force-stop 独立识屏进程以瞬间消除残影（严禁强杀 smartshot/aiengine）
@@ -1610,8 +1618,8 @@ def apply_oem_blur_wait_patches():
         boolean forceStopped = forceStopOemPackage(pkg, now, "首次", true);
 
         // 4. 等官方助手窗口真正消失再启动替代 AI（圈选会截屏，
-        //    小爱模糊层未退场会被冻结进 CTS 背景）；窗口已消失时
-        //    约 120ms 启动，与旧固定延时相当，几乎不增加延迟。
+        //    小爱模糊层未退场会被冻结进 CTS 背景）；只等真正遮住
+        //    屏幕的窗口，窗口已消失时约 30-70ms 启动，比旧固定延时更快。
         launchAfterOemWindowGone(pkg, replaceTargetId,
                 "语音拦截" + oem.officialAssistantName, forceStopped, now);"""
     if txt.count(old) != 1:
@@ -1654,19 +1662,35 @@ def apply_oem_blur_wait_patches():
         return false;
     }
 
-    // 1.9.10: launch the replacement AI only after the intercepted OEM
-    // window is actually gone (poll 40ms, 80ms blur settle, 900ms
-    // timeout launch-anyway). A guarded second BACK (>=350ms) and one
-    // force-stop retry (>=550ms) fire only while the window is still
-    // visible, re-checked immediately beforehand, so neither can hit
-    // the user's underlying app after XiaoAI has already disappeared.
+    // 1.9.10 (code 205 speed pass): launch the replacement AI only
+    // after the intercepted OEM window is actually gone (poll 16ms
+    // starting immediately, 30ms blur settle, 500ms timeout
+    // launch-anyway). A guarded second BACK (>=200ms) and one
+    // force-stop retry (>=320ms) fire only while the window is still
+    // covering the screen, re-checked immediately beforehand, so
+    // neither can hit the user's underlying app after XiaoAI has
+    // already disappeared. The Google default-assistant hot-switch
+    // is prepared in parallel on bgExec so it overlaps the wait.
     private void launchAfterOemWindowGone(String oemPkg, String targetId,
                                           String sourceLabel, boolean forceStopQueued, long t0) {
         final int gen = ++oemWaitGen;
         LogStore.info("[拦截时序] BACK已发,等待OEM窗口消失 pkg=" + oemPkg
                 + " target=" + targetId + " forceStop=" + (forceStopQueued ? "queued" : "none"));
-        handler.postDelayed(() -> pollOemWindowGone(gen, oemPkg, targetId,
-                sourceLabel, forceStopQueued, t0, false, false), 40L);
+        if (Prefs.TARGET_CTS.equals(targetId) || Prefs.TARGET_GOOGLE_VOICE.equals(targetId)) {
+            try {
+                bgExec.execute(() -> {
+                    try {
+                        if (!AssistantSetupHelper.isGoogleDefaultAssistant(this)
+                                && AssistantSetupHelper.hasPkg(this, AssistantSetupHelper.PKG_GOOGLE)) {
+                            AssistantSetupHelper.switchDefaultAssistantPrivileged(
+                                    this, AssistantSetupHelper.PKG_GOOGLE);
+                        }
+                    } catch (Throwable ignored) {}
+                });
+            } catch (Throwable ignored) {}
+        }
+        handler.post(() -> pollOemWindowGone(gen, oemPkg, targetId,
+                sourceLabel, forceStopQueued, t0, false, false));
     }
 
     private void pollOemWindowGone(int gen, String oemPkg, String targetId,
@@ -1674,64 +1698,89 @@ def apply_oem_blur_wait_patches():
                                    boolean secondBackDone, boolean reForceStopDone) {
         if (gen != oemWaitGen) return;
         long elapsed = SystemClock.uptimeMillis() - t0;
-        if (!isOemWindowVisible(oemPkg)) {
+        if (!isOemWindowVisible(oemPkg, elapsed)) {
             LogStore.info("[拦截时序] OEM窗口已消失 pkg=" + oemPkg + " +" + elapsed
-                    + "ms, settle 80ms后启动 " + targetId);
+                    + "ms, settle 30ms后启动 " + targetId);
             handler.postDelayed(() -> {
                 if (gen != oemWaitGen) return;
-                LogStore.info("[拦截时序] 启动 target=" + targetId
+                LogStore.info("[拦截时序] 启动 target=" + targetId + " reason=window-gone"
                         + " 总等待+" + (SystemClock.uptimeMillis() - t0) + "ms");
                 GoogleTriggerEngine.triggerTargetAsync(this, targetId, sourceLabel, true, null);
-            }, 80L);
+            }, 30L);
             return;
         }
-        if (elapsed >= 900L) {
+        if (elapsed >= 500L) {
             LogStore.warn("[拦截时序] 等待OEM窗口消失超时 pkg=" + oemPkg + " +" + elapsed
-                    + "ms,仍启动 " + targetId);
+                    + "ms,仍启动 " + targetId + " reason=timeout blocking=" + oemBlockDesc);
             GoogleTriggerEngine.triggerTargetAsync(this, targetId, sourceLabel, true, null);
             return;
         }
-        if (!secondBackDone && elapsed >= 350L && isOemWindowVisible(oemPkg)) {
+        if (!secondBackDone && elapsed >= 200L && isOemWindowVisible(oemPkg, elapsed)) {
             secondBackDone = true;
             try { performGlobalAction(GLOBAL_ACTION_BACK); } catch (Throwable ignored) {}
             LogStore.info("[拦截时序] OEM窗口仍在,补发BACK pkg=" + oemPkg + " +" + elapsed + "ms");
         }
-        if (!reForceStopDone && elapsed >= 550L && forceStopQueued
-                && isOemWindowVisible(oemPkg)) {
+        if (!reForceStopDone && elapsed >= 320L && forceStopQueued
+                && isOemWindowVisible(oemPkg, elapsed)) {
             reForceStopDone = true;
             forceStopOemPackage(oemPkg, t0, "重试", true);
         }
         final boolean sb = secondBackDone;
         final boolean rf = reForceStopDone;
         handler.postDelayed(() -> pollOemWindowGone(gen, oemPkg, targetId,
-                sourceLabel, forceStopQueued, t0, sb, rf), 40L);
+                sourceLabel, forceStopQueued, t0, sb, rf), 16L);
     }
 
-    // True while a real (>=48px) window of pkg is on screen. Uses
-    // getWindows() roots when the retrieve-windows flag is on; falls
-    // back to the last window-state event package otherwise.
-    private boolean isOemWindowVisible(String pkg) {
+    // True only while a window of pkg is actually covering the
+    // screen: active, or large (>=50% width, >=33% height) and not
+    // behind the active window. Inactive / behind-the-app / small
+    // roots voiceassist keeps in getWindows() after dismissal do not
+    // count (code 204 counted any >=48px root, so the wait could run
+    // to timeout for a window covering nothing -- device verdict:
+    // too slow). Bounds/layer/type pre-filter runs before getRoot()
+    // so each 16ms poll does as few IPCs as possible. The
+    // foregroundPkg fallback (retrieve-windows flag off) is stale-
+    // prone, so it is only trusted for the first 300ms.
+    private boolean isOemWindowVisible(String pkg, long elapsedMs) {
         try {
             List<AccessibilityWindowInfo> windows = getWindows();
             if (windows != null && !windows.isEmpty()) {
+                int screenW = getResources().getDisplayMetrics().widthPixels;
+                int screenH = getResources().getDisplayMetrics().heightPixels;
+                int activeLayer = Integer.MIN_VALUE;
+                for (AccessibilityWindowInfo win : windows) {
+                    if (win != null && win.isActive()) {
+                        activeLayer = Math.max(activeLayer, win.getLayer());
+                    }
+                }
                 Rect bounds = new Rect();
                 for (AccessibilityWindowInfo win : windows) {
                     if (win == null) continue;
                     int wType = win.getType();
-                    if (wType == AccessibilityWindowInfo.TYPE_INPUT_METHOD
-                            || wType == AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY
-                            || wType == AccessibilityWindowInfo.TYPE_SPLIT_SCREEN_DIVIDER) {
+                    if (wType != AccessibilityWindowInfo.TYPE_APPLICATION
+                            && wType != AccessibilityWindowInfo.TYPE_SYSTEM) {
                         continue;
                     }
+                    boolean active = win.isActive();
                     try {
                         win.getBoundsInScreen(bounds);
-                        if (bounds.width() < 48 || bounds.height() < 48) continue;
-                    } catch (Throwable ignored) {}
+                    } catch (Throwable ignored) {
+                        continue;
+                    }
+                    boolean large = bounds.width() * 2 >= screenW
+                            && bounds.height() * 3 >= screenH;
+                    if (!active && !large) continue;
+                    if (!active && win.getLayer() < activeLayer) continue;
                     AccessibilityNodeInfo root = null;
                     try {
                         root = win.getRoot();
                         if (root != null && root.getPackageName() != null
                                 && pkg.equals(root.getPackageName().toString())) {
+                            oemBlockDesc = pkg + " bounds=" + bounds
+                                    + " layer=" + win.getLayer()
+                                    + " active=" + active
+                                    + " focused=" + win.isFocused()
+                                    + " type=" + wType;
                             return true;
                         }
                     } catch (Throwable ignored) {
@@ -1739,10 +1788,16 @@ def apply_oem_blur_wait_patches():
                         recycleQuietly(root);
                     }
                 }
+                oemBlockDesc = "";
                 return false;
             }
         } catch (Throwable ignored) {}
-        return pkg.equals(foregroundPkg);
+        if (pkg.equals(foregroundPkg) && elapsedMs < 300L) {
+            oemBlockDesc = pkg + " fallback=foregroundPkg";
+            return true;
+        }
+        oemBlockDesc = "";
+        return false;
     }
 
 """
@@ -1943,13 +1998,13 @@ def main():
     print("generated Lang.java: en=%d vi=%d entries" % (len(en), len(vi)))
 
     # 2. Version + update-checker fork repoint
-    manifest = manifest.replace('android:versionCode="197"', 'android:versionCode="204"')
+    manifest = manifest.replace('android:versionCode="197"', 'android:versionCode="205"')
     manifest = manifest.replace('android:versionName="1.9.7"', 'android:versionName="1.9.10-envi"')
     write(manifest_path, manifest)
 
     appmeta = os.path.join(ROOT, "src/com/gvoice/air/core/AppMeta.java")
     patch_file(appmeta, replace_once('VERSION_NAME = "1.9.7"', 'VERSION_NAME = "1.9.10-envi"'))
-    patch_file(appmeta, replace_once("VERSION_CODE = 197", "VERSION_CODE = 204"))
+    patch_file(appmeta, replace_once("VERSION_CODE = 197", "VERSION_CODE = 205"))
     patch_file(appmeta, replace_once('GITHUB_OWNER = "ken-0819"', 'GITHUB_OWNER = "xcloudx12345"'))
     patch_file(appmeta, replace_once('GITHUB_REPO = "GVoice-Air"', 'GITHUB_REPO = "GVoice-Air-EN-VI"'))
 
@@ -2071,7 +2126,7 @@ def main():
     print("remaining CJK string literals by file (detection keywords / logs / comments in code):")
     for k in sorted(remaining):
         print("  %s: %d" % (k, remaining[k]))
-    print("i18n applied OK: version 1.9.10-envi (204), default language English")
+    print("i18n applied OK: version 1.9.10-envi (205), default language English")
 
 
 if __name__ == "__main__":
