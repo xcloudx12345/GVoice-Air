@@ -14,7 +14,7 @@ Design:
   at the top of the Settings page; switching rebuilds the UI immediately.
 - Default language: English. Choice persists in SharedPreferences.
 - Repoints the update checker at this fork and bumps version to
-  1.9.7-envi (versionCode 200).
+  1.9.7-envi (versionCode 201).
 - Replaces the donate QR resource with the fork owner's MoMo / VietQR
   image (tools/donate_qr.b64, sha256-verified) as
   res/drawable-nodpi/donate_qr_combined.jpg, removing the upstream
@@ -32,6 +32,13 @@ Design:
   gvoiceair / pass gvoiceairpass, matching build.sh) so every CI build
   shares one signature and installs over the previous CI build. This is a
   public test key for this personal fork, not a release signing key.
+- Adds an About card at the bottom of Settings (what the app does,
+  two-layer credit: upstream ken-0819/GVoice-Air Apache-2.0 + this
+  English/Tiếng Việt fork, fork repo / release / issues / upstream
+  buttons, MoMo/VietQR donate note), appends the fork repo to the
+  Settings footer, drops the unused upstream DOUYIN_ID from AppMeta,
+  and fixes the UpdateChecker fallback APK URL to the fork asset name
+  (GVoice-Air-<version>-envi.apk).
 - Writes res/values (en), res/values-en and res/values-vi strings.
 """
 import base64
@@ -64,6 +71,41 @@ EXTRA_ENTRIES = {
     "基于上游 GVoice Air v1.9.7 的 fork 构建，更新检查已指向本 fork。": {
         "en": "Fork build based on upstream GVoice Air v1.9.7; update checks now point to this fork.",
         "vi": "Bản fork dựa trên GVoice Air v1.9.7 gốc; kiểm tra cập nhật đã trỏ về fork này.",
+    },
+    # About card (Settings bottom) + changelog notes for this fork build
+    "关于": {"en": "About", "vi": "Giới thiệu"},
+    "拦截官方助手，改唤你选的 AI · English / Tiếng Việt 双语版": {
+        "en": "Intercept the stock assistant, invoke the AI you choose · English / Tiếng Việt build",
+        "vi": "Chặn trợ lý hãng, gọi AI bạn chọn · Bản English / Tiếng Việt",
+    },
+    "GVoice Air 可拦截小爱同学等官方助手（喊唤醒词或长按电源键），改唤 Gemini、ChatGPT、Claude 等你选的 AI；支持 Root / 免 Root（Shizuku + 无障碍）。": {
+        "en": "GVoice Air intercepts the stock OEM assistant (such as XiaoAI — wake word or long-press power) and invokes the AI you choose instead: Gemini, ChatGPT, Claude and more. Works with Root or without Root (Shizuku + Accessibility).",
+        "vi": "GVoice Air chặn trợ lý chính hãng như Tiểu Ái (hô từ khóa đánh thức hoặc nhấn giữ phím nguồn) và gọi AI bạn chọn thay thế: Gemini, ChatGPT, Claude... Hỗ trợ Root hoặc không Root (Shizuku + Trợ năng).",
+    },
+    "当前版本：": {"en": "Version: ", "vi": "Phiên bản: "},
+    "上游原作：ken-0819/GVoice-Air（Apache-2.0）": {
+        "en": "Upstream: ken-0819/GVoice-Air (Apache-2.0)",
+        "vi": "Bản gốc (upstream): ken-0819/GVoice-Air (Apache-2.0)",
+    },
+    "双语版：xcloudx12345/GVoice-Air（English / Tiếng Việt）": {
+        "en": "English/Tiếng Việt build: xcloudx12345/GVoice-Air",
+        "vi": "Bản English/Tiếng Việt: xcloudx12345/GVoice-Air",
+    },
+    "捐赠为 MoMo / VietQR，在上方「捐赠支持」中查看。": {
+        "en": "Donations are via MoMo / VietQR — see Donate & support above.",
+        "vi": "Ủng hộ qua MoMo / VietQR — xem mục Ủng hộ ở trên.",
+    },
+    "打开双语版仓库": {"en": "Fork repository", "vi": "Kho bản song ngữ"},
+    "下载最新版": {"en": "Download latest", "vi": "Tải bản mới nhất"},
+    "反馈问题（Issues）": {"en": "Report an issue", "vi": "Báo lỗi (Issues)"},
+    "查看上游原作": {"en": "Upstream original", "vi": "Xem bản gốc"},
+    "设置页底部新增「关于」卡片：功能说明、双层署名（上游原作 + 双语版）与仓库 / 下载 / 反馈 / 上游链接。": {
+        "en": "New About card at the bottom of Settings: what the app does, two-layer credit (upstream + this bilingual build), and repository / download / issue / upstream links.",
+        "vi": "Thêm thẻ Giới thiệu ở cuối trang Cài đặt: mô tả chức năng, ghi công hai lớp (bản gốc + bản song ngữ này) và link kho / tải bản mới / báo lỗi / bản gốc.",
+    },
+    "捐赠二维码已换为 MoMo / VietQR；已捕捉包名可在拦截卡片中逐个或全部删除，默认包名不受影响。": {
+        "en": "Donate QR is now MoMo / VietQR. Captured packages can be deleted individually or all at once in the intercept card; built-in packages are untouched.",
+        "vi": "Mã QR ủng hộ đã đổi sang MoMo / VietQR. Gói đã bắt có thể xóa từng mục hoặc xóa tất cả trong thẻ chặn trợ lý; gói mặc định không bị ảnh hưởng.",
     },
 }
 
@@ -690,10 +732,103 @@ CHANGELOG_REPLACEMENT = '''    private static final List<Release> RELEASES = Arr
                     Arrays.asList(
                             "设置页顶部新增「Language / Ngôn ngữ」卡片，可在 English 与 Tiếng Việt 之间即时切换，默认 English，选择会被记住。",
                             "官方助手识别关键词（如小爱同学）保持中文原文，仅界面文字随语言切换，拦截功能不受影响。",
-                            "基于上游 GVoice Air v1.9.7 的 fork 构建，更新检查已指向本 fork。"
+                            "基于上游 GVoice Air v1.9.7 的 fork 构建，更新检查已指向本 fork。",
+                            "设置页底部新增「关于」卡片：功能说明、双层署名（上游原作 + 双语版）与仓库 / 下载 / 反馈 / 上游链接。",
+                            "捐赠二维码已换为 MoMo / VietQR；已捕捉包名可在拦截卡片中逐个或全部删除，默认包名不受影响。"
                     )
             )
     );'''
+
+
+
+ABOUT_CARD_METHOD = """
+    private void buildAboutCard(LinearLayout parent) {
+        LinearLayout card = addGlassCard(parent, "关于",
+                "拦截官方助手，改唤你选的 AI · English / Tiếng Việt 双语版", null, null);
+
+        TextView intro = new TextView(this);
+        intro.setText("GVoice Air 可拦截小爱同学等官方助手（喊唤醒词或长按电源键），改唤 Gemini、ChatGPT、Claude 等你选的 AI；支持 Root / 免 Root（Shizuku + 无障碍）。");
+        intro.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
+        intro.setTextColor(theme.textSecondary);
+        intro.setLineSpacing(dp(3f), 1f);
+        card.addView(intro, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        TextView meta = new TextView(this);
+        meta.setText("当前版本：" + ChangelogRegistry.CURRENT_VERSION
+                + " · code " + AppMeta.VERSION_CODE
+                + "\n上游原作：ken-0819/GVoice-Air（Apache-2.0）"
+                + "\n双语版：xcloudx12345/GVoice-Air（English / Tiếng Việt）"
+                + "\n捐赠为 MoMo / VietQR，在上方「捐赠支持」中查看。");
+        meta.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
+        meta.setTextColor(theme.textPrimary);
+        meta.setLineSpacing(dp(4f), 1f);
+        card.addView(meta, topMarginLp(10));
+
+        TextView btnRepo = makeGridActionButton("打开双语版仓库", true);
+        btnRepo.setOnClickListener(v -> openExternalUrl(AppMeta.GITHUB_REPO_URL));
+        TextView btnDownload = makeGridActionButton("下载最新版", false);
+        btnDownload.setOnClickListener(v -> openExternalUrl(
+                AppMeta.GITHUB_RELEASES_URL + "/tag/en-vi-v1.9.7"));
+        addUniformButtonPair(card, btnRepo, btnDownload, 12);
+
+        TextView btnIssues = makeGridActionButton("反馈问题（Issues）", false);
+        btnIssues.setOnClickListener(v -> openExternalUrl(AppMeta.GITHUB_REPO_URL + "/issues"));
+        TextView btnUpstream = makeGridActionButton("查看上游原作", false);
+        btnUpstream.setOnClickListener(v -> openExternalUrl("https://github.com/ken-0819/GVoice-Air"));
+        addUniformButtonPair(card, btnIssues, btnUpstream, 8);
+    }
+
+"""
+
+
+def apply_about_patches():
+    """About card in Settings + footer fork credit + drop unused upstream
+    DOUYIN_ID + UpdateChecker fallback APK asset name for this fork.
+    All user-visible links point at the fork; the only upstream link is
+    the explicit credit button in the About card."""
+    path = os.path.join(ROOT, "src/com/gvoice/air/MainActivity.java")
+    txt = read(path)
+    if "buildAboutCard(settingsRoot)" not in txt:
+        anchor = "        buildDonateCard(settingsRoot);\n"
+        if txt.count(anchor) != 1:
+            fail("about card call anchor matched %d times" % txt.count(anchor))
+        txt = txt.replace(anchor, anchor + "        buildAboutCard(settingsRoot);\n", 1)
+        method_anchor = "    private void buildDonateCard(LinearLayout parent) {"
+        if txt.count(method_anchor) != 1:
+            fail("about card method anchor matched %d times" % txt.count(method_anchor))
+        txt = txt.replace(method_anchor, ABOUT_CARD_METHOD + method_anchor, 1)
+    footer_anchor = ('        footer.setText("GVoice Air " + ChangelogRegistry.CURRENT_VERSION'
+                     ' + " · Android 8–17 全品牌适配 · Root / 免 Root 双模");')
+    footer_new = ('        footer.setText("GVoice Air " + ChangelogRegistry.CURRENT_VERSION'
+                  ' + " · Android 8–17 全品牌适配 · Root / 免 Root 双模"'
+                  ' + " · xcloudx12345/GVoice-Air");')
+    if footer_new not in txt:
+        if txt.count(footer_anchor) != 1:
+            fail("footer anchor matched %d times" % txt.count(footer_anchor))
+        txt = txt.replace(footer_anchor, footer_new, 1)
+    write(path, txt)
+
+    appmeta = os.path.join(ROOT, "src/com/gvoice/air/core/AppMeta.java")
+    txt = read(appmeta)
+    douyin = '    public static final String DOUYIN_ID = "KeYanken";\n'
+    if douyin in txt:
+        txt = txt.replace(douyin, "", 1)
+        write(appmeta, txt)
+        print("removed unused upstream DOUYIN_ID from AppMeta.java")
+
+    checker = os.path.join(ROOT, "src/com/gvoice/air/core/UpdateChecker.java")
+    txt = read(checker)
+    old_asset = '\"/GVoice-Air-\" + cleanVer + \".apk\"'
+    new_asset = '\"/GVoice-Air-\" + cleanVer + \"-envi.apk\"'
+    if new_asset not in txt:
+        n = txt.count(old_asset)
+        if n != 2:
+            fail("update-checker fallback asset anchor matched %d times (want 2)" % n)
+        txt = txt.replace(old_asset, new_asset)
+        write(checker, txt)
+        print("update-checker fallback APK URL now uses -envi asset name (2 sites)")
+    print("about patches applied in MainActivity.java")
 
 
 # --- Layout guards -------------------------------------------------------
@@ -888,13 +1023,13 @@ def main():
     print("generated Lang.java: en=%d vi=%d entries" % (len(en), len(vi)))
 
     # 2. Version + update-checker fork repoint
-    manifest = manifest.replace('android:versionCode="197"', 'android:versionCode="200"')
+    manifest = manifest.replace('android:versionCode="197"', 'android:versionCode="201"')
     manifest = manifest.replace('android:versionName="1.9.7"', 'android:versionName="1.9.7-envi"')
     write(manifest_path, manifest)
 
     appmeta = os.path.join(ROOT, "src/com/gvoice/air/core/AppMeta.java")
     patch_file(appmeta, replace_once('VERSION_NAME = "1.9.7"', 'VERSION_NAME = "1.9.7-envi"'))
-    patch_file(appmeta, replace_once("VERSION_CODE = 197", "VERSION_CODE = 200"))
+    patch_file(appmeta, replace_once("VERSION_CODE = 197", "VERSION_CODE = 201"))
     patch_file(appmeta, replace_once('GITHUB_OWNER = "ken-0819"', 'GITHUB_OWNER = "xcloudx12345"'))
 
     checker = os.path.join(ROOT, "src/com/gvoice/air/core/UpdateChecker.java")
@@ -946,6 +1081,7 @@ def main():
     # 5b. Layout guards for longer EN/VI text + fixed CI keystore
     apply_layout_patches()
     apply_clear_captured_patches()
+    apply_about_patches()
     write_ci_keystore()
     write_donate_qr()
 
@@ -1012,7 +1148,7 @@ def main():
     print("remaining CJK string literals by file (detection keywords / logs / comments in code):")
     for k in sorted(remaining):
         print("  %s: %d" % (k, remaining[k]))
-    print("i18n applied OK: version 1.9.7-envi (200), default language English")
+    print("i18n applied OK: version 1.9.7-envi (201), default language English")
 
 
 if __name__ == "__main__":
