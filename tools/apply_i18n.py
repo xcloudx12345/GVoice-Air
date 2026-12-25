@@ -757,9 +757,9 @@ ABOUT_CARD_METHOD = """
         TextView meta = new TextView(this);
         meta.setText("当前版本：" + ChangelogRegistry.CURRENT_VERSION
                 + " · code " + AppMeta.VERSION_CODE
-                + "\n上游原作：ken-0819/GVoice-Air（Apache-2.0）"
-                + "\n双语版：xcloudx12345/GVoice-Air（English / Tiếng Việt）"
-                + "\n捐赠为 MoMo / VietQR，在上方「捐赠支持」中查看。");
+                + "\\n上游原作：ken-0819/GVoice-Air（Apache-2.0）"
+                + "\\n双语版：xcloudx12345/GVoice-Air（English / Tiếng Việt）"
+                + "\\n捐赠为 MoMo / VietQR，在上方「捐赠支持」中查看。");
         meta.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
         meta.setTextColor(theme.textPrimary);
         meta.setLineSpacing(dp(4f), 1f);
