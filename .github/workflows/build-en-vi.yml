@@ -24,22 +24,21 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Install Android platform 35 and build-tools 35.0.0
         run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
           yes | sdkmanager --licenses > /dev/null || true
           sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          ls "$ANDROID_HOME/build-tools/35.0.0" | head
 
       - name: Apply English / Vietnamese i18n
         run: python3 tools/apply_i18n.py
 
       - name: Build APK
-        env:
-          AAPT2: ${{ env.ANDROID_HOME }}/build-tools/35.0.0/aapt2
-          ANDROID_JAR: ${{ env.ANDROID_HOME }}/platforms/android-35/android.jar
         run: |
+          export AAPT2="$ANDROID_HOME/build-tools/35.0.0/aapt2"
+          export ANDROID_JAR="$ANDROID_HOME/platforms/android-35/android.jar"
           export PATH="$ANDROID_HOME/build-tools/35.0.0:$PATH"
           bash build.sh
           ls -lh dist/
