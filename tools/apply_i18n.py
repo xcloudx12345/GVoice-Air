@@ -14,7 +14,7 @@ Design:
   at the top of the Settings page; switching rebuilds the UI immediately.
 - Default language: English. Choice persists in SharedPreferences.
 - Repoints the update checker at this fork and bumps version to
-  1.9.10-envi (versionCode 207).
+  1.9.10-envi (versionCode 208).
 - Replaces the donate QR resource with the fork owner's MoMo / VietQR
   image (tools/donate_qr.b64, sha256-verified) as
   res/drawable-nodpi/donate_qr_combined.jpg, removing the upstream
@@ -84,6 +84,26 @@ Design:
   restores the upstream action set (one BACK, one force-stop)
   on the intercept -> CTS path; nothing in the app acts after
   launch except the passive CTS diagnostic window log.
+  Code 208: device verdict on 207 -- manual VIS Direct and manual
+  VIS (Shizuku) (Direct-first override) no longer stick, but AUTO
+  still sticks the swipe-up Home gesture. Code audit: on a non-root
+  device with Direct succeeding, AUTO's only extra branches vs the
+  manual modes were the CSService attempt (AUTO + Root/UID 0 only,
+  never reached with ordinary Shizuku) and the Lens intent fallback
+  (only after Direct+Shizuku fail, not in the device log), so
+  neither explains the AUTO cycle that stuck; the remaining
+  AUTO/manual deltas are state/order (hot-switch shell writes when
+  Google was not yet default, residual gesture state). AUTO CTS is
+  nevertheless collapsed onto the exact clean manual path: no
+  CSService attempt in AUTO (manual CSService mode untouched), no
+  Lens fallback in AUTO/manual-Shizuku, hot-switch only when Google
+  is not already the default assistant (internal Settings.Secure
+  check, no shell rewrite when already correct), Direct x5, then
+  logged Shizuku fallback; manual Direct stays Direct-only. Every
+  CTS cycle now logs its path + default-assistant state + hot-switch
+  step, and the parallel hot-switch preparation during the OEM
+  wait logs skip/switch/fail with ms, so a still-sticking AUTO
+  cycle names the exact step that differed from manual.
 - Layout guards for longer EN/VI text: status pills are capped at 56% of
   screen width and wrap to 2 lines so row labels keep ~40%+; grid/icon/
   segment buttons wrap to 2 lines instead of ellipsizing on one line.
@@ -1163,7 +1183,11 @@ def apply_cts_gesture_fix_patches():
     rebind retries; Shizuku is only a logged fallback if Direct truly
     fails. Explicit VIS Direct stays Direct-only. Other explicit CTS
     modes (CSService / key 219 / Lens intent / Gemini Direct) and all
-    voice channels keep their existing behavior.
+    voice channels keep their existing behavior. Code 208: AUTO still
+    stuck on device while both manual modes were clean, so AUTO CTS
+    is collapsed onto the manual path -- no CSService attempt and no
+    Lens fallback in AUTO/manual-Shizuku, per-step trace logging
+    (path, default-assistant state, hot-switch step/ms).
 
     Plus a hard denylist (launcher/Home, SystemUI, Settings,
     gesture/navigation, Google/Gemini) enforced at four layers:
@@ -1248,26 +1272,33 @@ def apply_cts_gesture_fix_patches():
             trace.append("圈选通道覆盖:已选Shizuku但优先VIS直调(防上滑Home手势卡住); ");
         }
 
-        // Android 15+ 优先走 CSService (ContextualSearchManager)：无需切换默认数字助理，无边闪
-        // (AUTO + Root/UID 0 only; the official entrypoint is not implicated
-        // in the gesture bug, and non-root devices never reach it.)
-        boolean shizukuRoot = shizukuReady && ShizukuBridge.getServerUid() == 0;
-        if (Prefs.ENGINE_AUTO.equals(mode)
-                && Build.VERSION.SDK_INT >= 35
-                && (rootReady || shizukuRoot)
-                && AssistantSetupHelper.hasPkg(ctx, AssistantSetupHelper.PKG_GOOGLE)) {
-            if (tryContextualSearchService(ctx, rootReady, shizukuReady, trace)) {
-                return finishOk(sourceTag, name, "CSService 原生圈选 (免切助理)", trace, t0);
-            }
-        }
-
-        if (!AssistantSetupHelper.isGoogleDefaultAssistant(ctx)
+        // Code 208: AUTO takes the exact clean manual path. Device
+        // verdict on 207: manual Direct and manual Shizuku (override)
+        // no longer stick, AUTO still does. AUTO's only extra
+        // branches were the CSService attempt (AUTO + Root/UID 0
+        // only -- never reached with ordinary Shizuku) and the Lens
+        // intent fallback (only after Direct+Shizuku fail); neither
+        // ran in the sticking AUTO cycle, but both are removed from
+        // AUTO/manual-Shizuku so every CTS cycle is the same system
+        // action sequence: hot-switch only if Google is not already
+        // the default assistant, VIS Direct x5, logged Shizuku
+        // fallback. Manual CSService / Lens modes are untouched.
+        trace.append("CTS路径=").append(mode).append("(同手动直调,无CSService/Lens); ");
+        boolean googleDefault = AssistantSetupHelper.isGoogleDefaultAssistant(ctx);
+        trace.append("默认助理Google=").append(googleDefault).append("; ");
+        if (!googleDefault
                 && (rootReady || shizukuReady)
                 && AssistantSetupHelper.hasPkg(ctx, AssistantSetupHelper.PKG_GOOGLE)) {
-            if (AssistantSetupHelper.switchDefaultAssistantPrivileged(ctx, AssistantSetupHelper.PKG_GOOGLE)) {
-                trace.append("热切默认助理=Google; ");
+            long hs0 = SystemClock.elapsedRealtime();
+            boolean switched = AssistantSetupHelper.switchDefaultAssistantPrivileged(
+                    ctx, AssistantSetupHelper.PKG_GOOGLE);
+            trace.append("热切默认助理=").append(switched ? "Google" : "失败")
+                    .append("(").append(SystemClock.elapsedRealtime() - hs0).append("ms); ");
+            if (switched) {
                 try { Thread.sleep(180); } catch (InterruptedException ignored) {}
             }
+        } else if (!googleDefault) {
+            trace.append("热切跳过(无Root/Shizuku或未装Google); ");
         }
 
         // 5 attempts (was 3): right after the hot-switch the VIS service
@@ -1281,10 +1312,6 @@ def apply_cts_gesture_fix_patches():
             if (tryVisSessionWithRetry(true, true, 2, trace)) {
                 return finishOk(sourceTag, name, "VIS 圈选(Shizuku兜底)", trace, t0);
             }
-        }
-        if (!Prefs.ENGINE_VIS_DIRECT.equals(mode)
-                && tryGoogleLensIntent(ctx, fromBackground, rootReady, trace)) {
-            return finishOk(sourceTag, name, "Google Lens 兜底", trace, t0);
         }
         return finishFail(sourceTag, name, "圈选未触发(需设为默认助理)", trace, t0);
     }"""
@@ -1763,11 +1790,22 @@ def apply_oem_blur_wait_patches():
         if (Prefs.TARGET_CTS.equals(targetId) || Prefs.TARGET_GOOGLE_VOICE.equals(targetId)) {
             try {
                 bgExec.execute(() -> {
+                    long hs0 = SystemClock.uptimeMillis();
                     try {
-                        if (!AssistantSetupHelper.isGoogleDefaultAssistant(this)
-                                && AssistantSetupHelper.hasPkg(this, AssistantSetupHelper.PKG_GOOGLE)) {
-                            AssistantSetupHelper.switchDefaultAssistantPrivileged(
-                                    this, AssistantSetupHelper.PKG_GOOGLE);
+                        if (AssistantSetupHelper.isGoogleDefaultAssistant(this)) {
+                            LogStore.info("[拦截时序] 热切预备跳过(默认助理已是Google) target="
+                                    + targetId);
+                        } else if (AssistantSetupHelper.hasPkg(this,
+                                AssistantSetupHelper.PKG_GOOGLE)) {
+                            boolean switched = AssistantSetupHelper
+                                    .switchDefaultAssistantPrivileged(
+                                            this, AssistantSetupHelper.PKG_GOOGLE);
+                            LogStore.info("[拦截时序] 热切预备=" + (switched ? "Google" : "失败")
+                                    + " target=" + targetId
+                                    + " +" + (SystemClock.uptimeMillis() - hs0) + "ms");
+                        } else {
+                            LogStore.info("[拦截时序] 热切预备跳过(未装Google) target="
+                                    + targetId);
                         }
                     } catch (Throwable ignored) {}
                 });
@@ -2077,13 +2115,13 @@ def main():
     print("generated Lang.java: en=%d vi=%d entries" % (len(en), len(vi)))
 
     # 2. Version + update-checker fork repoint
-    manifest = manifest.replace('android:versionCode="197"', 'android:versionCode="207"')
+    manifest = manifest.replace('android:versionCode="197"', 'android:versionCode="208"')
     manifest = manifest.replace('android:versionName="1.9.7"', 'android:versionName="1.9.10-envi"')
     write(manifest_path, manifest)
 
     appmeta = os.path.join(ROOT, "src/com/gvoice/air/core/AppMeta.java")
     patch_file(appmeta, replace_once('VERSION_NAME = "1.9.7"', 'VERSION_NAME = "1.9.10-envi"'))
-    patch_file(appmeta, replace_once("VERSION_CODE = 197", "VERSION_CODE = 205"))
+    patch_file(appmeta, replace_once("VERSION_CODE = 197", "VERSION_CODE = 208"))
     patch_file(appmeta, replace_once('GITHUB_OWNER = "ken-0819"', 'GITHUB_OWNER = "xcloudx12345"'))
     patch_file(appmeta, replace_once('GITHUB_REPO = "GVoice-Air"', 'GITHUB_REPO = "GVoice-Air-EN-VI"'))
 
@@ -2205,7 +2243,7 @@ def main():
     print("remaining CJK string literals by file (detection keywords / logs / comments in code):")
     for k in sorted(remaining):
         print("  %s: %d" % (k, remaining[k]))
-    print("i18n applied OK: version 1.9.10-envi (207), default language English")
+    print("i18n applied OK: version 1.9.10-envi (208), default language English")
 
 
 if __name__ == "__main__":
